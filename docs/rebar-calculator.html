@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebar Calculator — Linear Feet, Pieces &amp; Cost for a Slab | PourCost</title>
-<meta name="description" content="Free rebar calculator. Get linear feet, bar count, and material cost for a concrete slab by bar size and spacing, plus the mesh vs rebar comparison.">
+<title>Rebar Calculator — Linear Feet, Sticks, Lap Splice &amp; Cost | PourCost</title>
+<meta name="description" content="Free rebar calculator with a lap-splice take-off. Get bars in each direction, total linear feet, 20 ft sticks, lap splice length, rebar weight, chairs and cost for a concrete slab.">
 <link rel="canonical" href="https://pourcost.com/rebar-calculator.html">
 <meta name="theme-color" content="#14181d">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PourCost">
 <meta property="og:title" content="Rebar Calculator — Linear Feet, Pieces & Cost for a Slab">
-<meta property="og:description" content="Free rebar calculator. Get linear feet, bar count, and material cost for a concrete slab by bar size and spacing, plus the mesh vs rebar comparison.">
+<meta property="og:description" content="Free rebar calculator with a lap-splice take-off. Get bars in each direction, total linear feet, 20 ft sticks, lap splice length, rebar weight, chairs and cost for a concrete slab.">
 <meta property="og:url" content="https://pourcost.com/rebar-calculator.html">
 <meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,11 +24,12 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
+  "name": "Rebar Calculator — Linear Feet, Pieces & Cost for a Slab",
   "url": "https://pourcost.com/rebar-calculator",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
-  "description": "Free rebar calculator. Get linear feet, bar count, and material cost for a concrete slab by bar size and spacing, plus the mesh vs rebar comparison.",
+  "description": "Free rebar calculator with a lap-splice take-off. Get bars in each direction, total linear feet, 20 ft sticks, lap splice length, rebar weight, chairs and cost for a concrete slab.",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -218,12 +219,57 @@
         "@type": "Answer",
         "text": "The rebar goes in the bottom third of the slab, on chairs, above the vapor barrier and above the compacted base.\n\nThe sequence from the ground up is:\n\nCompacted gravel base\n\nVapor barrier or vapor retarder\n\nRebar grid, on chairs, at the bottom third\n\nConcrete\n\nIn a 4 inch slab the bar sits about 1 inch above the base. In a 6 inch slab, roughly 2 inches. The grid is wired together at every crossing with tie wire — a single zip tie or a short piece of annealed wire both work, and the intersections are what hold the grid in a flat plane while the concrete is placed.\n\nThree common mistakes. Setting the grid directly on the base with no chairs, so it ends up too low. Pouring the concrete before the grid is fully tied, so it moves under the weight. And walking on the grid during the pour — you will push it down and it will not come back up on its own.\n\nPour in layers, keeping the concrete ahead of the grid and never dumping concrete directly onto the bars."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How many 20 foot rebar sticks do I need for a slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Count the sticks, not the linear feet. A 20 foot stick is the standard length rebar is sold in, and each length has to be cut or spliced to fit your slab.\n\nThe important adjustment is the lap. If you need a 24 foot bar and the lap splice for #4 bar is 20 inches, then two sticks give you 40 ft of bar, of which 1 ft 8 in is wasted in the overlap — so the usable length of each stick in a spliced run is about 18 ft 4 in, not 20.\n\nThat is why the take-off sheet shows more sticks than a simple division by 20 suggests. A 20 × 20 ft slab at #3 rebar on 18 inch centers, both ways, needs about 42 sticks once the laps are taken out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is a rebar lap splice for each bar size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard lap is 40 bar diameters, which gives:\n\n#3 (3/8 in) — 15 inches\n#4 (1/2 in) — 20 inches\n#5 (5/8 in) — 25 inches\n#6 (3/4 in) — 30 inches\n#8 (1 in) — 40 inches\n\nForty diameters is the classical lap for a Grade 60 bar in normal-weight concrete with 3/4 inch aggregate. Two cases need more: epoxy-coated bar often requires 50 diameters, and a lap inside a heavily loaded region needs to be extended again.\n\nA lap that is too short is worse than no lap at all, because it concentrates the stress at the weakest point instead of failing gradually."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many rebar chairs do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About one chair per 4 square feet of slab. A 20 × 20 ft slab is 400 sq ft, so that is roughly 100 chairs at about $0.85 each.\n\nChairs are what set the height of the rebar, and the height is the thing that matters. A mat that rests on the sub-base or on the vapor barrier is effectively at the bottom of the slab, where it does almost nothing — the tension in a slab develops in the upper third.\n\nIn a 4 inch slab the bar should sit about 1 inch above the base. In a 6 inch slab, about 2 inches. That is what the chairs are for, and it is the most common mistake on residential pours because the error is invisible once the concrete is down."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much tie wire do I need to tie a rebar grid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 5 lb of annealed tie wire per 100 ties. A tie is needed at every crossing of the grid, so the count is the number of bars in one direction multiplied by the number in the other.\n\nFor a 20 × 20 ft slab at 18 inch on center there are about 15 bars each way, so that is roughly 225 ties and a little over 11 lb of tie wire — around $35 of wire for the whole slab.\n\nUse annealed tie wire, not general purpose fencing wire. It is soft enough to twist by hand with a tie hook, and it will not snap when you tighten it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is rebar required by code for a residential concrete slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. IRC R506.1 covers residential slabs on grade and does not call for structural reinforcement. It requires a minimum 3 inch slab, a compacted base, and a vapor retarder where the ground is moist. The code assumes a slab on grade does not span — it sits on the ground, and the ground holds it up.\n\nThat does not make rebar pointless. In a residential slab the purpose is crack control rather than structural capacity: the bar holds the shrinkage cracks that form in the first weeks tight and straight instead of letting them open up.\n\nA residential driveway or garage floor is commonly detailed with #3 rebar at 18 inches on center, not because the code requires it, but because it is the detail that makes the slab last."
+      }
     }
   ]
 }
 </script>
 </head>
 <body data-page="rebar-calculator">
+  <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>
+            <li><a href="/">Home</a></li>
+            <li><span aria-current="page">Rebar Calculator</span></li>
+          </ol></div></nav>
+
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/">
@@ -239,14 +285,40 @@
     </button>
     <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
-        <li><a href="/">Slab Cost Calculator</a></li>
-        <li><a href="/concrete-calculator.html">Concrete Calculator</a></li>
-        <li><a href="/cost-per-square-foot.html">Cost Per Sq Ft</a></li>
-        <li><a href="/ready-mix-vs-bags.html">Ready-Mix vs Bags</a></li>
-        <li><a href="/driveway-cost.html">Driveway Cost</a></li>
-        <li><a href="/patio-cost.html">Patio Cost</a></li>
-        <li><a href="/rebar-calculator.html">Rebar Calculator</a></li>
+        <li><a href="/">Home</a></li>
+        <li class="nav-group">
+          <button type="button" class="nav-group__btn" aria-haspopup="true" aria-expanded="false">Calculators</button>
+          <div class="nav-group__menu" role="menu">
+        <div class="nav-group__section">
+          <a href="/bag-calculator.html"><strong>Bag Calculator</strong><span>Bag counts, weight and cost at every bag size</span></a>
+          <a href="/curing-time-calculator.html"><strong>Curing Time Calculator</strong><span>Walk-on, drive-on and full cure by temperature</span></a>
+          <a href="/gravel-calculator.html"><strong>Gravel & Mulch</strong><span>Volume, tons, coverage and price for aggregates</span></a>
+          <a href="/mix-ratio-calculator.html"><strong>Mix Ratio Calculator</strong><span>Proportions, w/c ratio, bags, sand and gravel</span></a>
+          <a href="/concrete-calculator.html"><strong>Volume & Bags</strong><span>Cubic yards, cubic feet and bag counts</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/control-joint-calculator.html"><strong>Control Joint Spacing</strong><span>Joint spacing, count and a layout diagram</span></a>
+          <a href="/slab-thickness-calculator.html"><strong>Slab Thickness Calculator</strong><span>Recommended thickness by use, load and soil</span></a>
+          <a href="/steps-calculator.html"><strong>Steps Calculator</strong><span>Per-step volume, landing, rebar and formwork</span></a>
+          <a href="/concrete-weight-calculator.html"><strong>Weight & Ground Load</strong><span>Slab weight, load per sq ft, soil bearing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/rebar-calculator.html"><strong>Rebar Calculator</strong><span>Bars, linear feet, lap splice, sticks and cost</span></a>
+          <a href="/sonotube-calculator.html"><strong>Sonotube Calculator</strong><span>Round column volume, footing, bags and bracing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/mortar-calculator.html"><strong>Mortar Calculator</strong><span>Blocks, bricks, mortar volume and bags</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/cost-per-square-foot.html"><strong>Cost Per Square Foot</strong><span>Installed price broken into every line item</span></a>
+          <a href="/driveway-cost.html"><strong>Driveway Cost</strong><span>Per sq ft and total by driveway size</span></a>
+          <a href="/patio-cost.html"><strong>Patio Cost</strong><span>Per sq ft and total by patio size</span></a>
+          <a href="/ready-mix-vs-bags.html"><strong>Ready-Mix vs Bags</strong><span>The breakeven point, side by side</span></a>
+        </div>          </div>
+        </li>
         <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -258,7 +330,7 @@
       <div>
         <span class="eyebrow">Rebar Calculator</span>
         <h1>How much <em>rebar</em> do I need?</h1>
-        <p class="hero-lede">Get the linear feet, bar count, chairs, and tie wire for a concrete slab by bar size and spacing — and see what it costs. Reinforcement is not required by the IRC for a residential slab, but it is what separates a slab that lasts 30 years from one that cracks in three.</p>
+        <p class="hero-lede">Get the linear feet, bar count, 20 foot sticks, lap splices, total weight, chairs and tie wire for a concrete slab by bar size and spacing. The calculator works out the bars in each direction, adds the embedment at the forms, and works out how many 20 foot lengths you will actually buy once the lap splices are taken into account — the number most take-off sheets leave out.</p>
         <div class="cluster mt-4">
           <a class="btn btn--primary" href="#calculator">Calculate rebar</a>
           <a class="btn btn--ghost" href="#faq">Rebar FAQ</a>
@@ -278,30 +350,51 @@
       <div class="sec-head">
         <span class="eyebrow">Rebar Calculator</span>
         <h2>Calculate rebar for a slab</h2>
-        <p>Enter the slab size, bar size, and spacing. The calculator works out the bars in each direction, adds embedment at the forms, and applies a waste allowance.</p>
+        <p>Enter the slab size, the bar size and the spacing. The calculator works out the bars in each direction, adds embedment at the forms, and applies a waste allowance.</p>
       </div>
 
       <div class="calc-layout">
         <div class="calc-panel">
           <div class="calc-panel__head"><span class="calc-panel__title">Slab &amp; Steel</span></div>
           <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
             <form id="rebar-form" autocomplete="off">
               <fieldset class="fieldset">
-                <legend>Slab</legend>
+                <legend>1 · The slab</legend>
                 <div class="field-grid">
                   <div class="field">
                     <label for="r-length">Length</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-length" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-length" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
                   </div>
                   <div class="field">
                     <label for="r-width">Width</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-width" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-width" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="r-thickness">Thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="r-thickness" value="4" min="1" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="r-app">Application</label>
+                    <div class="input-wrap">
+                      <select id="r-app">
+                        <option value="patio">Patio / walkway</option>
+                        <option value="shed">Shed / AC pad</option>
+                        <option value="driveway" selected>Driveway (cars)</option>
+                        <option value="garage">Garage floor</option>
+                        <option value="heavy">Heavy vehicle / RV pad</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="r-app-note">—</span>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="fieldset">
-                <legend>Reinforcement</legend>
+                <legend>2 · Reinforcement</legend>
                 <div class="field-grid">
                   <div class="field">
                     <label for="r-barsize">Bar size</label>
@@ -317,12 +410,12 @@
                   </div>
                   <div class="field">
                     <label for="r-spacing">Spacing</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-spacing" value="18" min="4" step="2" inputmode="decimal"><span class="unit">in o.c.</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-spacing" value="18" min="4" step="2" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in o.c.</span></div>
                     <span class="field__hint" id="r-spacing-note">every 18 in on center</span>
                   </div>
                   <div class="field">
                     <label for="r-embed">Embedment each end</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-embed" value="6" min="0" step="1" inputmode="decimal"><span class="unit">in</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-embed" value="6" min="0" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
                     <span class="field__hint">Bar length past the form</span>
                   </div>
                   <div class="field">
@@ -341,6 +434,10 @@
                   <span class="switch"><input type="checkbox" id="r-bothways" checked><span></span></span>
                 </div>
               </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="r-reset">Reset</button>
+              </div>
             </form>
           </div>
         </div>
@@ -356,29 +453,70 @@
             <div class="stat-grid">
               <div class="stat"><div class="stat__label">Slab area</div><div class="stat__value" id="r-area">—</div></div>
               <div class="stat"><div class="stat__label">One way only</div><div class="stat__value" id="r-ft-oneway">—</div></div>
+              <div class="stat"><div class="stat__label">Bars each way</div><div class="stat__value" id="r-bars-each">—</div></div>
+              <div class="stat"><div class="stat__label">20 ft sticks</div><div class="stat__value" id="r-sticks">—</div></div>
+              <div class="stat"><div class="stat__label">Lap splice</div><div class="stat__value" id="r-lap">—</div></div>
+              <div class="stat"><div class="stat__label">Number of splices</div><div class="stat__value" id="r-splices">—</div></div>
               <div class="stat"><div class="stat__label">Rebar material</div><div class="stat__value" id="r-material">—</div></div>
               <div class="stat"><div class="stat__label">Chairs (dobies)</div><div class="stat__value" id="r-chairs">—</div></div>
               <div class="stat"><div class="stat__label">Tie wire</div><div class="stat__value" id="r-ties">—</div></div>
               <div class="stat"><div class="stat__label">Total material</div><div class="stat__value" id="r-total">—</div></div>
               <div class="stat"><div class="stat__label">Material per sq ft</div><div class="stat__value" id="r-per-sqft">—</div></div>
               <div class="stat"><div class="stat__label">Installed per sq ft</div><div class="stat__value" id="r-installed">—</div></div>
+              <div class="stat"><div class="stat__label">Recommended detail</div><div class="stat__value" id="r-recommend">—</div></div>
             </div>
             <div class="verdict verdict--info" id="r-verdict">Enter your slab dimensions to see the rebar take-off.</div>
           </div>
         </aside>
       </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>Bars are counted in each direction separately. In each direction the count is the dimension divided by the spacing, rounded up, plus one — the extra bar is the one that sits on the form.</p>
+          <span class="formula">bars in one direction = ceil( dimension / spacing ) + 1
+length of each bar     = other dimension + 2 x embedment
+linear feet            = bars x bar length
+
+lap splice             = 40 x bar diameter
+#3 -> 15 in    #4 -> 20 in    #5 -> 25 in    #6 -> 30 in    #8 -> 40 in
+
+sticks (20 ft)         = ceil( total run / usable stick length )
+usable stick length   = 20 ft - lap splice
+splices                = sticks required - 1, per run
+
+chairs                 = slab area / 4 sq ft
+tie wire               = (bars x bars) ties, about 5 lb per 100 ties</span>
+          <p>The lap splice is the overlap between two lengths of bar, and it is the standard figure because a bar has to develop its full strength across that length. Forty bar diameters is the classical lap for a Grade 60 bar in normal-weight concrete with a 3/4 inch aggregate; epoxy-coated bar often needs 50 bar diameters, and the lap must be increased again in the case of a lap in a heavily loaded region.</p>
+          <p class="formula-note">Source: the 40 bar diameter lap splice is the standard detail for Grade 60 deformed bar; the International Residential Code (IRC R506.1) does not require structural reinforcement in a residential slab on grade, and the detail recommendations follow common residential slab detailing practice. Chairs are spaced at roughly one per 4 square feet, which is the common rule of thumb for keeping the mat at the correct height.</p>
+        </div>
+      </details>
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Reference</span>
-        <h2>Which reinforcement do you need?</h2>
+        <span class="eyebrow">Guide</span>
+        <h2>Using rebar correctly</h2>
       </div>
       <div class="grid grid-2" style="align-items:start;gap:48px">
         <div>
-          <h3>Rebar vs wire mesh vs fiber</h3>
+          <h3>What rebar actually does</h3>
+          <p>Concrete is strong in compression and almost useless in tension. It cracks at roughly <strong>500 to 700 psi</strong> of tension, while a properly designed reinforced concrete structure is expected to carry tens of thousands of pounds per square inch once the steel is involved. Rebar's job is to pick up the tension that the concrete cannot.</p>
+          <p>It does that by bridging the crack. Once the concrete cracks, the bar takes the load and, if it is properly anchored, holds the two halves together so the crack does not open further. That is why the <strong>lap splice</strong> matters: a bar that stops short of full strength leaves a weak point exactly where the concrete is most likely to crack.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Is rebar required by code?</h3>
+          <p>Not for a residential slab on grade. IRC R506.1 sets out the requirements for a residential slab on grade — 3 inch minimum thickness, a compacted base, and a vapor retarder where the ground is moist — and it does not call for structural steel. The code assumes a slab on grade does not span; it sits on the ground.</p>
+          <p>That does not mean rebar is pointless. It means the purpose of residential rebar is <strong>crack control</strong>, not structural capacity. It holds the shrinkage cracks that form in the first weeks tight and straight, which is the difference between a hairline crack and a gap you can put your fingers in.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Mesh, rebar or fibre?</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Option</th><th class="num">Cost / sq ft</th><th>Best for</th></tr></thead>
@@ -413,18 +551,37 @@
           <h3 class="mt-5" style="margin-bottom:12px">Bar sizes and weight</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Bar</th><th class="num">Diameter</th><th class="num">Weight / ft</th><th class="num">Bends</th></tr></thead>
+              <thead><tr><th>Bar</th><th class="num">Diameter</th><th class="num">Weight / ft</th><th class="num">Lap splice</th><th class="num">Price</th></tr></thead>
               <tbody>
-                <tr><td><strong>#3</strong></td><td class="num">3/8 in</td><td class="num">0.667 lb</td><td class="num">$0.85 / ft</td></tr>
-                <tr><td><strong>#4</strong></td><td class="num">1/2 in</td><td class="num">0.850 lb</td><td class="num">$1.05 / ft</td></tr>
-                <tr><td><strong>#5</strong></td><td class="num">5/8 in</td><td class="num">1.043 lb</td><td class="num">$1.28 / ft</td></tr>
-                <tr><td><strong>#6</strong></td><td class="num">3/4 in</td><td class="num">1.248 lb</td><td class="num">$1.55 / ft</td></tr>
-                <tr><td><strong>#8</strong></td><td class="num">1 in</td><td class="num">1.670 lb</td><td class="num">$2.35 / ft</td></tr>
+                <tr><td><strong>#3</strong></td><td class="num">3/8 in</td><td class="num">0.667 lb</td><td class="num">15 in</td><td class="num">$0.85 / ft</td></tr>
+                <tr><td><strong>#4</strong></td><td class="num">1/2 in</td><td class="num">0.850 lb</td><td class="num">20 in</td><td class="num">$1.05 / ft</td></tr>
+                <tr><td><strong>#5</strong></td><td class="num">5/8 in</td><td class="num">1.043 lb</td><td class="num">25 in</td><td class="num">$1.28 / ft</td></tr>
+                <tr><td><strong>#6</strong></td><td class="num">3/4 in</td><td class="num">1.248 lb</td><td class="num">30 in</td><td class="num">$1.55 / ft</td></tr>
+                <tr><td><strong>#8</strong></td><td class="num">1 in</td><td class="num">1.670 lb</td><td class="num">40 in</td><td class="num">$2.35 / ft</td></tr>
               </tbody>
             </table>
           </div>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Five things that go wrong</h3>
+          <ol class="steps">
+            <li><strong>The mat is on the ground.</strong> Set it on chairs so the bar sits in the lower third of the slab.</li>
+            <li><strong>The bars are not tied.</strong> Tie every crossing with annealed wire. An untied grid moves under the concrete and ends up wherever the concrete pushes it.</li>
+            <li><strong>Concrete is dumped on the grid.</strong> It pushes the mat down and the cover disappears. Keep the concrete ahead of the bars and never step on the grid.</li>
+            <li><strong>Not enough cover.</strong> At least 3/4 inch of concrete between the bar and the bottom, and 2 inches between the bar and the top in a 4 inch slab.</li>
+            <li><strong>The wrong lap.</strong> A butt-welded joint is not a lap splice, and a short lap is worse than no lap at all because it concentrates the stress.</li>
+          </ol>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Get an engineer involved for any slab that is structural — one that carries a building, a retaining wall, a vehicle that is not a car, or equipment. Also consult before using this take-off if the slab is suspended rather than on grade, if you are matching an existing drawing, or if the site has fill that has not been tested. And check locally: many jurisdictions require a permit and an inspection for a slab that will carry a vehicle or that is part of a permitted structure.</p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
     </div>
   </section>
 
@@ -433,7 +590,7 @@
       <div class="sec-head">
         <span class="eyebrow">FAQ</span>
         <h2>Rebar questions, answered</h2>
-        <p class="small muted"><span id="faq-count">19</span> questions, each with a real 2026 number.</p>
+        <p class="small muted"><span id="faq-count">24</span> questions, each with a real 2026 number.</p>
       </div>
       <div class="faq-nav">
         <a href="#faq-cost-per-sq-ft">How much does a concrete slab cost per squ…</a>
@@ -455,6 +612,11 @@
         <a href="#faq-rebar-cost">How much does rebar cost for a concrete sl…</a>
         <a href="#faq-rebar-drill">Should rebar be drilled into the existing…</a>
         <a href="#faq-rebar-placement">Where do I put the rebar in a concrete sla…</a>
+        <a href="#faq-rebar-sticks-20ft">How many 20 foot rebar sticks do I need fo…</a>
+        <a href="#faq-rebar-lap-length">How long is a rebar lap splice for each ba…</a>
+        <a href="#faq-rebar-chair-spacing">How many rebar chairs do I need?</a>
+        <a href="#faq-rebar-tie-wire">How much tie wire do I need to tie a rebar…</a>
+        <a href="#faq-rebar-code-required">Is rebar required by code for a residentia…</a>
       </div>
       <div class="faq" id="faq-list">
         <details class="faq-item" id="faq-cost-per-sq-ft">
@@ -620,6 +782,37 @@
             <p>Three common mistakes. Setting the grid directly on the base with no chairs, so it ends up too low. Pouring the concrete before the grid is fully tied, so it moves under the weight. And walking on the grid during the pour — you will push it down and it will not come back up on its own.</p>
             <p>Pour in <strong>layers</strong>, keeping the concrete ahead of the grid and never dumping concrete directly onto the bars.</p></div>
         </details>
+        <details class="faq-item" id="faq-rebar-sticks-20ft">
+          <summary class="faq-q">How many 20 foot rebar sticks do I need for a slab?</summary>
+          <div class="faq-a"><p>Count the sticks, not the linear feet. A <strong>20 foot stick</strong> is the standard length rebar is sold in, and each length has to be cut or spliced to fit your slab.</p>
+            <p>The important adjustment is the lap. If you need a 24 foot bar and the lap splice for #4 bar is <strong>20 inches</strong>, then two sticks give you 40 ft of bar, of which 1 ft 8 in is wasted in the overlap — so the usable length of each stick in a spliced run is about <strong>18 ft 4 in</strong>, not 20.</p>
+            <p>That is why the take-off sheet shows more sticks than a simple division by 20 suggests. A 20 × 20 ft slab at #3 rebar on 18 inch centers, both ways, needs about <strong>42 sticks</strong> once the laps are taken out.</p></div>
+        </details>
+        <details class="faq-item" id="faq-rebar-lap-length">
+          <summary class="faq-q">How long is a rebar lap splice for each bar size?</summary>
+          <div class="faq-a"><p>The standard lap is <strong>40 bar diameters</strong>, which gives:</p>
+            <p><ul><li>#3 (3/8 in) — 15 inches</li><li>#4 (1/2 in) — 20 inches</li><li>#5 (5/8 in) — 25 inches</li><li>#6 (3/4 in) — 30 inches</li><li>#8 (1 in) — 40 inches</li></ul></p>
+            <p>Forty diameters is the classical lap for a Grade 60 bar in normal-weight concrete with 3/4 inch aggregate. Two cases need more: <strong>epoxy-coated bar</strong> often requires <strong>50 diameters</strong>, and a lap inside a heavily loaded region needs to be extended again.</p>
+            <p>A lap that is too short is worse than no lap at all, because it concentrates the stress at the weakest point instead of failing gradually.</p></div>
+        </details>
+        <details class="faq-item" id="faq-rebar-chair-spacing">
+          <summary class="faq-q">How many rebar chairs do I need?</summary>
+          <div class="faq-a"><p>About <strong>one chair per 4 square feet</strong> of slab. A 20 × 20 ft slab is 400 sq ft, so that is roughly <strong>100 chairs</strong> at about $0.85 each.</p>
+            <p>Chairs are what set the height of the rebar, and the height is the thing that matters. A mat that rests on the sub-base or on the vapor barrier is effectively at the bottom of the slab, where it does almost nothing — the tension in a slab develops in the upper third.</p>
+            <p>In a 4 inch slab the bar should sit about <strong>1 inch above the base</strong>. In a 6 inch slab, about 2 inches. That is what the chairs are for, and it is the most common mistake on residential pours because the error is invisible once the concrete is down.</p></div>
+        </details>
+        <details class="faq-item" id="faq-rebar-tie-wire">
+          <summary class="faq-q">How much tie wire do I need to tie a rebar grid?</summary>
+          <div class="faq-a"><p>About <strong>5 lb of annealed tie wire per 100 ties</strong>. A tie is needed at every crossing of the grid, so the count is the number of bars in one direction multiplied by the number in the other.</p>
+            <p>For a 20 × 20 ft slab at 18 inch on center there are about 15 bars each way, so that is roughly <strong>225 ties</strong> and a little over <strong>11 lb of tie wire</strong> — around $35 of wire for the whole slab.</p>
+            <p>Use <strong>annealed</strong> tie wire, not general purpose fencing wire. It is soft enough to twist by hand with a tie hook, and it will not snap when you tighten it.</p></div>
+        </details>
+        <details class="faq-item" id="faq-rebar-code-required">
+          <summary class="faq-q">Is rebar required by code for a residential concrete slab?</summary>
+          <div class="faq-a"><p>No. <strong>IRC R506.1</strong> covers residential slabs on grade and does not call for structural reinforcement. It requires a minimum 3 inch slab, a compacted base, and a vapor retarder where the ground is moist. The code assumes a slab on grade does not span — it sits on the ground, and the ground holds it up.</p>
+            <p>That does not make rebar pointless. In a residential slab the purpose is <strong>crack control</strong> rather than structural capacity: the bar holds the shrinkage cracks that form in the first weeks tight and straight instead of letting them open up.</p>
+            <p>A residential driveway or garage floor is commonly detailed with #3 rebar at 18 inches on center, not because the code requires it, but because it is the detail that makes the slab last.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -652,38 +845,56 @@
           </span>
           <span class="brand-name">Pour<span>Cost</span></span>
         </a>
-        <p>Free concrete slab cost calculator and estimating tools. 2026 U.S. pricing benchmarks you can override with your own local quotes.</p>
+        <p>Free concrete calculators with the formula shown. 2026 U.S. pricing benchmarks you can override with your own local quotes.</p>
         <p class="small" style="color:#6b7280">Planning estimates only. Not a quote, contract, structural design, or code determination.</p>
       </div>
       <div>
         <h4>Calculators</h4>
         <ul>
-          <li><a href="/">Concrete Slab Cost Calculator</a></li>
-          <li><a href="/concrete-calculator.html">Concrete Volume &amp; Bags</a></li>
-          <li><a href="/ready-mix-vs-bags.html">Ready-Mix vs Bags</a></li>
+          <li><a href="/">Concrete Slab Cost</a></li>
           <li><a href="/rebar-calculator.html">Rebar Calculator</a></li>
+          <li><a href="/mix-ratio-calculator.html">Mix Ratio Calculator</a></li>
+          <li><a href="/slab-thickness-calculator.html">Slab Thickness</a></li>
+          <li><a href="/bag-calculator.html">Bag Calculator</a></li>
+          <li><a href="/sonotube-calculator.html">Sonotube Calculator</a></li>
+          <li><a href="/control-joint-calculator.html">Control Joint Spacing</a></li>
+          <li><a href="/steps-calculator.html">Steps Calculator</a></li>
+          <li><a href="/curing-time-calculator.html">Curing Time</a></li>
         </ul>
       </div>
       <div>
-        <h4>Cost Guides</h4>
+        <h4>More tools</h4>
+        <ul>
+          <li><a href="/concrete-calculator.html">Volume &amp; Bags</a></li>
+          <li><a href="/concrete-weight-calculator.html">Weight &amp; Load</a></li>
+          <li><a href="/gravel-calculator.html">Gravel &amp; Mulch</a></li>
+          <li><a href="/mortar-calculator.html">Mortar Calculator</a></li>
+          <li><a href="/ready-mix-vs-bags.html">Ready-Mix vs Bags</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cost guides</h4>
         <ul>
           <li><a href="/cost-per-square-foot.html">Cost Per Square Foot</a></li>
-          <li><a href="/driveway-cost.html">Concrete Driveway Cost</a></li>
-          <li><a href="/patio-cost.html">Concrete Patio Cost</a></li>
+          <li><a href="/driveway-cost.html">Driveway Cost</a></li>
+          <li><a href="/patio-cost.html">Patio Cost</a></li>
           <li><a href="/faq.html">Concrete Slab FAQ</a></li>
         </ul>
       </div>
       <div>
-        <h4>Reference</h4>
+        <h4>About</h4>
         <ul>
           <li><a href="/about.html">Pricing &amp; Methodology</a></li>
-          <li><a href="/about.html#sources">Sources</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
         </ul>
       </div>
     </div>
+    <div class="ad-slot ad-slot--min"><!-- AdSense slot: footer --></div>
     <div class="footer-bottom">
-      <span>&copy; <span data-year>2026</span> PourCost. Prices last reviewed October 2026.</span>
+      <span>&copy; <span data-year>2026</span> PourCost. Prices last reviewed November 2026.</span>
       <span>Estimates only — always get 3 local quotes.</span>
     </div>
     <p class="footer-disclaimer">This calculator provides estimates. Always consult a professional for structural requirements.</p>
@@ -694,5 +905,15 @@
 <script src="/assets/js/faq.js"></script>
 <script src="/assets/js/app.js"></script>
 <script src="/assets/js/calc-rebar.js"></script>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie notice" hidden>
+  <div class="cookie-banner__inner">
+    <p class="cookie-banner__text">We use cookies to measure traffic and to show advertising. You can accept all cookies, keep only the ones needed to run the site, or read the <a href="/privacy.html">privacy policy</a> before deciding.</p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-consent="accept">Accept all</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="essential">Essential only</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="settings">Details</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

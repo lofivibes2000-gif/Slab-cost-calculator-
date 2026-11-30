@@ -30,3 +30,6 @@ test-results/
 playwright-report/
 shots/
 *.log
+
+# Agent build spec — development instruction, not part of the published site
+AGENT_SPEC.md

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "steps-volume-per-step",
+    "q": "How much concrete does one step need?",
+    "a": "One step is <strong>rise × run × width</strong> — but that is only the top step. The second step is two rises deep, the third is three, and so on, because the flight is a stack of wedges.\n\nThe total for a flight of <em>n</em> steps is <strong>rise × run × width × n(n + 1) ÷ 2</strong>. That triangular series is the whole reason a flight of steps needs noticeably more concrete than a simple multiplication suggests.\n\nA worked example: four steps at a 7 inch rise, a 10 inch run and 4 feet wide need <strong>19.4 cubic feet</strong> for the flight — not 9.7."
+  },
+  {
+    "id": "steps-number-of-risers",
+    "q": "How many steps do I need for a given floor height?",
+    "a": "Divide the total rise by the rise of one step. A 42 inch drop at a 7 inch rise needs <strong>6 risers</strong>.\n\nThe detail people get wrong: a flight with 6 risers has <strong>5 treads</strong>, because the upper floor is itself the last landing. If you build 6 treads you have made every step one rise too low.\n\nResidential codes usually cap the rise at about <strong>7¾ inches</strong> and require at least a <strong>10 inch</strong> tread, and they also require a consistent rise across the flight — a step that is slightly different is a trip hazard and, in a commercial setting, a code violation."
+  },
+  {
+    "id": "steps-7-7-rule",
+    "q": "What does the 7-7 rule for steps mean?",
+    "a": "It is the old residential convention that the rise in inches plus the run in inches should equal about <strong>17</strong> — so a 7 inch rise goes with a 10 inch run, giving 17.\n\nIt is a comfortable proportion rather than a code rule. Building codes specify the limits directly instead: for residential stairs the maximum rise is typically about <strong>7¾ inches</strong> and the minimum tread <strong>10 inches</strong>, with consistent spacing across the flight.\n\nFor commercial or public stairs the rules are tighter, and handrail geometry, tread contrast and landing dimensions all get checked. Check the local code before cutting the stringers."
+  },
+  {
+    "id": "steps-formwork",
+    "q": "How strong does the formwork for concrete steps need to be?",
+    "a": "Strong enough to hold several tons of wet concrete at once without flexing, because a form that bows changes the tread depths and you will feel it underfoot for years.\n\nStep forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. Brace them against the direction the wet concrete pushes — outward and forward — and screw the two halves together so the form can be stripped and reused.\n\nLeave the forms on for at least <strong>24 hours</strong> in warm weather and <strong>48 hours</strong> in cool weather, then cure the whole flight as one slab."
+  },
+  {
+    "id": "steps-rebar-continuous",
+    "q": "How much rebar do concrete steps need?",
+    "a": "Not much — a flight of steps is not a suspended structure, and it does not need a mat. What it needs is <strong>continuity</strong>: a length of rebar running the length of the flight, set about <strong>2 inches from the bottom</strong> of each step, tying the whole flight together so it does not crack along the construction joints between steps.\n\nOne continuous bar per step is the usual detail, and where two lengths meet they lap by <strong>40 bar diameters</strong> — 20 inches for #4 bar.\n\nCover matters more than quantity. Set the bar on chairs or blocks so it sits in the lower third of the step rather than lying on the bottom, where it would rust and spall the concrete."
+  }
+]

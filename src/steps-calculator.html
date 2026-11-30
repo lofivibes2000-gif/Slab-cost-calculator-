@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Steps Calculator — Volume, Bags &amp; Rebar for a Flight | PourCost</title>
+<meta name="description" content="Free concrete steps calculator. Get the concrete volume per step and total, bag counts, rebar requirement, formwork notes and cost for a flight of steps with a landing.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="steps-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Steps Calculator</span>
+        <h1>How much concrete for <em>the steps</em>?</h1>
+        <p class="hero-lede">Steps are the classic place to underestimate concrete, because the bottom of a flight is a wedge, not a box. The top step is one rise deep; the bottom step is six or seven rises deep. Add the landing and the formwork has to hold several tons of wet concrete at once while it is still plastic. This calculator gives you the volume of each individual step, the total for the flight, the bag counts, the rebar the flight needs and the length of formwork you will build — with a drawing of the profile scaled to your rise and run.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate the steps</a>
+          <a class="btn btn--ghost" href="#faq">Steps FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The trap</div>
+        <div class="card__title">A flight is a stack of wedges</div>
+        <p class="small">Three steps at a 7 inch rise and a 10 inch run, 4 feet wide, need <strong>0.43 cubic yards</strong> — not 0.29. The volume under the steps is the sum of every step's depth, and the bottom step carries all of them at once.</p>
+        <p class="small mb-0">The same flight in 80 lb bags is about <strong>25 bags</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Steps Calculator</span>
+        <h2>Calculate concrete for a flight of steps</h2>
+        <p>Enter the number of steps, the rise and run, and the width. Add a landing if you have one.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Flight &amp; Landing</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="steps-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The flight</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="s-steps">Number of steps</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-steps" value="3" min="1" max="20" step="1" inputmode="decimal"><span class="unit">steps</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-rise">Rise</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-rise" value="7" min="1" max="20" step="0.25" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint">Height of one step</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-run">Run</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-run" value="10" min="4" max="24" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint">Depth of one tread</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-width">Width</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-width" value="4" min="1" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · The landing</legend>
+                <div class="switch-row">
+                  <label for="s-haslanding">Include a landing</label>
+                  <span class="switch"><input type="checkbox" id="s-haslanding"><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="s-landlen">Landing length</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landlen" value="4" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-landwid">Landing width</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landwid" value="4" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-landthick">Landing thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landthick" value="4" min="0" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · Reinforcement &amp; waste</legend>
+                <div class="switch-row">
+                  <label for="s-rebar">Include rebar</label>
+                  <span class="switch"><input type="checkbox" id="s-rebar" checked><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="s-barsize">Bar size</label>
+                    <div class="input-wrap">
+                      <select id="s-barsize">
+                        <option value="3">#3 (3/8 in)</option>
+                        <option value="4" selected>#4 (1/2 in)</option>
+                        <option value="5">#5 (5/8 in)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="s-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="s-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="s-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Steps Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Total concrete volume</div>
+              <div class="headline-cost__value" id="s-volume">—</div>
+              <div class="headline-cost__sub"><span id="s-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Volume per step</div><div class="stat__value" id="s-perstep">—</div></div>
+              <div class="stat"><div class="stat__label">Flight volume</div><div class="stat__value" id="s-flight">—</div></div>
+              <div class="stat"><div class="stat__label">Landing volume</div><div class="stat__value" id="s-landing">—</div></div>
+              <div class="stat"><div class="stat__label">80 lb bags</div><div class="stat__value" id="s-bags80">—</div></div>
+              <div class="stat"><div class="stat__label">60 lb bags</div><div class="stat__value" id="s-bags60">—</div></div>
+              <div class="stat"><div class="stat__label">Total weight</div><div class="stat__value" id="s-weight">—</div></div>
+              <div class="stat"><div class="stat__label">Rebar</div><div class="stat__value" id="s-rebar-out">—</div></div>
+              <div class="stat"><div class="stat__label">Formwork</div><div class="stat__value" id="s-form">—</div></div>
+              <div class="stat"><div class="stat__label">Material cost</div><div class="stat__value" id="s-cost">—</div></div>
+              <div class="stat"><div class="stat__label">Total height</div><div class="stat__value" id="s-height">—</div></div>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Step profile</h4>
+            <div class="diagram">
+              <div id="s-diagram"></div>
+              <p class="diagram__caption" id="s-caption">—</p>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Volume by step</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Step</th><th class="num">Depth</th><th class="num">Volume</th></tr></thead>
+                <tbody id="s-table"></tbody>
+              </table>
+            </div>
+
+            <div class="verdict verdict--info" id="s-verdict">Enter the flight dimensions to see the take-off.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>A flight of steps is a stack of wedges. Step one is one rise deep, step two is two rises deep, and so on, so the volume under the flight is the sum of that series — not the top step multiplied by the number of steps.</p>
+          <span class="formula">depth of step i   = i x rise
+volume of step i  = rise x run x width x i
+
+flight volume     = rise x run x width x (1 + 2 + ... + n)
+                  = rise x run x width x n(n + 1) / 2
+
+landing volume    = length x width x thickness
+
+total volume      = flight volume + landing volume
+bags              = total volume (ft³) x (1 + waste%) / yield per bag
+lap splice        = 40 x bar diameter</span>
+          <p>All lengths in the model are feet and the rise, run and thickness are inches. Formwork length is the perimeter of the stepped profile: two risers and treads for each side, plus the risers across the front of the flight and the edge of the landing.</p>
+          <p class="formula-note">Source: standard stair geometry and the standard bar lap splice of 40 bar diameters. The formula assumes the bottom of the flight sits on firm ground and that the steps are cast as one monolithic pour against a form set to the stepped profile. It does not include the concrete in a thickened base slab under the flight, which many designs use — add that as a landing or a separate slab.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Setting out and building steps</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>How many steps do you need?</h3>
+          <p>Divide the total rise — the floor-to-floor height, or the height from the landing to the upper floor — by the rise of one step. The result is the number of risers. Remember that a flight has one fewer tread than it has risers, because the upper floor is itself the last landing.</p>
+          <p>A <strong>7 inch rise with a 10 inch run</strong> is the familiar residential proportion and satisfies the classic 7/7 rule — rise and run in inches summing to about 17. Building codes set their own limits, typically a maximum rise of about 7¾ inches and a minimum tread of about 10 inches for residential stairs, and they vary. Check the local code before you cut the stringers.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">The formwork is the hard part</h3>
+          <p>Step forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. The form has to hold the full weight of the wet concrete in the bottom of the flight — several tons for a typical set of steps — without flexing, because a form that bows changes the tread depths.</p>
+          <p>Brace the forms well, and brace them against the direction the wet concrete pushes, which is outward and forward. Many people build the form in two halves and screw them together so it can be stripped and reused.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Rebar in a flight</h3>
+          <p>Steps do not need much steel — they are not a suspended structure. What they need is continuity. A length of rebar running the length of the flight, set about 2 inches from the bottom of each step, ties the whole flight together and stops it cracking along the construction joints between steps. One continuous bar per step is the usual detail, and it needs to lap with the next length by 40 bar diameters.</p>
+          <p>Cover matters more than quantity. Concrete that is not covered rusts, and rust expands and spalls the concrete. Use chairs or blocks so the bar sits in the lower third of the step, not on the bottom.</p>
+        </div>
+        <div>
+          <h3>Pouring the flight</h3>
+          <ul>
+            <li><strong>Pour from the bottom up.</strong> Fill the deepest part of the flight first and work upward. Pours that start at the top push the concrete down into forms that cannot take it.</li>
+            <li><strong>Keep it moving.</strong> Have the next batch mixed before you need it, or you will get a cold joint in the middle of a step.</li>
+            <li><strong>Consolidate as you go.</strong> Rod or vibrate the bottom of the flight. Air trapped at the base of a step is the classic void that shows up years later.</li>
+            <li><strong>Strike the nosings.</strong> The front edge of each tread should be rounded slightly, and the riser face should be tooled to shed water.</li>
+            <li><strong>Keep the forms on for at least 24 hours</strong> in warm weather and 48 hours in cool weather, and cure the whole flight as one slab.</li>
+          </ul>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Worked example</h3>
+          <p>Four steps, a 7 inch rise, a 10 inch run, 4 feet wide, with a 4 × 4 ft landing at 4 inches thick:</p>
+          <ul>
+            <li>Flight: 7 × 10 × 48 × (4 × 5 ÷ 2) = 33,600 in³ = <strong>19.4 ft³</strong></li>
+            <li>Landing: 4 × 4 × (4 ÷ 12) = <strong>5.3 ft³</strong></li>
+            <li>Total: 24.8 ft³, or <strong>0.92 cubic yards</strong></li>
+            <li>With 10% waste: 27.2 ft³ = <strong>46 bags of 80 lb mix</strong></li>
+          </ul>
+          <p>That is a big pour for bags. The equivalent ready-mix is a single short load, and at 0.9 cubic yards you would be paying a short-load fee for the privilege.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Steps at the entrance to a commercial building, any flight that is part of an accessible route, and any set of steps carrying a guardrail or a handrail are regulated work. The rise, the run, the tread contrast and the handrail geometry all get checked, and a mistake there is a code problem rather than a concrete problem. Free public stairways and commercial exteriors are exactly where the rules bite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Concrete steps questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Price the flight and the landing</h2>
+          <p>The slab cost calculator prices the forms, the rebar, the labor and the finishing.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/bag-calculator.html">Bag calculator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-steps.js"></script>
+</body>
+</html>

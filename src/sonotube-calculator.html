@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonotube Calculator — Volume, Bags &amp; Cost for Round Columns | PourCost</title>
+<meta name="description" content="Free sonotube calculator. Get the concrete volume per tube and total, 40/50/60/80 lb bag counts, ready-mix volume, cost comparison and bracing notes for round columns.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="sonotube-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Sonotube Calculator</span>
+        <h1>Concrete for a <em>round column</em></h1>
+        <p class="hero-lede">A sonotube is a cardboard cylinder you fill with concrete to make a round column — a deck post, a porch support, a footing for a deck ledger, a column for a carport. The arithmetic is simple; the traps are not. A tube has to be braced hard enough to resist the pressure of the wet concrete inside it, a wider column needs a disproportionately bigger footing, and the pour has to go in fast enough to fill the tube but slow enough not to blow it out. This calculator gives you the volume per tube and in total, the bag counts for every bag size, the ready-mix order, and the cost of each route.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate the column</a>
+          <a class="btn btn--ghost" href="#faq">Sonotube FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The pressure rule</div>
+        <div class="card__title">Brace anything over 4 feet</div>
+        <p class="small">Wet concrete pushes outward on the tube at about <strong>13 pounds per square inch per foot of height</strong>. A 12 inch tube 4 feet tall develops roughly <strong>1,700 lb</strong> of outward pressure at the base — enough to bow a thin cardboard tube completely.</p>
+        <p class="small mb-0">Above 4 feet, brace the tube on at least two sides with timber cleats screwed to the form, and tie the braces back to something rigid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Sonotube Calculator</span>
+        <h2>Volume, bags and cost for round columns</h2>
+        <p>Enter the tube size, the height and how many you need.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Tube &amp; Footing</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="sono-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The tube</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="n-diameter">Tube diameter</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-diameter" value="12" min="4" max="48" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint" id="n-dia-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="n-height">Tube height</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-height" value="4" min="0.5" step="0.25" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="n-count">Number of tubes</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-count" value="1" min="1" step="1" inputmode="decimal"><span class="unit">tubes</span></div>
+                  </div>
+                </div>
+                <div class="chips" style="margin-top:var(--s3)" id="n-sizes">
+                  <button type="button" class="chip" data-dia="8" aria-pressed="false">8 in</button>
+                  <button type="button" class="chip" data-dia="10" aria-pressed="false">10 in</button>
+                  <button type="button" class="chip" data-dia="12" aria-pressed="true">12 in</button>
+                  <button type="button" class="chip" data-dia="16" aria-pressed="false">16 in</button>
+                  <button type="button" class="chip" data-dia="20" aria-pressed="false">20 in</button>
+                  <button type="button" class="chip" data-dia="24" aria-pressed="false">24 in</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · Footing</legend>
+                <div class="switch-row">
+                  <label for="n-hasfooting">Include a footing pad</label>
+                  <span class="switch"><input type="checkbox" id="n-hasfooting" checked><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="n-footdia">Footing diameter</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-footdia" value="18" min="6" max="72" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="n-footthick">Footing thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-footthick" value="8" min="2" max="24" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 &nbsp;Material</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="n-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="n-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="n-bag">Preferred bag size</label>
+                    <div class="input-wrap">
+                      <select id="n-bag">
+                        <option value="40">40 lb</option>
+                        <option value="50">50 lb</option>
+                        <option value="60" selected>60 lb</option>
+                        <option value="80">80 lb</option>
+                      </select>
+                    </div>
+                    <span class="field__hint">Used for the headline bag count</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="n-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Column Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Total concrete volume</div>
+              <div class="headline-cost__value" id="n-volume">—</div>
+              <div class="headline-cost__sub"><span id="n-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Per tube</div><div class="stat__value" id="n-per-tube">—</div></div>
+              <div class="stat"><div class="stat__label">Tubes</div><div class="stat__value" id="n-count-out">—</div></div>
+              <div class="stat"><div class="stat__label">Footing volume</div><div class="stat__value" id="n-footvol">—</div></div>
+              <div class="stat"><div class="stat__label">Total weight</div><div class="stat__value" id="n-weight">—</div></div>
+              <div class="stat"><div class="stat__label">In tons</div><div class="stat__value" id="n-tons">—</div></div>
+              <div class="stat"><div class="stat__label">Bags needed</div><div class="stat__value" id="n-bags">—</div></div>
+              <div class="stat"><div class="stat__label">Truck loads</div><div class="stat__value" id="n-trucks">—</div></div>
+              <div class="stat"><div class="stat__label">Bag cost</div><div class="stat__value" id="n-bagcost">—</div></div>
+              <div class="stat"><div class="stat__label">Ready-mix cost</div><div class="stat__value" id="n-rmcost">—</div></div>
+              <div class="stat"><div class="stat__label">Column pressure</div><div class="stat__value" id="n-pressure">—</div></div>
+              <div class="stat"><div class="stat__label">Bracing</div><div class="stat__value" id="n-brace">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="n-verdict">Enter the tube size and height to see the volume.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>A tube is a cylinder, so the volume is the base area multiplied by the height. The footing is treated as a flat cylinder of the same kind.</p>
+          <span class="formula">volume per tube = pi x r² x h      (r in feet, h in feet)
+volume per foot  = pi x (diameter in / 24)²
+
+footing volume   = pi x (footing diameter in / 24)² x (footing thickness in / 12)
+
+total volume      = (volume per tube x number of tubes) + footing volume
+bags              = total volume (ft³) x (1 + waste%) / yield per bag
+
+column pressure  = 0.433 x concrete weight (lb/ft³) x height (ft)
+                  = about 13 lb per sq in per foot of height</span>
+          <p>Column pressure is the hydrostatic pressure the wet concrete exerts on the tube wall. At 150 lb/ft³, each foot of concrete height adds about 0.433 × 150 = 65 lb per square inch of pressure at the base, which is roughly 13 psi per foot of height.</p>
+          <p class="formula-note">Source: standard cylinder geometry and the hydrostatic relation p = γh for a liquid of unit weight γ. Bracing guidance follows common practice for cardboard column forms: tubes over 4 feet need external bracing, and taller tubes need more of it. Ready-mix comparison uses the 2026 typical rate of $155 per cubic yard plus a $120 delivery fee, and a 10 cubic yard truck.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Sonotubes, footings and bracing</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>Tube diameters and what they are for</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Diameter</th><th class="num">Per foot</th><th class="num">4 ft column</th><th>Typical use</th></tr></thead>
+              <tbody id="n-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Volume per foot of height, and the total for a 4 foot column.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">The footing is not optional</h3>
+          <p>A round column concentrates its load onto a small area. A 12 inch column on a 12 inch footing puts the whole load onto 113 square inches of soil. The usual rule is a footing diameter of <strong>the column diameter plus 6 inches</strong>, with the concrete spread out over the full depth so the column and the footing act as one piece.</p>
+          <p>Digging a round hole and setting the tube directly into it is a cheaper detail for a non-structural post — a deck baluster post, for example — but it is not a footing, and it will settle. Anything that carries load needs the spread.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Pouring a tube</h3>
+          <ul>
+            <li><strong>Fill in one continuous pour.</strong> A cold joint halfway up a column is a crack line straight through it.</li>
+            <li><strong>Have the next batch ready.</strong> For a 12 inch tube 4 feet tall that is about 3.1 cubic feet — roughly two wheelbarrows. Mix it before you need it, not after.</li>
+            <li><strong>Brace before you pour, not during.</strong> The tube will move the moment the concrete starts landing in it.</li>
+            <li><strong>Consolidate with a rod or vibrator.</strong> Air trapped against the tube wall leaves a void that lets water in later.</li>
+            <li><strong>Leave the tube in place</strong> for at least 24 hours in warm weather, and longer in cool weather. The cardboard holds the moisture in.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The bracing rule</h3>
+          <p>Wet concrete is heavy and it pushes outward in every direction. A 12 inch tube 4 feet tall develops about <strong>1,700 lb of pressure</strong> at its base — nearly a ton of sideways force on a cylinder made of cardboard. A tube that bows is a column that is out of plumb and has lost section.</p>
+          <p>The practical rule: <strong>brace any tube over 4 feet tall</strong>, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace it in three or four directions and consider a purpose-made column form instead.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Cardboard or PVC?</h3>
+          <p>Cardboard sonotubes are cheaper, lighter and far easier to cut, and they disintegrate once the concrete cures. PVC forms cost more, are reusable, and can be stripped to expose an aggregate finish. For a one-off column, cardboard is the sensible answer.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> A round column carrying a roof, a beam or a deck is a structural element and needs an engineer's sizing — the diameter, the reinforcement and the footing all have to work together, and the code sets a minimum for any column supporting a structure. Get an engineer involved if the column carries anything structural, sits on fill, is exposed to the side of a building where it will be in the rain, or is part of a deck that people will lean on. And check locally: many jurisdictions require a permit and inspection for a footing, even a small one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Sonotube questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Price the column and the footing</h2>
+          <p>The slab cost calculator prices the footing, forms, reinforcement and labor together.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/concrete-calculator.html">Volume &amp; bags</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-sonotube.js"></script>
+</body>
+</html>

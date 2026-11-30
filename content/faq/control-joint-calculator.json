@@ -1,0 +1,27 @@
+[
+  {
+    "id": "joint-spacing-4inch-slab",
+    "q": "How far apart should control joints be in a 4 inch slab?",
+    "a": "Every <strong>8 to 12 feet</strong>, with <strong>10 feet</strong> the usual choice for a 4 inch slab. The rule of thumb is that the spacing in feet is two to three times the slab thickness in inches, so a 4 inch slab wants joints every 8 to 12 feet.\n\nBelow <strong>5 feet</strong> the rule stops working. A joint that close creates a weakened strip rather than a controlled crack, and the slab is more likely to break along it than to crack nicely down it.\n\nAbove <strong>15 feet</strong> on a thin slab, shrinkage over that span becomes large enough that the crack will not stay inside the joint. That is the point at which an expansion joint or a thicker slab is the better answer."
+  },
+  {
+    "id": "joint-saw-timing",
+    "q": "When should I saw cut a concrete slab?",
+    "a": "Within <strong>4 to 8 hours</strong> of finishing, while the concrete is soft enough to cut but has stiffened enough not to ravel. In warm weather that window can close by early afternoon, so on a hot day you need to be ready to saw immediately after the pour.\n\nCut too early and the edges ravel as the blade goes through; cut too late and random shrinkage cracking has already started, which defeats the entire purpose.\n\nFor a small slab you can use a hand-held groover instead of a saw. The groove needs to be at least <strong>1/4 inch wide and 1/4 inch deep</strong> to work as a crack plane."
+  },
+  {
+    "id": "joint-too-close",
+    "q": "What happens if you put control joints too close together?",
+    "a": "You create a weakened zone rather than a controlled crack. The slab ends up with a strip of concrete along each joint that is thinner in effective section than the middle of the panel, and that strip is where it breaks.\n\nThe usual symptom is a crack that runs along the joint line — so the joint did its job, but the panel beside it cracked anyway. It is the same failure you would get from a slab with no joints at all, with the added disadvantage that the surface is now full of lines.\n\nFor a 4 inch slab the lower limit is <strong>5 feet</strong>. Below that, control the cracking with reinforcement and good curing instead."
+  },
+  {
+    "id": "joint-sealing",
+    "q": "Do control joints need to be sealed?",
+    "a": "Yes. A control joint that is left open collects dirt, traps water and lets that water reach the base — which is how a joint becomes the place where the slab starts to fail rather than the place where it cracked cleanly.\n\nFill the joint with a <strong>flexible concrete sealant</strong>, not grout and not mortar. A rigid filler will crack the joint edges, because the joint is supposed to move.\n\nFor a <strong>control joint</strong> the right product is a semi-rigid polyurethane or polysulfide sealant that will stretch with the joint as it opens. For an <strong>expansion joint</strong> you want a preformed compressible filler — a closed-cell foam backer rod — and a sealant over the top.\n\nSeal after the slab has dried enough for the sealant to adhere, which is normally around 28 days."
+  },
+  {
+    "id": "joint-first-position",
+    "q": "Where do I put the first control joint in a slab?",
+    "a": "Measure in from a corner and work out how many equal panels the slab should have, then place a joint at every panel boundary. The aim is roughly <strong>square panels</strong> — a 20 x 40 ft slab wants joints every 10 ft, giving four 10 x 10 ft panels, not two 20 x 20 ft ones.\n\nWork from the <strong>long dimension</strong> first, because that gives the most even panels, and take the joint all the way to the form on each side. A joint that stops short of the edge leaves the slab restrained where it is most likely to crack.\n\nThe second rule is to keep the panel <strong>area</strong> roughly constant rather than the panel width. A slab that tapers needs joints spaced by area, not by a fixed number of feet."
+  }
+]

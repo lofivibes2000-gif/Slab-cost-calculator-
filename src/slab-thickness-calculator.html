@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Slab Thickness Calculator — How Thick Should It Be? | PourCost</title>
+<meta name="description" content="Free concrete slab thickness calculator. Get the recommended thickness in inches and millimetres for a patio, shed, driveway, RV pad or garage floor, with load and soil warnings.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="slab-thickness-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Slab Thickness Calculator</span>
+        <h1>How thick should <em>your slab</em> be?</h1>
+        <p class="hero-lede">Thickness is not a preference — it is the single number that decides whether a slab survives. Too thin and it cracks under a car, a frost heave or its own weight; too thick and you are paying for concrete nobody asked for. This calculator takes what you are building on, what will sit on it and what is underneath, and returns a recommended thickness range in inches and millimetres, together with the mix strength and reinforcement that go with it. It also tells you, plainly, when the answer has moved past what a rule of thumb can cover.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Check my thickness</a>
+          <a class="btn btn--ghost" href="#faq">Thickness FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The common mistake</div>
+        <div class="card__title">Four inches is not always four inches</div>
+        <p class="small">A 4 inch patio slab on firm soil is fine. The same <strong>4 inch slab</strong> on a driveway carrying a pickup, on soft fill, in a frost pocket, is not — and the failure looks like random cracking that appears a year later.</p>
+        <p class="small mb-0">The variable that moves the answer most is not the slab. It is what sits on it and what sits under it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Thickness Calculator</span>
+        <h2>Recommended slab thickness</h2>
+        <p>Choose what you are building, what will sit on it, and what is under it.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Use, Load &amp; Soil</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="thick-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · What are you building?</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="t-thickness">Your slab thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="t-thickness" value="4" min="1" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint" id="t-thickness-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="t-app">Application</label>
+                    <div class="input-wrap">
+                      <select id="t-app">
+                        <option value="sidewalk">Sidewalk / walkway</option>
+                        <option value="patio" selected>Patio / terrace</option>
+                        <option value="shed">Shed / AC pad</option>
+                        <option value="steps">Steps / stoop</option>
+                        <option value="garage">Garage floor slab</option>
+                        <option value="driveway">Driveway (cars)</option>
+                        <option value="drivewayHeavy">Driveway (trucks, RV, boat)</option>
+                        <option value="rv">RV / trailer pad</option>
+                        <option value="commercial">Commercial / warehouse floor</option>
+                        <option value="post">Post / pole footing</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="t-app-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · What will sit on it?</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="t-load">Design load</label>
+                    <div class="input-wrap">
+                      <select id="t-load">
+                        <option value="0" selected>None — pedestrian only</option>
+                        <option value="3500">Passenger car (~3,500 lb)</option>
+                        <option value="4500">SUV or pickup (~4,500 lb)</option>
+                        <option value="12000">Box truck or RV (~12,000 lb)</option>
+                        <option value="20000">Heavy equipment (~20,000 lb)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="t-custom">Custom load weight</label>
+                    <div class="input-wrap has-unit"><input type="number" id="t-custom" value="0" min="0" step="100" inputmode="decimal"><span class="unit">lb</span></div>
+                    <span class="field__hint">Overrides the load above when it is not zero</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · What is underneath?</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="t-soil">Subgrade soil</label>
+                    <div class="input-wrap">
+                      <select id="t-soil">
+                        <option value="poor">Poor — fill, clay, recently disturbed</option>
+                        <option value="fair" selected>Fair — firm loam, some compaction</option>
+                        <option value="good">Good — compacted sand or gravel</option>
+                        <option value="rock">Excellent — competent rock</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="t-soil-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="t-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Thickness</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Recommended thickness</div>
+              <div class="headline-cost__value" id="t-range">—</div>
+              <div class="headline-cost__sub"><span id="t-range-metric">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Minimum</div><div class="stat__value" id="t-min">—</div></div>
+              <div class="stat"><div class="stat__label">Maximum</div><div class="stat__value" id="t-max">—</div></div>
+              <div class="stat"><div class="stat__label">Design load applied</div><div class="stat__value" id="t-psf">—</div></div>
+              <div class="stat"><div class="stat__label">Soil capacity</div><div class="stat__value" id="t-capacity">—</div></div>
+              <div class="stat"><div class="stat__label">Mix strength</div><div class="stat__value" id="t-psi">—</div></div>
+              <div class="stat"><div class="stat__label">Reinforcement</div><div class="stat__value" id="t-rebar">—</div></div>
+              <div class="stat"><div class="stat__label">Base depth</div><div class="stat__value" id="t-base">—</div></div>
+              <div class="stat"><div class="stat__label">Engineer needed?</div><div class="stat__value" id="t-consult">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="t-verdict">Choose an application to see the recommendation.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>The calculator starts from a base thickness table by application, then adjusts the range for the design load and the bearing capacity of the subgrade.</p>
+          <span class="formula">base thickness (in) = rule-of-thumb table lookup by application
+
+design load (psf)  = load weight (lb) / 36 sq ft
+                    (the load is spread over a 6 ft x 6 ft patch)
+
+if design load > 150 psf      -> thickness + 1 in, flag an engineer
+if design load > 100 psf      -> use the upper end of the range
+if design load >  50 psf      -> minimum 5 in
+if soil capacity < 2000 psf   -> minimum 5 in, maximum 7 in</span>
+          <p>Loads are spread over a 6 ft by 6 ft area for comparison purposes, which is the conventional way to express a concentrated vehicle load as an equivalent uniform load on a slab. It is a simplification — a real design models the load as a patch load and checks bending and punching shear — but it is the right level of resolution for a planning estimate.</p>
+          <p class="formula-note">Source: residential slab detailing practice and the International Residential Code's slab-on-grade provisions (IRC R506.1), which require a minimum 3 inch concrete slab for residential slabs on grade but do not set thickness for vehicle loads. Soil bearing values follow the standard ranges assumed in foundation design: 1,500 psf for soft clay or silt, 2,000 psf for firm loam, 2,500 psf for compacted sand, 3,000 psf for compacted gravel and 4,000 psf for competent rock. This is a rules-of-thumb estimate, not an engineered design.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>How thick, and why</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>Recommended thickness by application</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Application</th><th class="num">Thickness</th><th class="num">Mix</th><th>Reinforcement</th></tr></thead>
+              <tbody id="t-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Base recommendations before load and soil adjustments. The table is generated from the same data the calculator uses.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">What actually moves the answer</h3>
+          <p><strong>Load.</strong> Pedestrian traffic asks very little of a slab. A parked vehicle is a completely different question: a pickup puts roughly 4,500 lb through four tyres, and the slab has to act as a plate between those loads. Past about 100 psf of design load, the answer moves to the upper end of the range and the reinforcement spacing tightens.</p>
+          <p><strong>Soil.</strong> A slab on grade does not span — it sits on the ground, and the ground holds it up. Weak soil means the slab can settle, and a settling slab cracks along the settled area. A compacted gravel base spreads the load and is the single most effective thing you can add to a marginal site.</p>
+          <p><strong>Exposure.</strong> Freeze-thaw cycles push water into the pore structure and then expand it. In frost-prone areas, the base has to drain, the concrete needs air entrainment, and the slab needs a joint pattern. The thickness recommendation assumes drainage and entrainment.</p>
+          <p><strong>Span.</strong> A long narrow slab cracks across its short dimension more readily than a square one. If the slab's length is more than about three times its width, plan control joints around the long axis rather than only across it.</p>
+        </div>
+        <div>
+          <h3>The minimum nobody argues about</h3>
+          <p>The IRC permits a residential slab on grade to be as thin as <strong>3 inches</strong> when it carries nothing but foot traffic. Almost nobody builds at 3 inches, and that is the right call: 4 inches is the practical floor for a patio or walkway, and 3 inch slabs have proportionally less reinforcement cover, which means the steel rusts sooner.</p>
+          <p>It is worth being clear about what the thickness is doing. A thicker slab does not resist the soil better — the soil does that. A thicker slab resists <em>bending</em> better, which means it spans between high spots and deflects less when a load lands on it.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Base depth to match</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Slab</th><th>Compacted base</th><th>Material</th></tr></thead>
+              <tbody>
+                <tr><td>4 in walkway</td><td>4 in</td><td>3/4 in minus crushed stone</td></tr>
+                <tr><td>4 in patio</td><td>4 in</td><td>3/4 in minus crushed stone</td></tr>
+                <tr><td>5 in driveway</td><td>6 in</td><td>3/4 in minus, in two lifts</td></tr>
+                <tr><td>6 in slab</td><td>8 in</td><td>3/4 in minus, in two lifts</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Treat this calculator as the starting point, not the answer, if any of these apply: the slab carries a building or a wall; it retains soil on one side; the load is an excavator, a trailer or a boat lift; the site is on fill, next to a foundation, or over a septic field; frost depth in your area exceeds the base depth; or the work is part of a permit. In those cases an engineer sizes the slab, the reinforcement and the base — and local code has the final word regardless of any calculator.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Slab thickness questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Now size the slab and price it</h2>
+          <p>Enter the dimensions and the calculator prices the whole install at your recommended thickness.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/control-joint-calculator.html">Control joint spacing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-thickness.js"></script>
+</body>
+</html>

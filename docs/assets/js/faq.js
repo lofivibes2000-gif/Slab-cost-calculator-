@@ -77,9 +77,123 @@
   ];
 
   /* ======================================================================
+     GLOBAL FAQ — the 18 questions on the /faq hub.
+     Five of them are already in CORE and are reused here by id so the
+     answer text lives in exactly one place. The rest live in
+     GLOBAL_EXTRA. GLOBAL_ORDER is the published order of the hub.
+     ====================================================================== */
+  var GLOBAL_EXTRA = [
+    {
+      id: "mix-ratio-small-slab",
+      q: "What is the best concrete mix ratio for a small slab?",
+      a: "For a small slab — a patio, a shed pad, a set of steps — the answer is simply <strong>3000 psi ready-mix or bagged mix</strong>. That is the default grade for residential work and it is what most suppliers deliver as their standard mix.\n\n" +
+          "If you are mixing it yourself from cement, sand and gravel, the familiar field shorthand is <strong>1 part cement, 2 parts sand, 3 parts gravel</strong>, which lands close to 3000 psi. Per cubic yard of finished concrete that works out to about <strong>6 bags of 94 lb cement, 0.52 yd³ of sand, 0.57 yd³ of gravel and 32 gallons of water</strong>.\n\n" +
+          "Do not go richer than you need. Extra cement raises the strength a little and the shrinkage cracking a lot, and the cracking is what you will actually notice."
+    },
+    {
+      id: "rebar-4in",
+      q: "What size rebar and spacing do I need for a 4-inch slab?",
+      a: "For a 4-inch residential slab on a compacted base, <strong>#3 rebar at 18 inches on center in both directions</strong> is the standard detail. That is about 0.667 lb per linear foot and roughly 20 inches of lap splice where two lengths meet.\n\n" +
+          "Where the slab carries vehicles, go up to <strong>#4 rebar at 12 to 18 inches on center</strong>. For patios, walkways and shed pads, <strong>6x6 welded wire mesh</strong> or fibre mesh is usually enough — and cheaper.\n\n" +
+          "The IRC does not require structural reinforcement in a residential slab on grade; rebar in a 4 inch slab is for crack control, not capacity. Whatever you use, it has to sit about <strong>1 inch above the base</strong> on chairs, or it does nothing at all."
+    },
+    {
+      id: "waste-add",
+      q: "How much waste should I add to my concrete order?",
+      a: "<strong>10 percent</strong> is the standard allowance on any concrete order. It covers spillage at the wheelbarrow, the material left in the bag, and the thin film that dries on the mixing tub or the forms.\n\n" +
+          "Use <strong>5 percent</strong> for a small, precise pour where you are measuring carefully and can keep the site tidy. Use <strong>15 percent</strong> when access is awkward, there is a long carry from the truck, or a lot of forming.\n\n" +
+          "One thing to be clear about: waste is material you lose, not water you add. Pouring extra water into the mix to make it easier to work does not reduce waste — it costs you roughly <strong>200 psi of strength per gallon</strong> and leaves a weak, dusty surface."
+    },
+    {
+      id: "80lb-per-yard",
+      q: "How many 80 lb bags of concrete make a cubic yard?",
+      a: "<strong>45 bags</strong>. A bag of 80 lb mix yields <strong>0.60 cubic feet</strong> of finished concrete and a cubic yard is 27 cubic feet, so 27 ÷ 0.60 = 45 exactly.\n\n" +
+          "With the usual 10 percent waste allowance you would order <strong>50 bags</strong>. The same cubic yard in other sizes: <strong>90 bags of 40 lb</strong>, <strong>72 bags of 50 lb</strong>, or <strong>60 bags of 60 lb</strong>.\n\n" +
+          "A cubic yard of finished concrete weighs about <strong>3,800 lb</strong> — which is also why 45 bags is roughly the practical limit of what is sensible to mix and carry by hand."
+    },
+    {
+      id: "circular-slab",
+      q: "How do I calculate concrete for a circular or irregular slab?",
+      a: "A circle is a cylinder, so the volume is the area of the circle multiplied by the thickness:\n\n" +
+          "<span class=\"formula\">Area = pi x (diameter ÷ 2)²<br>Volume (ft³) = Area x (thickness in ÷ 12)<br>Volume (yd³) = Volume (ft³) ÷ 27</span>\n\n" +
+          "A 12 foot diameter pad at 4 inches is 113 sq ft and <strong>1.48 cubic yards</strong>. For an irregular shape, break it into simple pieces — rectangles, triangles and circles — and add the volumes. The PourCost concrete calculator does this for you with a rectangle, an L-shape, a triangle, a round pad, a footing, a column, a wall and a free-form multi-shape builder."
+    },
+    {
+      id: "lap-splice",
+      q: "How much rebar overlap (lap splice) is required?",
+      a: "The standard lap splice is <strong>40 bar diameters</strong>, which works out to <strong>15 inches for #3 bar</strong>, <strong>20 inches for #4</strong>, <strong>25 inches for #5</strong>, <strong>30 inches for #6</strong> and <strong>40 inches for #8</strong>.\n\n" +
+          "Forty diameters is the classical detail for Grade 60 deformed bar in normal-weight concrete. Two situations need more: <strong>epoxy-coated bar often requires 50 diameters</strong>, and a lap in a heavily loaded region has to be extended again.\n\n" +
+          "The practical consequence is on the take-off: a 20 foot stick only gives you about 18 ft 4 in of usable bar in a spliced run once the lap is taken out. A lap that is too short is worse than none, because it concentrates the stress at the weakest point instead of failing gradually."
+    },
+    {
+      id: "gravel-base",
+      q: "Does a concrete calculator include gravel base and site prep?",
+      a: "A concrete <em>volume</em> calculator does not — it works out the concrete itself, in cubic yards and bags. A concrete <em>cost</em> calculator should include the base, because it is a real line in the invoice.\n\n" +
+          "The PourCost slab cost calculator prices the full scope: ready-mix concrete, delivery, the compacted gravel base (about <strong>$0.75 to $1.90 per sq ft</strong> for a 4 inch base), site prep, forms, reinforcement, labor, control joints, curing compound and sealer.\n\n" +
+          "That distinction matters when you compare quotes. Published figures of <strong>$6 per sq ft</strong> very often exclude delivery fees, control joints, curing compound and site prep — so price the same scope before you decide one bid is better than another."
+    },
+    {
+      id: "curing-walk-drive",
+      q: "How long does concrete take to cure before walking or driving on it?",
+      a: "About <strong>24 to 36 hours</strong> before foot traffic on a 3 to 4 inch slab, and <strong>7 days</strong> before a passenger car on the same slab. A 5 or 6 inch slab wants about <strong>48 hours</strong> to walk on and <strong>10 days</strong> to drive on; an 8 inch slab needs 14 days.\n\n" +
+          "Those are 70 °F figures. In cold weather the window stretches sharply — at 40 °F a 4 inch slab needs about 58 hours — and below 40 °F the hydration reaction effectively stops.\n\n" +
+          "Full strength is at <strong>28 days</strong>, and roughly <strong>40% of it</strong> at 7 days. Curing is not drying: the slab is still losing moisture for months, so wait 28 to 45 days before sealing it."
+    },
+    {
+      id: "joint-spacing",
+      q: "How far apart should control joints be in a concrete slab?",
+      a: "Every <strong>2 to 3 times the slab thickness in inches</strong>, expressed in feet. A 4 inch slab wants joints every <strong>8 to 12 feet</strong>, and 10 feet is the usual choice. A 6 inch slab wants them every 12 to 18 feet.\n\n" +
+          "Two limits sit on either side. Below <strong>5 feet</strong> a joint creates a weakened strip instead of a controlled crack, so the rule stops applying. Above <strong>15 feet</strong> on a thin slab, shrinkage over that span is too much for the joint to hold, and an expansion joint or a thicker slab is the better answer.\n\n" +
+          "Saw within <strong>4 to 8 hours</strong> of finishing, take each joint all the way across the slab, and seal it afterwards with a flexible concrete sealant."
+    },
+    {
+      id: "mix-by-hand",
+      q: "Can I mix concrete by hand for a small slab?",
+      a: "Yes, up to about <strong>one cubic yard</strong> — roughly 45 bags of 80 lb mix, or 6 bags of cement with the sand and gravel to match. Beyond that, hand-mixing becomes the expensive option rather than the cheap one.\n\n" +
+          "For a small batch the method matters more than the volume. Measure the sand first and dampen it, add the cement on top and mix dry until the colour is even, then add water in two goes. Use about <strong>5 gallons per 94 lb bag of cement</strong> for a 3000 psi mix, and mix for <strong>three full minutes</strong> after the last water goes in.\n\n" +
+          "Above a cubic yard, a ready-mix truck is usually cheaper on material alone and removes the mixing, the hauling and the risk of cold joints between batches."
+    },
+    {
+      id: "joint-vs-expansion",
+      q: "What is the difference between control joints and expansion joints?",
+      a: "A <strong>control joint</strong> is a groove or saw cut that creates a plane of weakness. It does not stop the slab moving — the slab still shrinks and the joint opens, often a quarter inch or more over the first year. It makes sure the crack happens on your line instead of diagonally across a driveway.\n\n" +
+          "An <strong>expansion joint</strong> is a filled gap with a compressible material in it, designed to allow movement in all directions without cracking the concrete around it. It goes where a slab meets a wall or an existing structure, and along long runs of about <strong>25 to 30 feet</strong>.\n\n" +
+          "Most residential slabs want both: control joints across the middle of the panels, expansion joints at the perimeter. Seal them with a flexible concrete sealant, never grout — a rigid filler will crack the joint edges."
+    },
+    {
+      id: "sonotube-weight",
+      q: "How much does a sonotube of concrete weigh?",
+      a: "It depends on the diameter and the height, and the weight is substantial. A 12 inch tube 4 feet tall holds <strong>3.14 cubic feet</strong>, which is about <strong>470 lb</strong> of wet concrete — roughly the weight of three adults, all of it inside a cardboard tube 4 feet up.\n\n" +
+          "The bigger numbers come from bigger tubes. A 16 inch tube 4 feet tall is about <strong>5.6 cubic feet</strong> or <strong>840 lb</strong>, and a 24 inch tube 4 feet tall is about <strong>12.6 cubic feet</strong> or nearly <strong>1,900 lb</strong>.\n\n" +
+          "That weight is also the pressure problem: wet concrete pushes outward at about <strong>13 psi per foot of height</strong>, so the 12 inch tube develops roughly <strong>1,700 lb</strong> of sideways force at its base. Brace anything over 4 feet tall, on at least two opposite sides."
+    },
+    {
+      id: "steps-estimate",
+      q: "How do I estimate concrete for steps?",
+      a: "A flight of steps is a stack of wedges, not a row of boxes. Step one is one rise deep, step two is two rises deep, and the bottom step carries all of them at once.\n\n" +
+          "<span class=\"formula\">Volume per step i = rise x run x width x i<br>Flight total = rise x run x width x n(n + 1) ÷ 2<br>Landing = length x width x thickness</span>\n\n" +
+          "For example, three steps at a 7 inch rise, a 10 inch run and 4 feet wide need <strong>0.43 cubic yards</strong> — about 25 bags of 80 lb mix. Add the landing separately: a 4 x 4 ft landing at 4 inches thick is another <strong>5.3 cubic feet</strong>. Pour the flight from the bottom upward, and brace the forms hard — the bottom of the flight holds several tons of wet concrete at once."
+    }
+  ];
+
+  var GLOBAL_ORDER = [
+    "bags-needed", "mix-ratio-small-slab", "thickness", "rebar-4in", "waste-add",
+    "80lb-per-yard", "circular-slab", "lap-splice", "gravel-base", "curing-walk-drive",
+    "joint-spacing", "cost-per-sq-ft", "mix-by-hand", "joint-vs-expansion", "yards-needed",
+    "sonotube-weight", "psi", "steps-estimate"
+  ];
+
+  /** The 18 published global questions, in order. */
+  function globalFaq() {
+    var pool = {};
+    CORE.concat(GLOBAL_EXTRA).forEach(function (it) { pool[it.id] = it; });
+    return GLOBAL_ORDER.map(function (id) { return pool[id]; }).filter(Boolean);
+  }
+
+  /* ======================================================================
      PAGE-SPECIFIC FAQ — appended to CORE on the given pages
      ====================================================================== */
-  var PAGE_FAQ = {
+  var PAGE_FAQ_BASE = {
     "index": [
       {
         id: "slab-estimator-what",
@@ -874,6 +988,247 @@
   };
 
   /* ======================================================================
+     GENERATED PAGE FAQ
+     Page-owned question sets live in content/faq/<page-key>.json and are
+     merged into PAGE_FAQ_BASE at build time by merge-faq.mjs. Keeping them
+     as data files means two pages can be authored in parallel without
+     editing the same file, and the block below is regenerated, never
+     hand-edited.
+     ====================================================================== */
+  var PAGE_FAQ_GENERATED = {
+    "bag-calculator": [
+      {
+        id: "bag-80lb-per-yard",
+        q: "How many 80 lb bags of concrete make one cubic yard?",
+        a: "<strong>45 bags</strong> of 80 lb mix make one cubic yard. A bag yields <strong>0.60 cubic feet</strong> and a cubic yard is 27 cubic feet, so 27 ÷ 0.60 = 45 exactly.\n\nWith a 10% waste allowance you would order <strong>50 bags</strong>. The same yard in the other bag sizes: <strong>90 bags of 40 lb</strong> (0.30 ft³ each), <strong>72 bags of 50 lb</strong> (0.375 ft³) and <strong>60 bags of 60 lb</strong> (0.45 ft³).\n\nThat is also the practical limit of hand-mixing: 45 bags of 80 lb mix is about 3,600 lb of concrete that you would be mixing and carrying one batch at a time."
+      },
+      {
+        id: "bag-size-cheapest",
+        q: "Which bag size is the cheapest to buy?",
+        a: "The <strong>largest bag you can carry</strong>. At typical 2026 prices a 40 lb bag at about $7.00 works out to roughly <strong>$233 per cubic yard</strong>, while an 80 lb bag at $12.50 comes to about <strong>$208 per cubic yard</strong>. A 50 lb bag lands near $198 and a 60 lb bag near $211, because the price differences between sizes do not scale linearly with the weight.\n\nThe reason is simple: you pay for the packaging and the shelf space once for a big bag and four times for small bags. The trade-off is handling — an 80 lb bag is a two-person lift, and that is exactly why 40 and 50 lb bags outsell them in home improvement stores."
+      },
+      {
+        id: "bag-waste-factor",
+        q: "How much waste should I add to a concrete order?",
+        a: "<strong>10 percent</strong> is the standard allowance. It covers spillage at the wheelbarrow, the material left in the bag, and the thin film that dries on the mixing tub.\n\nUse <strong>5 percent</strong> for a small, precise pour where you are measuring carefully and the bags go straight into the mixer. Use <strong>15 percent</strong> for anything with awkward access, a lot of forming, or a long carry from the truck to the slab.\n\nOne important distinction: waste is material you lose, not water you add. Adding water to make a batch more workable does not reduce waste — it reduces strength, and it is the single most common mistake in hand-mixed concrete."
+      },
+      {
+        id: "bag-partial-bag",
+        q: "Can I mix half a bag of concrete and use it later?",
+        a: "You can, but it is a poor idea. A half bag does not mix properly in a wheelbarrow — the ratio of dry mix to water is hard to hold and the particles do not disperse evenly.\n\nIf you only need a little, buy a <strong>smaller bag</strong> rather than splitting a large one. If you have already opened a bag, the best compromise is to mix the whole bag, use what you need, and keep the remainder: put it in a sealed tub or a bucket with a tight lid, and it will stay usable for <strong>several days</strong> in cool weather.\n\nDo not store a partly used bag where it can get damp. Dry mix that has absorbed moisture in the bag will not mix properly and will not reach its rated strength."
+      },
+      {
+        id: "bag-concrete-weight",
+        q: "How much does a bag of concrete weigh when it is wet?",
+        a: "The dry bag weighs what it says — 40, 50, 60 or 80 lb. Once mixed, the weight goes up by the water and the aggregate that goes in with it.\n\nA cubic yard of finished normal-weight concrete weighs about <strong>3,800 lb</strong> (150 lb per cubic foot). A cubic yard is 45 bags of 80 lb mix plus the sand and gravel already inside them — so the finished weight of a yard is around <strong>1,800 lb more</strong> than the dry bags alone.\n\nThat is worth knowing before you carry it. A 45 bag pour is roughly <strong>3,600 lb of concrete</strong> moving from the store to the slab, and it is the reason a wheelbarrow, not your back, should be doing that work."
+      }
+    ],
+    "control-joint-calculator": [
+      {
+        id: "joint-spacing-4inch-slab",
+        q: "How far apart should control joints be in a 4 inch slab?",
+        a: "Every <strong>8 to 12 feet</strong>, with <strong>10 feet</strong> the usual choice for a 4 inch slab. The rule of thumb is that the spacing in feet is two to three times the slab thickness in inches, so a 4 inch slab wants joints every 8 to 12 feet.\n\nBelow <strong>5 feet</strong> the rule stops working. A joint that close creates a weakened strip rather than a controlled crack, and the slab is more likely to break along it than to crack nicely down it.\n\nAbove <strong>15 feet</strong> on a thin slab, shrinkage over that span becomes large enough that the crack will not stay inside the joint. That is the point at which an expansion joint or a thicker slab is the better answer."
+      },
+      {
+        id: "joint-saw-timing",
+        q: "When should I saw cut a concrete slab?",
+        a: "Within <strong>4 to 8 hours</strong> of finishing, while the concrete is soft enough to cut but has stiffened enough not to ravel. In warm weather that window can close by early afternoon, so on a hot day you need to be ready to saw immediately after the pour.\n\nCut too early and the edges ravel as the blade goes through; cut too late and random shrinkage cracking has already started, which defeats the entire purpose.\n\nFor a small slab you can use a hand-held groover instead of a saw. The groove needs to be at least <strong>1/4 inch wide and 1/4 inch deep</strong> to work as a crack plane."
+      },
+      {
+        id: "joint-too-close",
+        q: "What happens if you put control joints too close together?",
+        a: "You create a weakened zone rather than a controlled crack. The slab ends up with a strip of concrete along each joint that is thinner in effective section than the middle of the panel, and that strip is where it breaks.\n\nThe usual symptom is a crack that runs along the joint line — so the joint did its job, but the panel beside it cracked anyway. It is the same failure you would get from a slab with no joints at all, with the added disadvantage that the surface is now full of lines.\n\nFor a 4 inch slab the lower limit is <strong>5 feet</strong>. Below that, control the cracking with reinforcement and good curing instead."
+      },
+      {
+        id: "joint-sealing",
+        q: "Do control joints need to be sealed?",
+        a: "Yes. A control joint that is left open collects dirt, traps water and lets that water reach the base — which is how a joint becomes the place where the slab starts to fail rather than the place where it cracked cleanly.\n\nFill the joint with a <strong>flexible concrete sealant</strong>, not grout and not mortar. A rigid filler will crack the joint edges, because the joint is supposed to move.\n\nFor a <strong>control joint</strong> the right product is a semi-rigid polyurethane or polysulfide sealant that will stretch with the joint as it opens. For an <strong>expansion joint</strong> you want a preformed compressible filler — a closed-cell foam backer rod — and a sealant over the top.\n\nSeal after the slab has dried enough for the sealant to adhere, which is normally around 28 days."
+      },
+      {
+        id: "joint-first-position",
+        q: "Where do I put the first control joint in a slab?",
+        a: "Measure in from a corner and work out how many equal panels the slab should have, then place a joint at every panel boundary. The aim is roughly <strong>square panels</strong> — a 20 x 40 ft slab wants joints every 10 ft, giving four 10 x 10 ft panels, not two 20 x 20 ft ones.\n\nWork from the <strong>long dimension</strong> first, because that gives the most even panels, and take the joint all the way to the form on each side. A joint that stops short of the edge leaves the slab restrained where it is most likely to crack.\n\nThe second rule is to keep the panel <strong>area</strong> roughly constant rather than the panel width. A slab that tapers needs joints spaced by area, not by a fixed number of feet."
+      }
+    ],
+    "curing-time-calculator": [
+      {
+        id: "cure-walk-on-time",
+        q: "How long after pouring concrete can you walk on it?",
+        a: "About <strong>24 hours</strong> for a 3 inch slab, <strong>36 hours</strong> for a 4 inch slab, and <strong>48 hours</strong> for a 5 inch slab — at 70 °F. Thicker concrete holds more heat and gains strength faster at the surface, so the window moves with the thickness.\n\nIn cold weather, extend it: at 40 °F the same 4 inch slab needs about <strong>58 hours</strong>, and below 40 °F the hydration reaction effectively stops.\n\nWalking on concrete too early does not damage it structurally, but it scuffs the surface, and it can leave permanent marks on a broom finish. If you cannot wait, use a board to walk on."
+      },
+      {
+        id: "cure-drive-on-time",
+        q: "How long before you can drive a vehicle on a new concrete slab?",
+        a: "At least <strong>7 days</strong> for a 3 or 4 inch slab, <strong>10 days</strong> for a 5 or 6 inch slab, and <strong>14 days</strong> for an 8 inch slab — at 70 °F.\n\nThe reason is that concrete reaches about <strong>40% of its 28-day strength at 7 days</strong>. That is enough to walk on and enough to resist a light footpath, but not enough to take the concentrated, repeated load of a vehicle tyre.\n\nA heavy vehicle — a box truck, a dump trailer, an RV — should wait the full 28 days, and the concrete should have been properly cured rather than merely covered."
+      },
+      {
+        id: "cure-28-days",
+        q: "How long does concrete take to fully cure?",
+        a: "Concrete reaches its full design strength at <strong>28 days</strong>. The curve is steep at the start and flattens out: roughly <strong>20% at 3 days</strong>, <strong>40% at 7 days</strong>, <strong>65% at 14 days</strong> and 100% at 28 days.\n\nCuring does not speed that up. Keeping the slab moist and a comfortable temperature lets the hydration run at its full rate; it does not compress the calendar.\n\nAnd curing is not the same as drying. The concrete is fully cured at 28 days but still holds moisture for months, which is why you should wait around <strong>28 to 45 days</strong> before sealing the surface or gluing a floor finish to it."
+      },
+      {
+        id: "cure-cold-weather",
+        q: "Can I pour concrete in cold weather?",
+        a: "You can, but the temperature changes everything. Below <strong>50 °F</strong> the hydration reaction slows sharply, and below <strong>40 °F</strong> it effectively stops — which means the water in the slab can freeze and expand and crack it.\n\nIn cold weather: use a <strong>high-early-strength mix</strong>, which reaches usable strength far faster; cover the slab with <strong>insulating blankets</strong>; keep it above 40 °F for the first three days; and never add hot water to the mix to hurry it along, because that only affects the first hour or two.\n\nNever walk on a slab that has frozen. The surface will scuff permanently, and the damage shows up weeks later as a dusty, crumbling skin."
+      },
+      {
+        id: "cure-hot-weather",
+        q: "How do I cure concrete in hot weather?",
+        a: "Hot weather is a problem for a different reason than cold. Above <strong>85 °F</strong>, sun and wind drive off the surface water faster than the hydration can use it — the top dries while the bottom is still setting. The result is a weak, dusty crust that peels off.\n\nThe fix is to keep the surface wet and shaded: start early in the morning, work in the shade where you can, keep the forms damp, and spray on a <strong>curing compound</strong> as soon as the surface water has gone. Cover the slab if the wind picks up.\n\nDo not add water to the surface to cool it. That washes cement out of the top of the slab and leaves it weaker still."
+      }
+    ],
+    "mix-ratio-calculator": [
+      {
+        id: "mix-ratio-3000psi-mix",
+        q: "What concrete mix ratio do I need for a slab?",
+        a: "For a typical residential slab, footings, driveway or patio, the standard is <strong>3000 psi concrete</strong>, which corresponds to roughly <strong>6 bags of 94 lb cement per cubic yard</strong> — the mix most suppliers and hardware stores label a \"6-bag mix\".\n\nIn volume terms that is about <strong>0.52 cubic yards of sand</strong> and <strong>0.57 cubic yards of coarse aggregate</strong> per cubic yard of finished concrete, with roughly <strong>32 gallons of water</strong>.\n\nThe shorthand people use in the field is <strong>1:2:3</strong> — one part cement to two parts sand to three parts gravel, all measured by volume in the same bucket. It lands close to 3000 psi. If you are mixing by hand, the practical rule is to buy the bagged mix already rated at 3000 psi rather than blending your own."
+      },
+      {
+        id: "mix-ratio-wc-ratio",
+        q: "What is a good water-cement ratio for concrete?",
+        a: "The water-cement ratio is the single number that governs strength, and it is measured by weight: <strong>the pounds of water divided by the pounds of cement</strong>.\n\nThe usual targets are <strong>0.48 for 3000 psi</strong>, <strong>0.44 for 4000 psi</strong>, <strong>0.42 for 5000 psi</strong> and <strong>0.39 for 6000 psi</strong>. These are the ratios used in the published mix design tables.\n\nThe practical warning is about what happens when you go above the target. Every extra gallon of water beyond the target drops the compressive strength by roughly <strong>200 psi</strong>, and it leaves the surface weaker and more prone to dusting. A mix that is too stiff to work is better fixed with a <strong>plasticiser</strong> than with more water."
+      },
+      {
+        id: "mix-ratio-bag-naming",
+        q: "What does a 5-bag concrete mix mean?",
+        a: "Ready-mix suppliers label mixes by the number of 94 lb cement bags used per cubic yard, and hardware stores use the same convention on bagged mix.\n\nA <strong>3-bag mix</strong> is about 282 lb of cement per yard and lands near 2000 psi. A <strong>5-bag mix</strong> is about 470 lb and lands near 2500 to 3000 psi. A <strong>6-bag mix</strong> is 564 lb and is 3000 psi. A <strong>7.5-bag mix</strong> is about 705 lb and lands near 4000 psi, and an <strong>8.5-bag mix</strong> is around 5000 psi.\n\nSo the bag count and the PSI on the bag are two ways of describing the same thing. When you are buying bagged mix, the PSI printed on the bag is the more useful number, because it tells you what you are actually paying for."
+      },
+      {
+        id: "mix-ratio-water-per-batch",
+        q: "How much water should I add to a batch of concrete?",
+        a: "For a standard 3000 psi mix, use about <strong>5 gallons of water per 94 lb bag of cement</strong>. That is roughly a 5 gallon bucket per bag, and it produces the 0.48 water-cement ratio the mix is designed for.\n\nAdd the water in <strong>two goes</strong>, mixing fully in between. Dry mix the cement into the sand first until the colour is even — that is what prevents lumps — then add half the water, mix, then add the rest.\n\nMix for <strong>three full minutes</strong> after the last water goes in. Under-mixing is the most common reason hand-mixed concrete cracks in its first winter, and it is entirely avoidable."
+      },
+      {
+        id: "mix-ratio-hand-mixing-limit",
+        q: "How much concrete can I realistically mix by hand?",
+        a: "Hand-mixing is sensible up to about <strong>one cubic yard</strong> — roughly 45 bags of 80 lb mix or 6 bags of cement with the sand and gravel to match.\n\nPast that, three things go wrong at once. You are buying and carrying dozens of individual bags, you are mixing in a wheelbarrow or tub and hauling wet concrete to the pour, and you will get <strong>cold joints</strong> between batches if you run out of daylight — and a cold joint is a crack line straight through the slab.\n\nA ready-mix truck carries about <strong>10 cubic yards</strong> and arrives already mixed. At more than a cubic yard, the truck is usually cheaper on material alone, and it removes the labour entirely."
+      }
+    ],
+    "rebar-calculator": [
+      {
+        id: "rebar-sticks-20ft",
+        q: "How many 20 foot rebar sticks do I need for a slab?",
+        a: "Count the sticks, not the linear feet. A <strong>20 foot stick</strong> is the standard length rebar is sold in, and each length has to be cut or spliced to fit your slab.\n\nThe important adjustment is the lap. If you need a 24 foot bar and the lap splice for #4 bar is <strong>20 inches</strong>, then two sticks give you 40 ft of bar, of which 1 ft 8 in is wasted in the overlap — so the usable length of each stick in a spliced run is about <strong>18 ft 4 in</strong>, not 20.\n\nThat is why the take-off sheet shows more sticks than a simple division by 20 suggests. A 20 × 20 ft slab at #3 rebar on 18 inch centers, both ways, needs about <strong>42 sticks</strong> once the laps are taken out."
+      },
+      {
+        id: "rebar-lap-length",
+        q: "How long is a rebar lap splice for each bar size?",
+        a: "The standard lap is <strong>40 bar diameters</strong>, which gives:\n\n<ul><li>#3 (3/8 in) — 15 inches</li><li>#4 (1/2 in) — 20 inches</li><li>#5 (5/8 in) — 25 inches</li><li>#6 (3/4 in) — 30 inches</li><li>#8 (1 in) — 40 inches</li></ul>\n\nForty diameters is the classical lap for a Grade 60 bar in normal-weight concrete with 3/4 inch aggregate. Two cases need more: <strong>epoxy-coated bar</strong> often requires <strong>50 diameters</strong>, and a lap inside a heavily loaded region needs to be extended again.\n\nA lap that is too short is worse than no lap at all, because it concentrates the stress at the weakest point instead of failing gradually."
+      },
+      {
+        id: "rebar-chair-spacing",
+        q: "How many rebar chairs do I need?",
+        a: "About <strong>one chair per 4 square feet</strong> of slab. A 20 × 20 ft slab is 400 sq ft, so that is roughly <strong>100 chairs</strong> at about $0.85 each.\n\nChairs are what set the height of the rebar, and the height is the thing that matters. A mat that rests on the sub-base or on the vapor barrier is effectively at the bottom of the slab, where it does almost nothing — the tension in a slab develops in the upper third.\n\nIn a 4 inch slab the bar should sit about <strong>1 inch above the base</strong>. In a 6 inch slab, about 2 inches. That is what the chairs are for, and it is the most common mistake on residential pours because the error is invisible once the concrete is down."
+      },
+      {
+        id: "rebar-tie-wire",
+        q: "How much tie wire do I need to tie a rebar grid?",
+        a: "About <strong>5 lb of annealed tie wire per 100 ties</strong>. A tie is needed at every crossing of the grid, so the count is the number of bars in one direction multiplied by the number in the other.\n\nFor a 20 × 20 ft slab at 18 inch on center there are about 15 bars each way, so that is roughly <strong>225 ties</strong> and a little over <strong>11 lb of tie wire</strong> — around $35 of wire for the whole slab.\n\nUse <strong>annealed</strong> tie wire, not general purpose fencing wire. It is soft enough to twist by hand with a tie hook, and it will not snap when you tighten it."
+      },
+      {
+        id: "rebar-code-required",
+        q: "Is rebar required by code for a residential concrete slab?",
+        a: "No. <strong>IRC R506.1</strong> covers residential slabs on grade and does not call for structural reinforcement. It requires a minimum 3 inch slab, a compacted base, and a vapor retarder where the ground is moist. The code assumes a slab on grade does not span — it sits on the ground, and the ground holds it up.\n\nThat does not make rebar pointless. In a residential slab the purpose is <strong>crack control</strong> rather than structural capacity: the bar holds the shrinkage cracks that form in the first weeks tight and straight instead of letting them open up.\n\nA residential driveway or garage floor is commonly detailed with #3 rebar at 18 inches on center, not because the code requires it, but because it is the detail that makes the slab last."
+      }
+    ],
+    "slab-thickness-calculator": [
+      {
+        id: "thickness-4inch-driveway",
+        q: "How thick should a driveway be for a car?",
+        a: "A driveway carrying passenger cars wants <strong>5 inches</strong> of concrete, with a <strong>6 inch compacted gravel base</strong> underneath. Five inches is the standard residential detail because a car puts roughly <strong>3,500 lb</strong> through four tyres, and a 4 inch slab deflects too much under that load before the rebar takes over.\n\nWith #3 rebar at 18 inches on center in both directions, a 5 inch slab on a compacted base is the usual residential specification. For a heavier load — a pickup, a boat trailer, an RV — go to <strong>6 inches</strong> with #4 rebar at 12 inches on center."
+      },
+      {
+        id: "thickness-code-minimum",
+        q: "What is the minimum thickness for a residential concrete slab?",
+        a: "The International Residential Code permits a residential slab on grade to be as thin as <strong>3 inches</strong>. That is a code floor, not a good idea.\n\nIn practice the minimum is <strong>4 inches</strong> for a patio, walkway or shed pad. Below 4 inches there is not enough room for the rebar to sit in the lower third of the slab with adequate cover above and below it — the bar has to be within about <strong>1 inch of the bottom</strong> in a 4 inch slab, and in a 3 inch slab there is very little concrete left to protect it.\n\nThe thickness that carries a building or retains soil is set by an engineer, not by a table."
+      },
+      {
+        id: "thickness-soil-effect",
+        q: "Does the soil under my slab change how thick it should be?",
+        a: "Yes, and it is often the factor people forget. A slab on grade does not span — it sits on the ground, and the ground holds it up. Weak ground means the slab can settle, and a settling slab cracks along the edge of the settled area.\n\nThe rule of thumb for bearing capacity: <strong>soft clay or silt holds about 1,500 psf</strong>, <strong>firm loam about 2,000 psf</strong>, <strong>compacted sand about 2,500 psf</strong>, <strong>compacted gravel about 3,000 psf</strong>, and <strong>competent rock about 4,000 psf</strong>.\n\nOn anything weaker than firm loam, add <strong>1 inch</strong> to the minimum and build a compacted gravel base. The base spreads the load and is usually the cheapest fix available."
+      },
+      {
+        id: "thickness-rv-pad",
+        q: "How thick does an RV or boat pad need to be?",
+        a: "An RV or trailer pad wants <strong>6 to 8 inches</strong> of concrete. A Class A motorhome weighs around <strong>30,000 lb</strong> and a travel trailer with a tongue weight in the 2,000 to 3,000 lb range is not far off it.\n\nThe usual specification is <strong>6 inches</strong> of 3000 to 4000 psi concrete over a <strong>8 inch compacted base</strong>, with #4 rebar at 12 inches on center. If the pad is going to carry a boat trailer with an axle, or if the soil is fill, go to 8 inches.\n\nA pad this size is genuinely structural in effect, even though the code treats it as a slab on grade. Have the reinforcement and the base designed if the load is anything unusual."
+      },
+      {
+        id: "thickness-when-engineer",
+        q: "When should I get an engineer to size a concrete slab?",
+        a: "Get an engineer involved when the slab is doing more than sitting on the ground and holding foot traffic. That means it carries a building, supports a wall or a post that carries a roof, retains soil on one side, or takes a load heavier than about <strong>150 psf</strong> of design load.\n\nOther reasons to ask: the slab is part of a permitted structure, the site is on fill or next to a foundation, the slab is suspended rather than on grade, frost depth in your area exceeds the base depth, or you are matching an existing drawing.\n\nThe calculator will tell you when a load has pushed the answer past what a rules-of-thumb can cover. At that point the number it gives you is a floor for a conversation, not a specification."
+      }
+    ],
+    "sonotube-calculator": [
+      {
+        id: "sonotube-diameter-choice",
+        q: "What size sonotube do I need for a deck post?",
+        a: "For a residential deck post carrying a normal beam, an <strong>8 or 10 inch</strong> sonotube is the usual choice. A 12 inch tube is the common size for a porch column that carries a roof, and a 16 inch tube appears where a post carries a heavier beam or a pergola.\n\nTwo things push the size up. The first is load: a bigger load needs a bigger column and a bigger footing. The second is the <strong>footing spread</strong> — the usual rule is a footing diameter of the tube diameter plus 6 inches, and a wider footing needs more excavation.\n\nIf the column is structural, has to carry a roof or a beam end, get the diameter and reinforcement designed rather than picked."
+      },
+      {
+        id: "sonotube-footing-size",
+        q: "How big should the footing under a sonotube be?",
+        a: "The standard rule is a footing diameter of <strong>the column diameter plus 6 inches</strong>, with a thickness of about <strong>8 inches</strong>. So a 12 inch tube sits on an 18 inch round footing 8 inches deep, and the footing is cast first with the tube set into it.\n\nThe point of the spread is that a round column concentrates its load onto a small area — a 12 inch column bears on about <strong>113 square inches</strong> — and the footing spreads that over three times the area before it reaches the soil.\n\nDigging a hole and setting the tube straight into it is a cheaper detail for a non-structural post, but it is not a footing and it will settle."
+      },
+      {
+        id: "sonotube-bracing",
+        q: "How do you brace a sonotube so it does not blow out?",
+        a: "Wet concrete pushes outward at about <strong>13 psi per foot of height</strong>. A 12 inch tube 4 feet tall develops roughly <strong>1,700 lb</strong> of sideways pressure at its base — enough to bow a thin cardboard tube completely.\n\nThe rule that works: <strong>brace any tube over 4 feet tall</strong>, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace in three or four directions.\n\nBrace before you pour, not during. The tube starts to move the moment concrete lands in it, and by then it is too late to fix. A bowed tube means a column that is out of plumb and has lost section."
+      },
+      {
+        id: "sonotube-pour-rate",
+        q: "How fast should I fill a sonotube?",
+        a: "Fast enough to finish in one continuous pour, slow enough that the pressure does not build past what the form can take. A 12 inch tube 4 feet tall holds about <strong>3.1 cubic feet</strong> of concrete — roughly two wheelbarrows.\n\nThe practical sequence is to have the next batch mixed and standing by before you need it, fill the bottom of the tube first, and work upward. Do not stop halfway and come back to it: a cold joint in the middle of a column is a crack line straight through the load path.\n\nConsolidate with a rod or a vibrator as you go. Air trapped against the tube wall leaves a void that lets water in years later."
+      },
+      {
+        id: "sonotube-pvc-vs-cardboard",
+        q: "Should I use a cardboard sonotube or a PVC column form?",
+        a: "For a one-off column, <strong>cardboard</strong> is the sensible answer. It is cheaper, much lighter, and easy to cut to height with a handsaw. It disintegrates once the concrete cures, so there is nothing to strip.\n\nPVC forms cost more, are heavier, and are reusable — and stripping one leaves a smooth surface you can leave exposed with an aggregate finish, which cardboard cannot give you.\n\nThe practical difference is handling. A 16 inch PVC form is awkward to move and brace, while the same diameter in cardboard is light enough for one person. Choose PVC if you expect several columns and want a finished look; choose cardboard if there is one or two to pour."
+      }
+    ],
+    "steps-calculator": [
+      {
+        id: "steps-volume-per-step",
+        q: "How much concrete does one step need?",
+        a: "One step is <strong>rise × run × width</strong> — but that is only the top step. The second step is two rises deep, the third is three, and so on, because the flight is a stack of wedges.\n\nThe total for a flight of <em>n</em> steps is <strong>rise × run × width × n(n + 1) ÷ 2</strong>. That triangular series is the whole reason a flight of steps needs noticeably more concrete than a simple multiplication suggests.\n\nA worked example: four steps at a 7 inch rise, a 10 inch run and 4 feet wide need <strong>19.4 cubic feet</strong> for the flight — not 9.7."
+      },
+      {
+        id: "steps-number-of-risers",
+        q: "How many steps do I need for a given floor height?",
+        a: "Divide the total rise by the rise of one step. A 42 inch drop at a 7 inch rise needs <strong>6 risers</strong>.\n\nThe detail people get wrong: a flight with 6 risers has <strong>5 treads</strong>, because the upper floor is itself the last landing. If you build 6 treads you have made every step one rise too low.\n\nResidential codes usually cap the rise at about <strong>7¾ inches</strong> and require at least a <strong>10 inch</strong> tread, and they also require a consistent rise across the flight — a step that is slightly different is a trip hazard and, in a commercial setting, a code violation."
+      },
+      {
+        id: "steps-7-7-rule",
+        q: "What does the 7-7 rule for steps mean?",
+        a: "It is the old residential convention that the rise in inches plus the run in inches should equal about <strong>17</strong> — so a 7 inch rise goes with a 10 inch run, giving 17.\n\nIt is a comfortable proportion rather than a code rule. Building codes specify the limits directly instead: for residential stairs the maximum rise is typically about <strong>7¾ inches</strong> and the minimum tread <strong>10 inches</strong>, with consistent spacing across the flight.\n\nFor commercial or public stairs the rules are tighter, and handrail geometry, tread contrast and landing dimensions all get checked. Check the local code before cutting the stringers."
+      },
+      {
+        id: "steps-formwork",
+        q: "How strong does the formwork for concrete steps need to be?",
+        a: "Strong enough to hold several tons of wet concrete at once without flexing, because a form that bows changes the tread depths and you will feel it underfoot for years.\n\nStep forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. Brace them against the direction the wet concrete pushes — outward and forward — and screw the two halves together so the form can be stripped and reused.\n\nLeave the forms on for at least <strong>24 hours</strong> in warm weather and <strong>48 hours</strong> in cool weather, then cure the whole flight as one slab."
+      },
+      {
+        id: "steps-rebar-continuous",
+        q: "How much rebar do concrete steps need?",
+        a: "Not much — a flight of steps is not a suspended structure, and it does not need a mat. What it needs is <strong>continuity</strong>: a length of rebar running the length of the flight, set about <strong>2 inches from the bottom</strong> of each step, tying the whole flight together so it does not crack along the construction joints between steps.\n\nOne continuous bar per step is the usual detail, and where two lengths meet they lap by <strong>40 bar diameters</strong> — 20 inches for #4 bar.\n\nCover matters more than quantity. Set the bar on chairs or blocks so it sits in the lower third of the step rather than lying on the bottom, where it would rust and spall the concrete."
+      }
+    ]
+  };
+
+
+
+
+
+
+
+  var PAGE_FAQ = Object.assign({}, PAGE_FAQ_BASE, PAGE_FAQ_GENERATED);
+
+  // A page key can exist in both blocks — concatenate rather than replace so
+  // a page's hand-written set and its generated set merge instead of clash.
+  Object.keys(PAGE_FAQ_GENERATED).forEach(function (k) {
+    if (PAGE_FAQ_BASE[k]) PAGE_FAQ[k] = PAGE_FAQ_BASE[k].concat(PAGE_FAQ_GENERATED[k]);
+  });
+
+  /* ======================================================================
      RENDERING
      ====================================================================== */
   function escapeHtml(s) {
@@ -888,7 +1243,7 @@
   function faqFor(pageKey) {
     // The FAQ hub shows every question from every page, deduplicated by id.
     if (pageKey === "faq") {
-      var lists = [CORE];
+      var lists = [CORE, GLOBAL_EXTRA];
       for (var key in PAGE_FAQ) {
         if (Object.prototype.hasOwnProperty.call(PAGE_FAQ, key)) lists.push(PAGE_FAQ[key]);
       }
@@ -955,6 +1310,8 @@
 
   global.PourCostFaq = {
     CORE: CORE,
+    GLOBAL_EXTRA: GLOBAL_EXTRA,
+    globalFaq: globalFaq,
     PAGE_FAQ: PAGE_FAQ,
     faqFor: faqFor,
     renderFaq: renderFaq,

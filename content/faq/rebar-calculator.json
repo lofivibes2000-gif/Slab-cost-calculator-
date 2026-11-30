@@ -1,0 +1,27 @@
+[
+  {
+    "id": "rebar-sticks-20ft",
+    "q": "How many 20 foot rebar sticks do I need for a slab?",
+    "a": "Count the sticks, not the linear feet. A <strong>20 foot stick</strong> is the standard length rebar is sold in, and each length has to be cut or spliced to fit your slab.\n\nThe important adjustment is the lap. If you need a 24 foot bar and the lap splice for #4 bar is <strong>20 inches</strong>, then two sticks give you 40 ft of bar, of which 1 ft 8 in is wasted in the overlap — so the usable length of each stick in a spliced run is about <strong>18 ft 4 in</strong>, not 20.\n\nThat is why the take-off sheet shows more sticks than a simple division by 20 suggests. A 20 × 20 ft slab at #3 rebar on 18 inch centers, both ways, needs about <strong>42 sticks</strong> once the laps are taken out."
+  },
+  {
+    "id": "rebar-lap-length",
+    "q": "How long is a rebar lap splice for each bar size?",
+    "a": "The standard lap is <strong>40 bar diameters</strong>, which gives:\n\n<ul><li>#3 (3/8 in) — 15 inches</li><li>#4 (1/2 in) — 20 inches</li><li>#5 (5/8 in) — 25 inches</li><li>#6 (3/4 in) — 30 inches</li><li>#8 (1 in) — 40 inches</li></ul>\n\nForty diameters is the classical lap for a Grade 60 bar in normal-weight concrete with 3/4 inch aggregate. Two cases need more: <strong>epoxy-coated bar</strong> often requires <strong>50 diameters</strong>, and a lap inside a heavily loaded region needs to be extended again.\n\nA lap that is too short is worse than no lap at all, because it concentrates the stress at the weakest point instead of failing gradually."
+  },
+  {
+    "id": "rebar-chair-spacing",
+    "q": "How many rebar chairs do I need?",
+    "a": "About <strong>one chair per 4 square feet</strong> of slab. A 20 × 20 ft slab is 400 sq ft, so that is roughly <strong>100 chairs</strong> at about $0.85 each.\n\nChairs are what set the height of the rebar, and the height is the thing that matters. A mat that rests on the sub-base or on the vapor barrier is effectively at the bottom of the slab, where it does almost nothing — the tension in a slab develops in the upper third.\n\nIn a 4 inch slab the bar should sit about <strong>1 inch above the base</strong>. In a 6 inch slab, about 2 inches. That is what the chairs are for, and it is the most common mistake on residential pours because the error is invisible once the concrete is down."
+  },
+  {
+    "id": "rebar-tie-wire",
+    "q": "How much tie wire do I need to tie a rebar grid?",
+    "a": "About <strong>5 lb of annealed tie wire per 100 ties</strong>. A tie is needed at every crossing of the grid, so the count is the number of bars in one direction multiplied by the number in the other.\n\nFor a 20 × 20 ft slab at 18 inch on center there are about 15 bars each way, so that is roughly <strong>225 ties</strong> and a little over <strong>11 lb of tie wire</strong> — around $35 of wire for the whole slab.\n\nUse <strong>annealed</strong> tie wire, not general purpose fencing wire. It is soft enough to twist by hand with a tie hook, and it will not snap when you tighten it."
+  },
+  {
+    "id": "rebar-code-required",
+    "q": "Is rebar required by code for a residential concrete slab?",
+    "a": "No. <strong>IRC R506.1</strong> covers residential slabs on grade and does not call for structural reinforcement. It requires a minimum 3 inch slab, a compacted base, and a vapor retarder where the ground is moist. The code assumes a slab on grade does not span — it sits on the ground, and the ground holds it up.\n\nThat does not make rebar pointless. In a residential slab the purpose is <strong>crack control</strong> rather than structural capacity: the bar holds the shrinkage cracks that form in the first weeks tight and straight instead of letting them open up.\n\nA residential driveway or garage floor is commonly detailed with #3 rebar at 18 inches on center, not because the code requires it, but because it is the detail that makes the slab last."
+  }
+]

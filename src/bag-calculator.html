@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Bag Calculator — 40, 50, 60 &amp; 80 lb Bags Compared | PourCost</title>
+<meta name="description" content="Free concrete bag calculator. Compare 40, 50, 60 and 80 lb bags: how many you need, total weight, cost per bag, cost per cubic yard, and when ready-mix is cheaper.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="bag-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Bag Calculator</span>
+        <h1>How many <em>bags of concrete</em>?</h1>
+        <p class="hero-lede">A bag of concrete does not hold a fixed amount — 40 lb, 50 lb, 60 lb and 80 lb bags all yield a different volume, so the number of bags changes with the size you buy. This calculator works out the volume of your pour, converts it into bag counts for every size at once, totals the weight you will be lifting, and prices all four against each other. It also tells you the point at which a ready-mix truck becomes cheaper than bags, which is usually a lot earlier than people expect.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Compare bag sizes</a>
+          <a class="btn btn--ghost" href="#faq">Bag FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The number to know</div>
+        <div class="card__title">One yard in big bags</div>
+        <p class="small">One cubic yard of concrete is <strong>45 bags of 80 lb</strong>, <strong>60 bags of 60 lb</strong>, <strong>72 bags of 50 lb</strong> or <strong>90 bags of 40 lb</strong>. The larger the bag, the cheaper the concrete per cubic foot — because you pay for the packaging once instead of five times.</p>
+        <p class="small mb-0">But the bag you can carry is the bag you can actually buy at the store, and that is often 40 or 50 lb.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Bag Calculator</span>
+        <h2>Compare every bag size at once</h2>
+        <p>Enter the pour either as dimensions or as a volume, and the calculator fills in the rest.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Pour &amp; Waste</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="bag-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · How do you want to enter it?</legend>
+                <div class="seg" style="padding:3px">
+                  <input type="radio" name="bmode" id="bmode-dims" value="dims" checked><label for="bmode-dims">Dimensions</label>
+                  <input type="radio" name="bmode" id="bmode-vol" value="vol"><label for="bmode-vol">Volume</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset" id="bg-dims">
+                <legend>2 · Pour dimensions</legend>
+                <div class="chips" style="margin-bottom:var(--s3)">
+                  <button type="button" class="chip" data-bshape="rect" aria-pressed="true">Rectangle</button>
+                  <button type="button" class="chip" data-bshape="circle" aria-pressed="false">Round pad</button>
+                </div>
+                <div class="field-grid">
+                  <div id="bb-rect">
+                    <div class="field">
+                      <label for="b-length">Length</label>
+                      <div class="input-wrap has-unit"><input type="number" id="b-length" value="10" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="b-width">Width</label>
+                      <div class="input-wrap has-unit"><input type="number" id="b-width" value="10" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                    </div>
+                  </div>
+                  <div id="bb-circle" style="display:none">
+                    <div class="field">
+                      <label for="b-diameter">Diameter</label>
+                      <div class="input-wrap has-unit"><input type="number" id="b-diameter" value="12" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="b-thickness">Thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="b-thickness" value="4" min="0" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset" id="bg-vol" style="display:none">
+                <legend>2 · Volume</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="b-volume">Volume</label>
+                    <div class="input-wrap has-unit"><input type="number" id="b-volume" value="1.23" min="0" step="0.05" inputmode="decimal" data-dim="cuyd"><span class="unit" data-unit="cuyd">yd³</span></div>
+                    <span class="field__hint" id="b-volume-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · Waste and prices</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="b-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="b-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                        <option value="20">20%</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="b-price40">Price per 40 lb bag</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="b-price40" value="7.00" min="0" step="0.25" inputmode="decimal"><span class="unit">$</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="b-price50">Price per 50 lb bag</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="b-price50" value="8.25" min="0" step="0.25" inputmode="decimal"><span class="unit">$</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="b-price60">Price per 60 lb bag</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="b-price60" value="9.50" min="0" step="0.25" inputmode="decimal"><span class="unit">$</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="b-price80">Price per 80 lb bag</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="b-price80" value="12.50" min="0" step="0.25" inputmode="decimal"><span class="unit">$</span></div>
+                    <span class="field__hint">Edit any price to match your local store</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="b-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Bag Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Bags of 80 lb mix</div>
+              <div class="headline-cost__value" id="b-bags80">—</div>
+              <div class="headline-cost__sub"><span id="b-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Volume</div><div class="stat__value" id="b-volume-out">—</div></div>
+              <div class="stat"><div class="stat__label">In cubic feet</div><div class="stat__value" id="b-cuft">—</div></div>
+              <div class="stat"><div class="stat__label">Total weight</div><div class="stat__value" id="b-weight">—</div></div>
+              <div class="stat"><div class="stat__label">In tons</div><div class="stat__value" id="b-tons">—</div></div>
+              <div class="stat"><div class="stat__label">Plan area</div><div class="stat__value" id="b-area">—</div></div>
+              <div class="stat"><div class="stat__label">Cheapest bag size</div><div class="stat__value" id="b-cheapest">—</div></div>
+              <div class="stat"><div class="stat__label">Cost per yd³</div><div class="stat__value" id="b-per-yd">—</div></div>
+              <div class="stat"><div class="stat__label">Ready-mix loads</div><div class="stat__value" id="b-trucks">—</div></div>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Bag size comparison</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Bag</th><th class="num">Bags</th><th class="num">Weight</th><th class="num">Cost</th><th class="num">$/yd³</th></tr></thead>
+                <tbody id="b-table"></tbody>
+              </table>
+            </div>
+            <p class="table-note" style="color:#8b949d">Bags include the waste allowance. Cost uses the prices entered above.</p>
+
+            <div class="verdict verdict--info" id="b-verdict">Enter your pour to see the bag counts.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>Each bag size has a published finished yield. Divide the pour volume by the yield to get the bag count, then add the waste allowance.</p>
+          <span class="formula">bags = volume (ft³) x (1 + waste%) / yield per bag
+
+40 lb bag -> 0.30 ft³      50 lb bag -> 0.375 ft³
+60 lb bag -> 0.45 ft³      80 lb bag -> 0.60 ft³</span>
+          <p>The weight of the finished concrete is the volume in cubic feet multiplied by <strong>150 lb/ft³</strong> for normal-weight concrete. The cost per cubic yard divides the bag cost by the volume in cubic yards, so the four bag sizes can be compared directly.</p>
+          <p class="formula-note">Source: published manufacturer yields for Portland-cement-based concrete and mortar mixes, and the standard 150 lb/ft³ density for normal-weight concrete. A bag's yield assumes the concrete is placed at the rated strength and the water is added to the manufacturer's stated consistency — dry mix that has absorbed moisture in the bag yields less. Ready-mix comparison uses the 2026 typical rate of $155 per cubic yard plus a $120 delivery fee, and a 10 cubic yard truck.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Bag sizes, yields and the ready-mix switch</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>What each bag gives you</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Bag</th><th class="num">Yield</th><th class="num">Per yd³</th><th class="num">Typical price</th><th class="num">$/yd³</th></tr></thead>
+              <tbody>
+                <tr><td><strong>40 lb</strong></td><td class="num">0.30 ft³</td><td class="num">90 bags</td><td class="num">$7.00</td><td class="num">$233</td></tr>
+                <tr><td><strong>50 lb</strong></td><td class="num">0.375 ft³</td><td class="num">72 bags</td><td class="num">$8.25</td><td class="num">$198</td></tr>
+                <tr><td><strong>60 lb</strong></td><td class="num">0.45 ft³</td><td class="num">60 bags</td><td class="num">$9.50</td><td class="num">$211</td></tr>
+                <tr><td><strong>80 lb</strong></td><td class="num">0.60 ft³</td><td class="num">45 bags</td><td class="num">$12.50</td><td class="num">$208</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Material only, at the listed bag prices, before delivery. A 40 lb bag looks expensive per yard because you pay for four bags' worth of packaging to move a quarter of the concrete.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Where bags stop making sense</h3>
+          <p>Bags are the right answer for anything under about <strong>one cubic yard</strong> — roughly 45 bags of 80 lb mix. Past that point three things go wrong at once: you are buying individual bags and carrying them off a pallet, you are mixing in a wheelbarrow or a tub and hauling wet concrete to the pour, and you will get cold joints between batches if you run out of daylight.</p>
+          <p>A ready-mix truck delivers about <strong>10 cubic yards</strong> for roughly $155 per yard plus $120 for the delivery. That is around $190 per cubic yard of material, less than the 40 lb bag price and comparable to the bigger bags — and it arrives already mixed.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Worked example</h3>
+          <p>A 10 x 10 ft pad at 4 inches needs 33.3 cubic feet, which is <strong>1.23 cubic yards</strong>. At 10% waste that is 36.7 cubic feet, or <strong>62 bags of 80 lb mix</strong> — about $775 of concrete. The same pour as ready-mix is a $340 short-load fee plus material, so the truck wins on price here even though the bags are the simpler project.</p>
+        </div>
+        <div>
+          <h3>How much waste to allow</h3>
+          <p>Ten percent is the standard allowance and it covers spillage at the wheelbarrow, the material left in the bag, and the thin film that dries on the mixing tub. Use <strong>5%</strong> for a small, precise pour where you are measuring carefully, and <strong>15%</strong> for anything with awkward access, a lot of forming, or a long carry from the truck to the slab.</p>
+          <p>Do not add waste by adding water to the mix. That is a different thing entirely and it costs you strength.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Handling the bags</h3>
+          <ul>
+            <li>An 80 lb bag is a two-person lift. A 40 lb bag is a one-person lift — which is the real reason the small bag sells.</li>
+            <li>Buy on a pallet if you can. A pallet of 40 lb bags is roughly 1,000 lb and will sit in a driveway without you moving it one at a time.</li>
+            <li>Store bags on a pallet or boards, off the bare ground, and cover them. A bag that takes on half a bag of rain loses a surprising amount of its yield.</li>
+            <li>Split an 80 lb bag in two if you only need half — but mix the whole bag at once if you can. A half bag does not mix well in a wheelbarrow.</li>
+          </ul>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Bagged mix is a consumer product with a rated strength, not an engineered mix. If your pour is carrying a wall, retaining soil, supporting a vehicle, part of a permit, or specified by a drawing, use a specified mix batched by a supplier — and if the structure is load-bearing, have an engineer size it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Concrete bag questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Compare against a ready-mix truck</h2>
+          <p>The full comparison breaks down delivery, short-load fees and the breakeven point.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/ready-mix-vs-bags.html">Ready-mix vs bags</a>
+          <a class="btn btn--light" href="/">Slab cost calculator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-bag.js"></script>
+</body>
+</html>

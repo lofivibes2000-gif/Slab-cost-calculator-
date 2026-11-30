@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Mix Ratio Calculator — Cement, Sand &amp; Gravel | PourCost</title>
+<meta name="description" content="Free concrete mix ratio calculator. Enter a volume and design strength and get cement bags, sand and gravel by volume and weight, the water-cement ratio and total water.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="mix-ratio-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Mix Ratio Calculator</span>
+        <h1>What mix do I <em>actually need</em>?</h1>
+        <p class="hero-lede">Most people guess at a concrete mix and hope for the best. This calculator does the arithmetic instead: enter the volume you are pouring and the design strength you need, and it returns the number of 94 lb cement bags, the loose cubic yards of sand and gravel, the gallons of water and the water-cement ratio that gives you that strength. It also shows the proportions by volume and by weight, so you can scale the batch to whatever container you are mixing in. Every number traces back to a published mix design, and the formula is shown below the tool.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Design the mix</a>
+          <a class="btn btn--ghost" href="#faq">Mix FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The most important number</div>
+        <div class="card__title">Water-to-cement ratio</div>
+        <p class="small">Strength is set by the <strong>water-cement ratio</strong>, not by how much cement you tip in. For 3000 psi concrete the target is <strong>0.48</strong>. Every extra gallon of water above that cuts roughly 200 psi off the finished strength and leaves the surface weak and dusty.</p>
+        <p class="small mb-0">If your mix is too stiff to work, add a plasticiser — not water.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Mix Design</span>
+        <h2>Calculate a concrete mix</h2>
+        <p>Pick what you are building to set the strength, enter the volume, and the calculator returns the materials.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Volume &amp; Strength</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="mix-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · What are you building?</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="x-usecase">Application</label>
+                    <div class="input-wrap">
+                      <select id="x-usecase">
+                        <option value="footing">Footing / stem wall</option>
+                        <option value="slab">Slab, patio, walkway</option>
+                        <option value="driveway">Driveway</option>
+                        <option value="structural">Structural wall or column</option>
+                        <option value="custom">Set my own strength</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="x-usecase-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="x-psi">Design strength</label>
+                    <div class="input-wrap">
+                      <select id="x-psi">
+                        <option value="2000">2000 psi — footings, steps</option>
+                        <option value="2500">2500 psi — block walls, general</option>
+                        <option value="3000" selected>3000 psi — slabs and driveways</option>
+                        <option value="3500">3500 psi — structural slabs</option>
+                        <option value="4000">4000 psi — heavy structural</option>
+                        <option value="5000">5000 psi — precast, special work</option>
+                        <option value="6000">6000 psi — high performance</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="x-psi-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · How much concrete</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="x-volume">Volume</label>
+                    <div class="input-wrap has-unit"><input type="number" id="x-volume" value="1" min="0" step="0.25" inputmode="decimal" data-dim="cuyd"><span class="unit" data-unit="cuyd">yd³</span></div>
+                    <span class="field__hint" id="x-volume-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="x-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="x-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · Mix by hand?</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="x-batch">Batch size</label>
+                    <div class="input-wrap">
+                      <select id="x-batch">
+                        <option value="0.5">½ wheelbarrow (2 cu ft)</option>
+                        <option value="0.75" selected>¾ wheelbarrow (3 cu ft)</option>
+                        <option value="1">Full wheelbarrow (4 cu ft)</option>
+                        <option value="2">Mixing tub (8 cu ft)</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="x-batch-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="x-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Mix Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Bags of cement (94 lb)</div>
+              <div class="headline-cost__value" id="x-bags">—</div>
+              <div class="headline-cost__sub"><span id="x-cost-range">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Concrete volume</div><div class="stat__value" id="x-volume-out">—</div></div>
+              <div class="stat"><div class="stat__label">Cement weight</div><div class="stat__value" id="x-cement-lb">—</div></div>
+              <div class="stat"><div class="stat__label">Sand</div><div class="stat__value" id="x-sand">—</div></div>
+              <div class="stat"><div class="stat__label">Gravel</div><div class="stat__value" id="x-gravel">—</div></div>
+              <div class="stat"><div class="stat__label">Total water</div><div class="stat__value" id="x-water">—</div></div>
+              <div class="stat"><div class="stat__label">Water-cement ratio</div><div class="stat__value" id="x-wc">—</div></div>
+              <div class="stat"><div class="stat__label">Ratio by volume</div><div class="stat__value" id="x-volratio">—</div></div>
+              <div class="stat"><div class="stat__label">Ratio by weight</div><div class="stat__value" id="x-wtratio">—</div></div>
+              <div class="stat"><div class="stat__label">Material cost</div><div class="stat__value" id="x-cost">—</div></div>
+              <div class="stat"><div class="stat__label">Cost per yd³</div><div class="stat__value" id="x-per-yd">—</div></div>
+              <div class="stat"><div class="stat__label">Batches to mix</div><div class="stat__value" id="x-batches">—</div></div>
+              <div class="stat"><div class="stat__label">60 lb bags instead</div><div class="stat__value" id="x-bags60">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="x-verdict">Enter a volume and strength to see the batch.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>The calculator uses published mix-design tables for <strong>3/4 in aggregate, 3–4 in slump, non-air-entrained concrete</strong>. Each design strength has a fixed cement content, an aggregate proportion and a target water-cement ratio.</p>
+          <span class="formula">bags of cement  = volume (yd³) x bags per yd³
+sand (yd³)        = volume (yd³) x sand fraction
+gravel (yd³)      = volume (yd³) x coarse fraction
+water (gal)       = w/c x cement weight (lb) / 8.34
+w/c               = water (gal) x 8.34 / cement weight (lb)</span>
+          <p>The weight of each material then comes from its bulk density: <strong>cement 94 lb per bag</strong>, <strong>sand about 2,700 lb per loose cubic yard</strong>, <strong>gravel about 2,800 lb per loose cubic yard</strong>. The volume ratio divides each material's loose volume by the cement volume, so the cement term is always 1.</p>
+          <p class="formula-note">Source: standard ACI 211.1 and Portland Cement Association mix design tables, adapted for field batching. Air entrainment (required in freeze-thaw climates) adds roughly 4–8% water and changes the water-cement ratio — if you are adding an air-entraining admixture, work from the bagged mix's published strength instead of this table. This is a field approximation, not an engineered mix design.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Reading a concrete mix design</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>What the numbers mean</h3>
+          <p><strong>Cement content</strong> is what sets strength. A cubic yard of 3000 psi concrete carries about <strong>564 lb of cement</strong> — six 94 lb bags. Doubling the cement does not double the strength; it mostly adds cost and shrinkage cracking.</p>
+          <p><strong>The aggregate</strong> — sand and gravel — is the bulk of the mix and costs far less per cubic yard than cement. Sand is the fine fraction that fills the gaps between stones; gravel is the coarse fraction that carries the load. The standard split is about 47% fine to 53% coarse of the total aggregate volume.</p>
+          <p><strong>Water</strong> is the only liquid ingredient. Too much and the concrete is weak, dusty and prone to shrinkage cracking; too little and it will not compact properly around the rebar. The water-cement ratio is the single number that governs the outcome, which is why it is the first thing to check when a mix fails.</p>
+          <h3 class="mt-5" style="margin-bottom:12px">Standard proportions per cubic yard</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Strength</th><th class="num">Cement</th><th class="num">Sand</th><th class="num">Gravel</th><th class="num">Water</th><th class="num">w/c</th></tr></thead>
+              <tbody id="mx-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Cement in 94 lb bags. Sand and gravel in loose cubic yards — the volume you actually buy. Water in gallons per cubic yard.</p>
+        </div>
+        <div>
+          <h3>"5-bag mix" and other names</h3>
+          <p>Ready-mix companies label mixes by bag count, not by PSI. A <strong>5-bag mix</strong> is roughly 4,700 lb of cement per cubic yard and lands near 2500–3000 psi. A <strong>6-bag mix</strong> is about 5,640 lb and lands near 3000 psi. A <strong>7.5-bag mix</strong> is around 4000 psi. The two systems describe the same thing from different ends, and bagged mix names — "3,000 psi" on the bag — are usually the closest match to the label on the truck.</p>
+          <p>The familiar shorthand <strong>1:2:3</strong> means one part cement to two parts sand to three parts gravel, measured by volume in the same bucket. It lands close to 3000 psi. <strong>1:2:4</strong> is leaner, around 2500 psi. <strong>1:3:3</strong> is roughly 2000 psi. <strong>1:1:2</strong> is a 4000 psi structural mix.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Mixing it by hand</h3>
+          <ol class="steps">
+            <li><strong>Measure the sand first</strong> and dampen it. A 5 gallon bucket holds about ⅔ cubic foot of damp sand.</li>
+            <li><strong>Add the cement on top</strong> and mix dry until the colour is even. This is what prevents lumps.</li>
+            <li><strong>Add water in two goes</strong>, mixing fully in between. Every extra half bucket of water needs another 5 lb of cement to hold the strength.</li>
+            <li><strong>Mix for three full minutes</strong> after the last water goes in. Under-mixing is the most common reason hand-mixed concrete cracks early.</li>
+          </ol>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> This calculator sizes a field batch of concrete. It is not a structural mix design. Anything that carries a building, retains a wall, resists soil pressure or has to meet a drawing needs an engineer's design, a licensed batch plant and a specification. If the pour is part of a permitted structure, use the specified mix and let the supplier batch it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Concrete mixing questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Now price the pour</h2>
+          <p>Materials are only part of a slab. The cost calculator adds delivery, forms, rebar, labor and finishing.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/bag-calculator.html">Bag calculator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-mix-ratio.js"></script>
+</body>
+</html>

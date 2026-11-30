@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonotube Calculator — Volume, Bags &amp; Cost for Round Columns | PourCost</title>
+<meta name="description" content="Free sonotube calculator. Get the concrete volume per tube and total, 40/50/60/80 lb bag counts, ready-mix volume, cost comparison and bracing notes for round columns.">
+<link rel="canonical" href="https://pourcost.com/sonotube-calculator.html">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="Sonotube Calculator — Volume, Bags & Cost for Round Columns">
+<meta property="og:description" content="Free sonotube calculator. Get the concrete volume per tube and total, 40/50/60/80 lb bag counts, ready-mix volume, cost comparison and bracing notes for round columns.">
+<meta property="og:url" content="https://pourcost.com/sonotube-calculator.html">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sonotube Calculator — Volume, Bags & Cost for Round Columns",
+  "url": "https://pourcost.com/sonotube-calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Free sonotube calculator. Get the concrete volume per tube and total, 40/50/60/80 lb bag counts, ready-mix volume, cost comparison and bracing notes for round columns.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PourCost",
+    "url": "https://pourcost.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pourcost.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Sonotube Calculator",
+      "item": "https://pourcost.com/sonotube-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a concrete slab cost per square foot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard residential concrete slab runs $6 to $12 per square foot installed in 2026, with most projects landing near $8 per square foot. That figure includes ready-mix concrete, delivery, a compacted gravel base, forms, reinforcement, placing and finishing labor, control joints, and curing compound — but not major excavation, permits, or decorative finishes.\n\nThe cost per square foot breaks down roughly like this:\n\nConcrete material: $2–$3.30 per sq ft\nLabor (pour and finish): $3–$8 per sq ft — usually the single biggest line\nSite prep and forms: $1–$2.50 per sq ft\nReinforcement: $0.20–$2.00 per sq ft\nCuring and sealer: $0.25–$1.00 per sq ft\n\nSmall slabs cost more per square foot than large ones because the truck delivery, crew minimum, and forms are fixed costs spread over less area. A 10 x 10 pad typically runs $8.50–$15.00 per sq ft, while a 40 x 60 driveway lands closer to $6.50–$12.50 per sq ft. Decorative work — stamped, colored, or exposed aggregate — adds $3 to $10 per sq ft on top.\n\nOne important caveat about scope. Published per-square-foot figures disagree by nearly 40%, and the reason is that they measure different things. A quote at $6 per sq ft is often scoped to exclude delivery fees, control joints, curing compound, and site prep — real costs that a complete project pays. Price the same scope before comparing two bids; a lower number is not a better deal if it is missing items."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to pour a concrete slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pouring a concrete slab costs $4 to $14 per square foot installed, depending on thickness, reinforcement, finish, and how much site work the ground needs. A plain broom-finished 4-inch slab on a flat, accessible site sits at the low end; a thick, reinforced slab on ground that needs grading and fill sits at the high end.\n\nRealistic totals for common sizes at $6–$12 per sq ft:\n\n10 x 10 pad (100 sq ft): $600–$1,200\n12 x 12 pad (144 sq ft): $864–$1,730\n20 x 20 slab (400 sq ft): $2,400–$4,800\n24 x 24 garage pad (576 sq ft): $3,500–$9,000\n30 x 30 slab (900 sq ft): $3,600–$7,200\n\nA useful shortcut: the concrete itself is only about 25% of an installed slab. Labor is usually 45–55%. That is why a slab quoted at $4 per square foot for materials alone is not out of line — it simply excludes the crew."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bags of concrete do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the pour's volume in cubic feet by the finished yield of one bag, then round up. Standard yields are 0.30 ft³ for a 40 lb bag, 0.45 ft³ for a 60 lb bag, and 0.60 ft³ for an 80 lb bag.\n\nBags = ceil( volume in ft³ x (1 + waste%) / yield per bag )\n\nOne cubic yard of concrete equals about 90 bags of 40 lb, 60 bags of 60 lb, or 45 bags of 80 lb mix.\n\nWorked example — a 10 x 10 ft slab at 4 inches thick:\nVolume = 10 x 10 x (4 ÷ 12) = 33.3 ft³ = 1.23 yd³\nWith 10% waste: 36.7 ft³\n80 lb bags: ceil(36.7 ÷ 0.60) = 62 bags\n60 lb bags: ceil(36.7 ÷ 0.45) = 82 bags\n\nBagged mix stops making sense above roughly 1 cubic yard. Past about 45 bags of 80 lb mix, hauling, mixing, and pouring by hand costs more in time and labor than a ready-mix truck — and cold joints between batches are far more likely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many yards of concrete do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply length by width by thickness in feet, then divide by 27. There are 27 cubic feet in a cubic yard.\n\nCubic yards = (Length ft x Width ft x Thickness in ÷ 12) ÷ 27\nShortcut: Cubic yards = (sq ft x thickness in) ÷ 324\n\nFor a 20 x 20 ft slab at 4 inches: (400 x 4) ÷ 324 = 4.94 cubic yards. Add 5–10% for waste and order about 5.5 yards.\n\nAs a rule of thumb, one cubic yard covers about 81 sq ft at 4 inches, 65 sq ft at 5 inches, 54 sq ft at 6 inches, and 41 sq ft at 8 inches. A standard ready-mix truck carries about 10 cubic yards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How thick should a concrete slab be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spec it by load, not by rule of thumb:\n\n3.5–4 in — walkways, garden paths, patios, shed and AC pads (foot traffic only)\n4 in — the standard residential minimum; patios and light floors\n5 in — residential driveways and garage floors carrying passenger cars or half-ton pickups\n6 in — driveways taking trucks and RVs, heavy equipment pads, and commercial slabs\n8 in — post-tensioned, heavily loaded, or industrial slabs\n\nFor code: the International Residential Code (R506.1) sets a 3.5-inch minimum for slab-on-grade floors in habitable space, and most jurisdictions amend that to 4 inches. The IRC does not regulate exterior patios and walkways, though local codes often do govern driveways — published driveway standards run from 4 to 7 inches depending on the municipality.\n\nACI 330R-08 puts it plainly: \"As a practical matter, there is no benefit in building slabs less than 4 in. (100 mm) thick.\" Thickness is the cheapest structural upgrade available — bending capacity scales with the square of thickness, so 4 in to 6 in is 50% more concrete but roughly 2.25x the bending resistance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What PSI concrete do I need for a slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Match the strength to the exposure and the load:\n\n3,000 PSI — interior slabs, basement floors, and shop floors that never see salt or freezing\n3,500 PSI — standard patios, sidewalks, and exterior residential work\n4,000 PSI — driveways, garage floors, and any exterior slab in a freeze-thaw climate, specified with 5–7% air entrainment\n4,500–5,000 PSI — heavy vehicle pads, warehouse slabs, and structural work per ACI 318\n\nACI 332 requires 4,000 PSI with air entrainment for exterior residential slabs in freeze-thaw zones. Each 500 PSI step up adds roughly $4–$10 per cubic yard, which is cheap insurance against scaling and spalling. In freeze-thaw climates, air entrainment matters more than an extra inch of thickness — 3,000 PSI slabs without air can scale badly within 5 to 10 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size sonotube do I need for a deck post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a residential deck post carrying a normal beam, an 8 or 10 inch sonotube is the usual choice. A 12 inch tube is the common size for a porch column that carries a roof, and a 16 inch tube appears where a post carries a heavier beam or a pergola.\n\nTwo things push the size up. The first is load: a bigger load needs a bigger column and a bigger footing. The second is the footing spread — the usual rule is a footing diameter of the tube diameter plus 6 inches, and a wider footing needs more excavation.\n\nIf the column is structural, has to carry a roof or a beam end, get the diameter and reinforcement designed rather than picked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big should the footing under a sonotube be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard rule is a footing diameter of the column diameter plus 6 inches, with a thickness of about 8 inches. So a 12 inch tube sits on an 18 inch round footing 8 inches deep, and the footing is cast first with the tube set into it.\n\nThe point of the spread is that a round column concentrates its load onto a small area — a 12 inch column bears on about 113 square inches — and the footing spreads that over three times the area before it reaches the soil.\n\nDigging a hole and setting the tube straight into it is a cheaper detail for a non-structural post, but it is not a footing and it will settle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you brace a sonotube so it does not blow out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wet concrete pushes outward at about 13 psi per foot of height. A 12 inch tube 4 feet tall develops roughly 1,700 lb of sideways pressure at its base — enough to bow a thin cardboard tube completely.\n\nThe rule that works: brace any tube over 4 feet tall, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace in three or four directions.\n\nBrace before you pour, not during. The tube starts to move the moment concrete lands in it, and by then it is too late to fix. A bowed tube means a column that is out of plumb and has lost section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast should I fill a sonotube?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fast enough to finish in one continuous pour, slow enough that the pressure does not build past what the form can take. A 12 inch tube 4 feet tall holds about 3.1 cubic feet of concrete — roughly two wheelbarrows.\n\nThe practical sequence is to have the next batch mixed and standing by before you need it, fill the bottom of the tube first, and work upward. Do not stop halfway and come back to it: a cold joint in the middle of a column is a crack line straight through the load path.\n\nConsolidate with a rod or a vibrator as you go. Air trapped against the tube wall leaves a void that lets water in years later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use a cardboard sonotube or a PVC column form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a one-off column, cardboard is the sensible answer. It is cheaper, much lighter, and easy to cut to height with a handsaw. It disintegrates once the concrete cures, so there is nothing to strip.\n\nPVC forms cost more, are heavier, and are reusable — and stripping one leaves a smooth surface you can leave exposed with an aggregate finish, which cardboard cannot give you.\n\nThe practical difference is handling. A 16 inch PVC form is awkward to move and brace, while the same diameter in cardboard is light enough for one person. Choose PVC if you expect several columns and want a finished look; choose cardboard if there is one or two to pour."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="sonotube-calculator">
+  <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>
+            <li><a href="/">Home</a></li>
+            <li><span aria-current="page">Sonotube Calculator</span></li>
+          </ol></div></nav>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h18v11H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M8 12h8"/>
+        </svg>
+      </span>
+      <span class="brand-name">Pour<span>Cost</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li class="nav-group">
+          <button type="button" class="nav-group__btn" aria-haspopup="true" aria-expanded="false">Calculators</button>
+          <div class="nav-group__menu" role="menu">
+        <div class="nav-group__section">
+          <a href="/bag-calculator.html"><strong>Bag Calculator</strong><span>Bag counts, weight and cost at every bag size</span></a>
+          <a href="/curing-time-calculator.html"><strong>Curing Time Calculator</strong><span>Walk-on, drive-on and full cure by temperature</span></a>
+          <a href="/gravel-calculator.html"><strong>Gravel & Mulch</strong><span>Volume, tons, coverage and price for aggregates</span></a>
+          <a href="/mix-ratio-calculator.html"><strong>Mix Ratio Calculator</strong><span>Proportions, w/c ratio, bags, sand and gravel</span></a>
+          <a href="/concrete-calculator.html"><strong>Volume & Bags</strong><span>Cubic yards, cubic feet and bag counts</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/control-joint-calculator.html"><strong>Control Joint Spacing</strong><span>Joint spacing, count and a layout diagram</span></a>
+          <a href="/slab-thickness-calculator.html"><strong>Slab Thickness Calculator</strong><span>Recommended thickness by use, load and soil</span></a>
+          <a href="/steps-calculator.html"><strong>Steps Calculator</strong><span>Per-step volume, landing, rebar and formwork</span></a>
+          <a href="/concrete-weight-calculator.html"><strong>Weight & Ground Load</strong><span>Slab weight, load per sq ft, soil bearing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/rebar-calculator.html"><strong>Rebar Calculator</strong><span>Bars, linear feet, lap splice, sticks and cost</span></a>
+          <a href="/sonotube-calculator.html"><strong>Sonotube Calculator</strong><span>Round column volume, footing, bags and bracing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/mortar-calculator.html"><strong>Mortar Calculator</strong><span>Blocks, bricks, mortar volume and bags</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/cost-per-square-foot.html"><strong>Cost Per Square Foot</strong><span>Installed price broken into every line item</span></a>
+          <a href="/driveway-cost.html"><strong>Driveway Cost</strong><span>Per sq ft and total by driveway size</span></a>
+          <a href="/patio-cost.html"><strong>Patio Cost</strong><span>Per sq ft and total by patio size</span></a>
+          <a href="/ready-mix-vs-bags.html"><strong>Ready-Mix vs Bags</strong><span>The breakeven point, side by side</span></a>
+        </div>          </div>
+        </li>
+        <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Sonotube Calculator</span>
+        <h1>Concrete for a <em>round column</em></h1>
+        <p class="hero-lede">A sonotube is a cardboard cylinder you fill with concrete to make a round column — a deck post, a porch support, a footing for a deck ledger, a column for a carport. The arithmetic is simple; the traps are not. A tube has to be braced hard enough to resist the pressure of the wet concrete inside it, a wider column needs a disproportionately bigger footing, and the pour has to go in fast enough to fill the tube but slow enough not to blow it out. This calculator gives you the volume per tube and in total, the bag counts for every bag size, the ready-mix order, and the cost of each route.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate the column</a>
+          <a class="btn btn--ghost" href="#faq">Sonotube FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The pressure rule</div>
+        <div class="card__title">Brace anything over 4 feet</div>
+        <p class="small">Wet concrete pushes outward on the tube at about <strong>13 pounds per square inch per foot of height</strong>. A 12 inch tube 4 feet tall develops roughly <strong>1,700 lb</strong> of outward pressure at the base — enough to bow a thin cardboard tube completely.</p>
+        <p class="small mb-0">Above 4 feet, brace the tube on at least two sides with timber cleats screwed to the form, and tie the braces back to something rigid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Sonotube Calculator</span>
+        <h2>Volume, bags and cost for round columns</h2>
+        <p>Enter the tube size, the height and how many you need.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Tube &amp; Footing</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="sono-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The tube</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="n-diameter">Tube diameter</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-diameter" value="12" min="4" max="48" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint" id="n-dia-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="n-height">Tube height</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-height" value="4" min="0.5" step="0.25" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="n-count">Number of tubes</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-count" value="1" min="1" step="1" inputmode="decimal"><span class="unit">tubes</span></div>
+                  </div>
+                </div>
+                <div class="chips" style="margin-top:var(--s3)" id="n-sizes">
+                  <button type="button" class="chip" data-dia="8" aria-pressed="false">8 in</button>
+                  <button type="button" class="chip" data-dia="10" aria-pressed="false">10 in</button>
+                  <button type="button" class="chip" data-dia="12" aria-pressed="true">12 in</button>
+                  <button type="button" class="chip" data-dia="16" aria-pressed="false">16 in</button>
+                  <button type="button" class="chip" data-dia="20" aria-pressed="false">20 in</button>
+                  <button type="button" class="chip" data-dia="24" aria-pressed="false">24 in</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · Footing</legend>
+                <div class="switch-row">
+                  <label for="n-hasfooting">Include a footing pad</label>
+                  <span class="switch"><input type="checkbox" id="n-hasfooting" checked><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="n-footdia">Footing diameter</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-footdia" value="18" min="6" max="72" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="n-footthick">Footing thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="n-footthick" value="8" min="2" max="24" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 &nbsp;Material</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="n-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="n-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="n-bag">Preferred bag size</label>
+                    <div class="input-wrap">
+                      <select id="n-bag">
+                        <option value="40">40 lb</option>
+                        <option value="50">50 lb</option>
+                        <option value="60" selected>60 lb</option>
+                        <option value="80">80 lb</option>
+                      </select>
+                    </div>
+                    <span class="field__hint">Used for the headline bag count</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="n-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Column Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Total concrete volume</div>
+              <div class="headline-cost__value" id="n-volume">—</div>
+              <div class="headline-cost__sub"><span id="n-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Per tube</div><div class="stat__value" id="n-per-tube">—</div></div>
+              <div class="stat"><div class="stat__label">Tubes</div><div class="stat__value" id="n-count-out">—</div></div>
+              <div class="stat"><div class="stat__label">Footing volume</div><div class="stat__value" id="n-footvol">—</div></div>
+              <div class="stat"><div class="stat__label">Total weight</div><div class="stat__value" id="n-weight">—</div></div>
+              <div class="stat"><div class="stat__label">In tons</div><div class="stat__value" id="n-tons">—</div></div>
+              <div class="stat"><div class="stat__label">Bags needed</div><div class="stat__value" id="n-bags">—</div></div>
+              <div class="stat"><div class="stat__label">Truck loads</div><div class="stat__value" id="n-trucks">—</div></div>
+              <div class="stat"><div class="stat__label">Bag cost</div><div class="stat__value" id="n-bagcost">—</div></div>
+              <div class="stat"><div class="stat__label">Ready-mix cost</div><div class="stat__value" id="n-rmcost">—</div></div>
+              <div class="stat"><div class="stat__label">Column pressure</div><div class="stat__value" id="n-pressure">—</div></div>
+              <div class="stat"><div class="stat__label">Bracing</div><div class="stat__value" id="n-brace">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="n-verdict">Enter the tube size and height to see the volume.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>A tube is a cylinder, so the volume is the base area multiplied by the height. The footing is treated as a flat cylinder of the same kind.</p>
+          <span class="formula">volume per tube = pi x r² x h      (r in feet, h in feet)
+volume per foot  = pi x (diameter in / 24)²
+
+footing volume   = pi x (footing diameter in / 24)² x (footing thickness in / 12)
+
+total volume      = (volume per tube x number of tubes) + footing volume
+bags              = total volume (ft³) x (1 + waste%) / yield per bag
+
+column pressure  = 0.433 x concrete weight (lb/ft³) x height (ft)
+                  = about 13 lb per sq in per foot of height</span>
+          <p>Column pressure is the hydrostatic pressure the wet concrete exerts on the tube wall. At 150 lb/ft³, each foot of concrete height adds about 0.433 × 150 = 65 lb per square inch of pressure at the base, which is roughly 13 psi per foot of height.</p>
+          <p class="formula-note">Source: standard cylinder geometry and the hydrostatic relation p = γh for a liquid of unit weight γ. Bracing guidance follows common practice for cardboard column forms: tubes over 4 feet need external bracing, and taller tubes need more of it. Ready-mix comparison uses the 2026 typical rate of $155 per cubic yard plus a $120 delivery fee, and a 10 cubic yard truck.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Sonotubes, footings and bracing</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>Tube diameters and what they are for</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Diameter</th><th class="num">Per foot</th><th class="num">4 ft column</th><th>Typical use</th></tr></thead>
+              <tbody id="n-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Volume per foot of height, and the total for a 4 foot column.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">The footing is not optional</h3>
+          <p>A round column concentrates its load onto a small area. A 12 inch column on a 12 inch footing puts the whole load onto 113 square inches of soil. The usual rule is a footing diameter of <strong>the column diameter plus 6 inches</strong>, with the concrete spread out over the full depth so the column and the footing act as one piece.</p>
+          <p>Digging a round hole and setting the tube directly into it is a cheaper detail for a non-structural post — a deck baluster post, for example — but it is not a footing, and it will settle. Anything that carries load needs the spread.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Pouring a tube</h3>
+          <ul>
+            <li><strong>Fill in one continuous pour.</strong> A cold joint halfway up a column is a crack line straight through it.</li>
+            <li><strong>Have the next batch ready.</strong> For a 12 inch tube 4 feet tall that is about 3.1 cubic feet — roughly two wheelbarrows. Mix it before you need it, not after.</li>
+            <li><strong>Brace before you pour, not during.</strong> The tube will move the moment the concrete starts landing in it.</li>
+            <li><strong>Consolidate with a rod or vibrator.</strong> Air trapped against the tube wall leaves a void that lets water in later.</li>
+            <li><strong>Leave the tube in place</strong> for at least 24 hours in warm weather, and longer in cool weather. The cardboard holds the moisture in.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The bracing rule</h3>
+          <p>Wet concrete is heavy and it pushes outward in every direction. A 12 inch tube 4 feet tall develops about <strong>1,700 lb of pressure</strong> at its base — nearly a ton of sideways force on a cylinder made of cardboard. A tube that bows is a column that is out of plumb and has lost section.</p>
+          <p>The practical rule: <strong>brace any tube over 4 feet tall</strong>, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace it in three or four directions and consider a purpose-made column form instead.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Cardboard or PVC?</h3>
+          <p>Cardboard sonotubes are cheaper, lighter and far easier to cut, and they disintegrate once the concrete cures. PVC forms cost more, are reusable, and can be stripped to expose an aggregate finish. For a one-off column, cardboard is the sensible answer.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> A round column carrying a roof, a beam or a deck is a structural element and needs an engineer's sizing — the diameter, the reinforcement and the footing all have to work together, and the code sets a minimum for any column supporting a structure. Get an engineer involved if the column carries anything structural, sits on fill, is exposed to the side of a building where it will be in the rain, or is part of a deck that people will lean on. And check locally: many jurisdictions require a permit and inspection for a footing, even a small one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Sonotube questions, answered</h2>
+        <p class="small muted"><span id="faq-count">11</span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+        <a href="#faq-cost-per-sq-ft">How much does a concrete slab cost per squ…</a>
+        <a href="#faq-pour-cost">How much does it cost to pour a concrete s…</a>
+        <a href="#faq-bags-needed">How many bags of concrete do I need?</a>
+        <a href="#faq-yards-needed">How many yards of concrete do I need?</a>
+        <a href="#faq-thickness">How thick should a concrete slab be?</a>
+        <a href="#faq-psi">What PSI concrete do I need for a slab?</a>
+        <a href="#faq-sonotube-diameter-choice">What size sonotube do I need for a deck po…</a>
+        <a href="#faq-sonotube-footing-size">How big should the footing under a sonotub…</a>
+        <a href="#faq-sonotube-bracing">How do you brace a sonotube so it does not…</a>
+        <a href="#faq-sonotube-pour-rate">How fast should I fill a sonotube?</a>
+        <a href="#faq-sonotube-pvc-vs-cardboard">Should I use a cardboard sonotube or a PVC…</a>
+      </div>
+      <div class="faq" id="faq-list">
+        <details class="faq-item" id="faq-cost-per-sq-ft">
+          <summary class="faq-q">How much does a concrete slab cost per square foot?</summary>
+          <div class="faq-a"><p>A standard residential concrete slab runs <strong>$6 to $12 per square foot</strong> installed in 2026, with most projects landing near <strong>$8 per square foot</strong>. That figure includes ready-mix concrete, delivery, a compacted gravel base, forms, reinforcement, placing and finishing labor, control joints, and curing compound — but not major excavation, permits, or decorative finishes.</p>
+            <p>The cost per square foot breaks down roughly like this:</p>
+            <p><ul><li><strong>Concrete material:</strong> $2–$3.30 per sq ft</li><li><strong>Labor (pour and finish):</strong> $3–$8 per sq ft — usually the single biggest line</li><li><strong>Site prep and forms:</strong> $1–$2.50 per sq ft</li><li><strong>Reinforcement:</strong> $0.20–$2.00 per sq ft</li><li><strong>Curing and sealer:</strong> $0.25–$1.00 per sq ft</li></ul></p>
+            <p>Small slabs cost more per square foot than large ones because the truck delivery, crew minimum, and forms are fixed costs spread over less area. A 10 x 10 pad typically runs $8.50–$15.00 per sq ft, while a 40 x 60 driveway lands closer to $6.50–$12.50 per sq ft. Decorative work — stamped, colored, or exposed aggregate — adds $3 to $10 per sq ft on top.</p>
+            <p><strong>One important caveat about scope.</strong> Published per-square-foot figures disagree by nearly 40%, and the reason is that they measure different things. A quote at $6 per sq ft is often scoped to exclude delivery fees, control joints, curing compound, and site prep — real costs that a complete project pays. Price the same scope before comparing two bids; a lower number is not a better deal if it is missing items.</p></div>
+        </details>
+        <details class="faq-item" id="faq-pour-cost">
+          <summary class="faq-q">How much does it cost to pour a concrete slab?</summary>
+          <div class="faq-a"><p>Pouring a concrete slab costs <strong>$4 to $14 per square foot</strong> installed, depending on thickness, reinforcement, finish, and how much site work the ground needs. A plain broom-finished 4-inch slab on a flat, accessible site sits at the low end; a thick, reinforced slab on ground that needs grading and fill sits at the high end.</p>
+            <p>Realistic totals for common sizes at $6–$12 per sq ft:</p>
+            <p><ul><li>10 x 10 pad (100 sq ft): $600–$1,200</li><li>12 x 12 pad (144 sq ft): $864–$1,730</li><li>20 x 20 slab (400 sq ft): $2,400–$4,800</li><li>24 x 24 garage pad (576 sq ft): $3,500–$9,000</li><li>30 x 30 slab (900 sq ft): $3,600–$7,200</li></ul></p>
+            <p>A useful shortcut: the concrete itself is only about 25% of an installed slab. Labor is usually 45–55%. That is why a slab quoted at $4 per square foot for materials alone is not out of line — it simply excludes the crew.</p></div>
+        </details>
+        <details class="faq-item" id="faq-bags-needed">
+          <summary class="faq-q">How many bags of concrete do I need?</summary>
+          <div class="faq-a"><p>Divide the pour's volume in cubic feet by the finished yield of one bag, then round up. Standard yields are <strong>0.30 ft³ for a 40 lb bag, 0.45 ft³ for a 60 lb bag, and 0.60 ft³ for an 80 lb bag</strong>.</p>
+            <p><span class="formula">Bags = ceil( volume in ft³ x (1 + waste%) / yield per bag )</span></p>
+            <p>One cubic yard of concrete equals about <strong>90 bags of 40 lb, 60 bags of 60 lb, or 45 bags of 80 lb</strong> mix.</p>
+            <p>Worked example — a 10 x 10 ft slab at 4 inches thick:
+<ul><li>Volume = 10 x 10 x (4 ÷ 12) = 33.3 ft³ = 1.23 yd³</li><li>With 10% waste: 36.7 ft³</li><li>80 lb bags: ceil(36.7 ÷ 0.60) = <strong>62 bags</strong></li><li>60 lb bags: ceil(36.7 ÷ 0.45) = <strong>82 bags</strong></li></ul></p>
+            <p>Bagged mix stops making sense above roughly 1 cubic yard. Past about 45 bags of 80 lb mix, hauling, mixing, and pouring by hand costs more in time and labor than a ready-mix truck — and cold joints between batches are far more likely.</p></div>
+        </details>
+        <details class="faq-item" id="faq-yards-needed">
+          <summary class="faq-q">How many yards of concrete do I need?</summary>
+          <div class="faq-a"><p>Multiply length by width by thickness in feet, then divide by 27. There are 27 cubic feet in a cubic yard.</p>
+            <p><span class="formula">Cubic yards = (Length ft x Width ft x Thickness in ÷ 12) ÷ 27<br>Shortcut: Cubic yards = (sq ft x thickness in) ÷ 324</span></p>
+            <p>For a 20 x 20 ft slab at 4 inches: (400 x 4) ÷ 324 = 4.94 cubic yards. Add 5–10% for waste and order about 5.5 yards.</p>
+            <p>As a rule of thumb, one cubic yard covers about <strong>81 sq ft at 4 inches</strong>, 65 sq ft at 5 inches, 54 sq ft at 6 inches, and 41 sq ft at 8 inches. A standard ready-mix truck carries about 10 cubic yards.</p></div>
+        </details>
+        <details class="faq-item" id="faq-thickness">
+          <summary class="faq-q">How thick should a concrete slab be?</summary>
+          <div class="faq-a"><p>Spec it by load, not by rule of thumb:</p>
+            <p><ul><li><strong>3.5–4 in</strong> — walkways, garden paths, patios, shed and AC pads (foot traffic only)</li><li><strong>4 in</strong> — the standard residential minimum; patios and light floors</li><li><strong>5 in</strong> — residential driveways and garage floors carrying passenger cars or half-ton pickups</li><li><strong>6 in</strong> — driveways taking trucks and RVs, heavy equipment pads, and commercial slabs</li><li><strong>8 in</strong> — post-tensioned, heavily loaded, or industrial slabs</li></ul></p>
+            <p>For code: the International Residential Code (R506.1) sets a <strong>3.5-inch minimum</strong> for slab-on-grade floors in habitable space, and most jurisdictions amend that to 4 inches. The IRC does not regulate exterior patios and walkways, though local codes often do govern driveways — published driveway standards run from 4 to 7 inches depending on the municipality.</p>
+            <p>ACI 330R-08 puts it plainly: <em>"As a practical matter, there is no benefit in building slabs less than 4 in. (100 mm) thick."</em> Thickness is the cheapest structural upgrade available — bending capacity scales with the square of thickness, so 4 in to 6 in is 50% more concrete but roughly 2.25x the bending resistance.</p></div>
+        </details>
+        <details class="faq-item" id="faq-psi">
+          <summary class="faq-q">What PSI concrete do I need for a slab?</summary>
+          <div class="faq-a"><p>Match the strength to the exposure and the load:</p>
+            <p><ul><li><strong>3,000 PSI</strong> — interior slabs, basement floors, and shop floors that never see salt or freezing</li><li><strong>3,500 PSI</strong> — standard patios, sidewalks, and exterior residential work</li><li><strong>4,000 PSI</strong> — driveways, garage floors, and any exterior slab in a freeze-thaw climate, specified with 5–7% air entrainment</li><li><strong>4,500–5,000 PSI</strong> — heavy vehicle pads, warehouse slabs, and structural work per ACI 318</li></ul></p>
+            <p>ACI 332 requires 4,000 PSI with air entrainment for exterior residential slabs in freeze-thaw zones. Each 500 PSI step up adds roughly $4–$10 per cubic yard, which is cheap insurance against scaling and spalling. In freeze-thaw climates, air entrainment matters more than an extra inch of thickness — 3,000 PSI slabs without air can scale badly within 5 to 10 years.</p></div>
+        </details>
+        <details class="faq-item" id="faq-sonotube-diameter-choice">
+          <summary class="faq-q">What size sonotube do I need for a deck post?</summary>
+          <div class="faq-a"><p>For a residential deck post carrying a normal beam, an <strong>8 or 10 inch</strong> sonotube is the usual choice. A 12 inch tube is the common size for a porch column that carries a roof, and a 16 inch tube appears where a post carries a heavier beam or a pergola.</p>
+            <p>Two things push the size up. The first is load: a bigger load needs a bigger column and a bigger footing. The second is the <strong>footing spread</strong> — the usual rule is a footing diameter of the tube diameter plus 6 inches, and a wider footing needs more excavation.</p>
+            <p>If the column is structural, has to carry a roof or a beam end, get the diameter and reinforcement designed rather than picked.</p></div>
+        </details>
+        <details class="faq-item" id="faq-sonotube-footing-size">
+          <summary class="faq-q">How big should the footing under a sonotube be?</summary>
+          <div class="faq-a"><p>The standard rule is a footing diameter of <strong>the column diameter plus 6 inches</strong>, with a thickness of about <strong>8 inches</strong>. So a 12 inch tube sits on an 18 inch round footing 8 inches deep, and the footing is cast first with the tube set into it.</p>
+            <p>The point of the spread is that a round column concentrates its load onto a small area — a 12 inch column bears on about <strong>113 square inches</strong> — and the footing spreads that over three times the area before it reaches the soil.</p>
+            <p>Digging a hole and setting the tube straight into it is a cheaper detail for a non-structural post, but it is not a footing and it will settle.</p></div>
+        </details>
+        <details class="faq-item" id="faq-sonotube-bracing">
+          <summary class="faq-q">How do you brace a sonotube so it does not blow out?</summary>
+          <div class="faq-a"><p>Wet concrete pushes outward at about <strong>13 psi per foot of height</strong>. A 12 inch tube 4 feet tall develops roughly <strong>1,700 lb</strong> of sideways pressure at its base — enough to bow a thin cardboard tube completely.</p>
+            <p>The rule that works: <strong>brace any tube over 4 feet tall</strong>, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace in three or four directions.</p>
+            <p>Brace before you pour, not during. The tube starts to move the moment concrete lands in it, and by then it is too late to fix. A bowed tube means a column that is out of plumb and has lost section.</p></div>
+        </details>
+        <details class="faq-item" id="faq-sonotube-pour-rate">
+          <summary class="faq-q">How fast should I fill a sonotube?</summary>
+          <div class="faq-a"><p>Fast enough to finish in one continuous pour, slow enough that the pressure does not build past what the form can take. A 12 inch tube 4 feet tall holds about <strong>3.1 cubic feet</strong> of concrete — roughly two wheelbarrows.</p>
+            <p>The practical sequence is to have the next batch mixed and standing by before you need it, fill the bottom of the tube first, and work upward. Do not stop halfway and come back to it: a cold joint in the middle of a column is a crack line straight through the load path.</p>
+            <p>Consolidate with a rod or a vibrator as you go. Air trapped against the tube wall leaves a void that lets water in years later.</p></div>
+        </details>
+        <details class="faq-item" id="faq-sonotube-pvc-vs-cardboard">
+          <summary class="faq-q">Should I use a cardboard sonotube or a PVC column form?</summary>
+          <div class="faq-a"><p>For a one-off column, <strong>cardboard</strong> is the sensible answer. It is cheaper, much lighter, and easy to cut to height with a handsaw. It disintegrates once the concrete cures, so there is nothing to strip.</p>
+            <p>PVC forms cost more, are heavier, and are reusable — and stripping one leaves a smooth surface you can leave exposed with an aggregate finish, which cardboard cannot give you.</p>
+            <p>The practical difference is handling. A 16 inch PVC form is awkward to move and brace, while the same diameter in cardboard is light enough for one person. Choose PVC if you expect several columns and want a finished look; choose cardboard if there is one or two to pour.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Price the column and the footing</h2>
+          <p>The slab cost calculator prices the footing, forms, reinforcement and labor together.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/concrete-calculator.html">Volume &amp; bags</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h18v11H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M8 12h8"/>
+            </svg>
+          </span>
+          <span class="brand-name">Pour<span>Cost</span></span>
+        </a>
+        <p>Free concrete calculators with the formula shown. 2026 U.S. pricing benchmarks you can override with your own local quotes.</p>
+        <p class="small" style="color:#6b7280">Planning estimates only. Not a quote, contract, structural design, or code determination.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/">Concrete Slab Cost</a></li>
+          <li><a href="/rebar-calculator.html">Rebar Calculator</a></li>
+          <li><a href="/mix-ratio-calculator.html">Mix Ratio Calculator</a></li>
+          <li><a href="/slab-thickness-calculator.html">Slab Thickness</a></li>
+          <li><a href="/bag-calculator.html">Bag Calculator</a></li>
+          <li><a href="/sonotube-calculator.html">Sonotube Calculator</a></li>
+          <li><a href="/control-joint-calculator.html">Control Joint Spacing</a></li>
+          <li><a href="/steps-calculator.html">Steps Calculator</a></li>
+          <li><a href="/curing-time-calculator.html">Curing Time</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More tools</h4>
+        <ul>
+          <li><a href="/concrete-calculator.html">Volume &amp; Bags</a></li>
+          <li><a href="/concrete-weight-calculator.html">Weight &amp; Load</a></li>
+          <li><a href="/gravel-calculator.html">Gravel &amp; Mulch</a></li>
+          <li><a href="/mortar-calculator.html">Mortar Calculator</a></li>
+          <li><a href="/ready-mix-vs-bags.html">Ready-Mix vs Bags</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cost guides</h4>
+        <ul>
+          <li><a href="/cost-per-square-foot.html">Cost Per Square Foot</a></li>
+          <li><a href="/driveway-cost.html">Driveway Cost</a></li>
+          <li><a href="/patio-cost.html">Patio Cost</a></li>
+          <li><a href="/faq.html">Concrete Slab FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="/about.html">Pricing &amp; Methodology</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ad-slot ad-slot--min"><!-- AdSense slot: footer --></div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PourCost. Prices last reviewed November 2026.</span>
+      <span>Estimates only — always get 3 local quotes.</span>
+    </div>
+    <p class="footer-disclaimer">This calculator provides estimates. Always consult a professional for structural requirements.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-sonotube.js"></script>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie notice" hidden>
+  <div class="cookie-banner__inner">
+    <p class="cookie-banner__text">We use cookies to measure traffic and to show advertising. You can accept all cookies, keep only the ones needed to run the site, or read the <a href="/privacy.html">privacy policy</a> before deciding.</p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-consent="accept">Accept all</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="essential">Essential only</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="settings">Details</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

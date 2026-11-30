@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Curing Time Calculator — When Can You Walk or Drive On It? | PourCost</title>
+<meta name="description" content="Free concrete curing time calculator. Get walk-on and drive-on times adjusted for slab thickness and ambient temperature, plus hot and cold weather warnings.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="curing-time-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Curing Time Calculator</span>
+        <h1>When can you <em>walk on it</em>?</h1>
+        <p class="hero-lede">"Leave it a day" is not a curing schedule. Concrete gains strength on a curve that depends on how much cement is in the mix, how thick the slab is and how warm the air is — and a 4 inch slab in a cold week is a very different proposition from an 8 inch slab in July. This calculator turns your thickness, your mix and the temperature into the three numbers you actually need: when it is safe to walk on, when it is safe to drive on, and when it has reached full strength. It also tells you what to do when it is too hot or too cold to cure properly.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate cure times</a>
+          <a class="btn btn--ghost" href="#faq">Curing FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The distinction that matters</div>
+        <div class="card__title">Curing is not drying</div>
+        <p class="small">Concrete reaches <strong>full design strength at 28 days</strong> whether or not you water it. Curing keeps the surface moist and the temperature stable so the hydration can continue — it does not speed the calendar up.</p>
+        <p class="small mb-0">Drying is a separate, much longer process. A slab is still losing moisture for months, which is why it should not be sealed or floored until around <strong>28–45 days</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Curing Calculator</span>
+        <h2>Walk-on, drive-on and full cure</h2>
+        <p>Enter the slab thickness, the temperature and the mix type.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Slab &amp; Weather</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="cure-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The slab</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="c-thickness">Thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="c-thickness" value="4" min="1" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint" id="c-thickness-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="c-mix">Mix type</label>
+                    <div class="input-wrap">
+                      <select id="c-mix">
+                        <option value="standard" selected>Standard mix (3000 psi)</option>
+                        <option value="highEarly">High-early-strength mix</option>
+                      </select>
+                    </div>
+                    <span class="field__hint">High-early mixes set fast and are used in cold weather</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · The weather</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="c-temp">Ambient temperature</label>
+                    <div class="input-wrap has-unit"><input type="number" id="c-temp" value="70" min="-20" max="120" step="1" inputmode="decimal" data-dim="temp"><span class="unit" data-unit="temp">°F</span></div>
+                    <span class="field__hint" id="c-temp-note">—</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="c-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Cure Schedule</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Safe to walk on after</div>
+              <div class="headline-cost__value" id="c-walk">—</div>
+              <div class="headline-cost__sub"><span id="c-walk-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Walk on</div><div class="stat__value" id="c-walk-days">—</div></div>
+              <div class="stat"><div class="stat__label">Drive on</div><div class="stat__value" id="c-drive">—</div></div>
+              <div class="stat"><div class="stat__label">Full strength</div><div class="stat__value" id="c-full">—</div></div>
+              <div class="stat"><div class="stat__label">Weather band</div><div class="stat__value" id="c-band">—</div></div>
+              <div class="stat"><div class="stat__label">Temperature factor</div><div class="stat__value" id="c-factor">—</div></div>
+              <div class="stat"><div class="stat__label">Mix type</div><div class="stat__value" id="c-mix-out">—</div></div>
+              <div class="stat"><div class="stat__label">Seal after</div><div class="stat__value" id="c-seal">—</div></div>
+              <div class="stat"><div class="stat__label">Form removal</div><div class="stat__value" id="c-forms">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="c-verdict">Enter your slab and temperature to see the cure schedule.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>Base cure times are set for 70 °F. A thicker slab holds more heat and gains strength faster at the surface but takes longer to dry through, so walk-on time scales with thickness. Temperature then scales everything: cold concrete barely hydrates, hot concrete sets fast and then cures slowly in the shade.</p>
+          <span class="formula">base walk-on hours  = 24 h at 3 in, 36 h at 4 in, 48 h at 5 in,
+                     60 h at 6 in, 84 h at 8 in, 108 h at 10 in
+base drive-on days  = 7, 7, 10, 10, 14, 14 for the same thicknesses
+full strength      = 28 days
+
+temperature factor = 1.00  at 70–85 °F
+                     1.12  at 60–70 °F and 85–95 °F
+                     1.28  at 50–60 °F
+                     1.60  at 40–50 °F
+                     2.20  below 40 °F
+
+walk-on hours = base hours x factor
+drive-on days = base days x factor
+full cure     = 28 days x (1 + (factor - 1) x 0.25)</span>
+          <p>High-early-strength mixes replace the base figures with <strong>18 hours</strong> to walk and <strong>5 days</strong> to drive, then the same temperature factor applies.</p>
+          <p class="formula-note">Source: standard concrete curing practice and ACI 308 guidance on curing times by temperature, together with the commonly published walk-on and drive-on windows for Portland-cement concrete. These are planning windows, not guarantees — strength gain varies with the actual mix, cement content and curing method. If a load is scheduled on a specific date, build in several days of margin.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>What curing actually is</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>The strength curve</h3>
+          <p>Portland cement does not harden. It <em>hydrates</em> — a chemical reaction between cement and water that produces calcium silicate hydrate, which is what gives concrete its strength. The reaction needs three things: water, a temperature in a workable range, and time.</p>
+          <p>Typical strength gain against the 28-day figure: about <strong>20% at 3 days</strong>, <strong>40% at 7 days</strong>, <strong>65% at 14 days</strong> and <strong>100% at 28 days</strong>. So a slab that feels solid after seven days is at roughly 40% of its final strength. That is enough for a foot, and not enough for a truck.</p>
+          <p>Which is exactly why the drive-on number is seven to fourteen days and the walk-on number is one to two. Both are correct — they answer different questions.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Base cure times at 70 °F</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Thickness</th><th class="num">Walk on</th><th class="num">Drive on</th><th class="num">Full strength</th></tr></thead>
+              <tbody id="c-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">At 70 °F with normal curing protection. Cold or hot weather stretches these — see the multiplier in the formula.</p>
+        </div>
+        <div>
+          <h3>How to cure it properly</h3>
+          <ul>
+            <li><strong>Keep it moist.</strong> The cheapest method is a layer of burlap or old carpet under polyethylene, dampened. It is what retains the water the hydration needs.</li>
+            <li><strong>Or use a curing compound.</strong> A membrane sealer sprayed on straight after finishing stops evaporation. It works, but it cannot be removed later if you want to tile or bond something to the slab.</li>
+            <li><strong>Protect it from rain.</strong> Rain during the first few hours can wash out the cement paste and leave a weak, sandy surface.</li>
+            <li><strong>Leave the forms on</strong> for as long as you can — at least 24 to 48 hours. The forms hold the moisture in and the edges in.</li>
+            <li><strong>Cover plastic directly on the surface</strong> if the slab is small. Do not let the plastic touch the surface — it will imprint a pattern into the finish.</li>
+          </ul>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Hot and cold weather</h3>
+          <p><strong>Hot weather</strong> above 85 °F is a problem for a different reason than cold: the sun and wind drive off the surface water faster than the hydration can use it, so the top dries while the bottom is still setting. The result is a crust that is weak and dusty. Work in the shade, start early, fog the forms, and cure immediately.</p>
+          <p><strong>Cold weather</strong> below 50 °F slows the reaction dramatically. Below 40 °F it essentially stops, and water in the slab can freeze and expand. Protect the slab with insulating blankets, keep it above 40 °F for the first three days, and do not walk on a slab that has frozen.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> If you are placing a load on a date you cannot move — a pour onto which a crane will set a precast panel, or a slab that must carry a truck next morning — tell the supplier, and use a high-early-strength mix with a written strength plan. Otherwise you are relying on a rule of thumb for something that has a real deadline attached to it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Curing questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Plan the whole pour</h2>
+          <p>Volume, material, delivery, labor and finishing — the slab cost calculator has all of it.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/slab-thickness-calculator.html">Slab thickness</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-curing.js"></script>
+</body>
+</html>

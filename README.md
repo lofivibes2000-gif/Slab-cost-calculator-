@@ -1,9 +1,12 @@
 # PourCost — Concrete Slab Cost Calculator
 
-A static website for **PourCost**, a utility that prices concrete slabs.
+A static website for **PourCost**, a utility that prices concrete slabs and
+answers the questions that sit around a pour: how much concrete, how thick it
+should be, how many bags, how many joints, how long to wait before walking on
+it.
 
 The whole site is vanilla HTML, CSS and JavaScript — no framework, no build
-dependencies, no runtime services. `build.mjs` is a ~300 line Node script that
+dependencies, no runtime services. `build.mjs` is a ~700 line Node script that
 injects the shared header/footer, renders the FAQ accordion and the JSON-LD
 structured data, and writes `docs/`.
 
@@ -24,31 +27,51 @@ local quote.
 
 ---
 
-## Pages
+## The eight utilities
 
-| Path | Primary keyword | What it does |
-|---|---|---|
-| `/` | concrete slab cost calculator | Full 10-line installed cost estimate, low/typ/high |
-| `/concrete-calculator.html` | concrete calculator | 9 pour shapes, metric/imperial, 4 bag sizes, gravel volume |
-| `/cost-per-square-foot.html` | concrete cost per square foot | Per-sq-ft breakdown and what each figure includes |
-| `/ready-mix-vs-bags.html` | ready mix vs bags of concrete | Side-by-side comparison and the ~1 yd³ break-even |
-| `/driveway-cost.html` | concrete driveway cost | Driveway-specific sizing, thickness, joints, curing |
-| `/patio-cost.html` | concrete patio cost | Patio-specific sizing, reinforcement, decorative finishes |
-| `/rebar-calculator.html` | rebar calculator | Bar size, spacing, lap length and linear footage |
-| `/faq.html` | — (hub) | All 99 questions, grouped by topic |
-| `/about.html` | concrete pricing methodology | Every rate, its source, and the low/typ/high method |
+These are the site's primary tools. Every one of them has a live
+Imperial/Metric toggle, a collapsible **"How this is calculated"** panel, a
+Reset button, at least three reserved ad slots, and its own FAQ.
 
-## Calculators
+| Path | What it does |
+|---|---|
+| `/mix-ratio-calculator.html` | Mix design from a volume — cement, sand, gravel and water for a target strength and a target water/cement ratio |
+| `/slab-thickness-calculator.html` | Application + design load + subgrade → recommended thickness range, mix strength, reinforcement and base depth |
+| `/bag-calculator.html` | Bags at every size (40/50/60/80 lb), by volume or by dimensions, with cost per size |
+| `/sonotube-calculator.html` | Round concrete columns — volume, bags or ready-mix, cost, and the bracing the wet pour demands |
+| `/control-joint-calculator.html` | Joint spacing and saw-cut length for control and expansion joints, with a panel diagram |
+| `/steps-calculator.html` | Concrete steps and landings — volume, bags, cost, with a scaled step profile |
+| `/curing-time-calculator.html` | Walk-on, drive-on and full-cure times by thickness and ambient temperature |
+| `/rebar-calculator.html` | Bar size, spacing, lap splice and linear footage, with an automatic reinforcement recommendation |
 
-**7 calculators** across the site:
+## Supporting calculators
 
-1. **Slab cost estimator** (homepage) — dimensions → 10-line installed price
-2. **Concrete volume & bags** — slab, L-shape, round pad, footing, column, wall, stairs, triangle, custom multi-shape
-3. **Cost per square foot explorer** — thickness and finish sweep
-4. **Ready-mix vs bags comparator** — picks the cheaper method for your volume
-5. **Driveway cost estimator**
-6. **Patio cost estimator**
-7. **Rebar calculator** — size, spacing, lap and linear footage
+Kept from the original build because they are tested and still useful:
+
+| Path | What it does |
+|---|---|
+| `/` | Full 10-line installed cost estimate, low/typ/high |
+| `/concrete-calculator.html` | 9 pour shapes, metric/imperial, 4 bag sizes, gravel volume |
+| `/cost-per-square-foot.html` | Per-sq-ft breakdown and what each figure includes |
+| `/ready-mix-vs-bags.html` | Side-by-side comparison and the ~1 yd³ break-even |
+| `/driveway-cost.html` | Driveway-specific sizing, thickness, joints, curing |
+| `/patio-cost.html` | Patio-specific sizing, reinforcement, decorative finishes |
+| `/gravel-calculator.html` | Gravel volume and tonnage for a base course |
+| `/mortar-calculator.html` | Mortar and grout volume and bag counts |
+| `/concrete-weight-calculator.html` | Weight per slab at any size and thickness |
+
+## Trust and legal
+
+| Path | What it does |
+|---|---|
+| `/faq.html` | The FAQ hub — 152 questions, grouped by topic, with jump-nav |
+| `/about.html` | Every rate, its source, and the low/typ/high method |
+| `/privacy.html` | AdSense, DART cookie, GDPR and CCPA disclosures |
+| `/terms.html` | Terms of use and the limits of the estimates |
+| `/contact.html` | Validated contact form (opens the visitor's mail client) |
+| `/disclaimer.html` | Professional-advice and liability disclaimer |
+
+---
 
 ## Pricing model
 
@@ -84,7 +107,7 @@ let b=await readFile(path.join('docs',p));s.writeHead(200,{'Content-Type':{'.htm
 
 ### Tests
 
-Three Playwright suites drive the built site and assert the maths, the live
+Four Playwright suites drive the built site and assert the maths, the live
 recalculation, the accordion, the schema/visible parity, the unit toggle and
 mobile layout:
 
@@ -92,29 +115,41 @@ mobile layout:
 node verify.mjs     # core calculator, price model, FAQ parity, SEO
 node verify2.mjs    # shapes, metric toggle, bag sizes, above-the-fold position
 node verify3.mjs    # triangle + custom shapes, m³, gravel, rebar table, FAQ overlap
+node verify4.mjs    # the eight utilities: formulas, ad slots, depth, diagrams,
+                     # trust pages, cookie banner, hub, breadcrumbs, contact form
 node test.mjs       # per-page smoke test
 ```
 
-They need Chromium at the Playwright path used in the scripts, and they start
-their own static server on ports 8125 / 8160 / 8190.
+They need Chromium at the Playwright path used in the scripts (auto-detected),
+and they start their own static server on ports 8125 / 8160 / 8190 / 8199.
 
 ---
 
 ## Content architecture
 
-The FAQ is a **single source of truth** in `assets/js/faq.js`. The same
+The FAQ is a **single source of truth**. Per-page question sets live as JSON in
+`content/faq/<slug>.json` and are merged into `assets/js/faq.js` by
+`merge-faq.mjs`; the merge fails loudly if two sets reuse an id. The same
 `faqFor()` call drives the server-rendered accordion, the client-side render,
 the `FAQPage` JSON-LD and the generated jump-nav, so the visible content and
 the structured data cannot drift apart.
 
 - **6 shared core questions** appear on every page — the ones that genuinely
   apply to any pour.
-- **12–16 page-owned questions** per page, each targeting that page's own
-  keyword cluster.
-- The **hub page** unions everything: **99 unique questions**.
+- **5 page-owned questions** per utility, each targeting that page's own topic.
+- **18 global questions** on the hub, covering the questions people ask about
+  concrete in general rather than about one tool.
+- The **hub page** unions everything: **152 unique questions**.
 
 This keeps the worst pairwise overlap between two topic pages at 33%, instead
 of the 100% that a single shared FAQ block produces.
+
+To edit a FAQ set, change the JSON and re-run:
+
+```bash
+node merge-faq.mjs      # regenerates assets/js/faq.js
+node build.mjs          # regenerates docs/
+```
 
 ---
 
@@ -122,10 +157,12 @@ of the 100% that a single shared FAQ block produces.
 
 ```
 src/              HTML templates with {{HEADER}} / {{FOOTER}} / <!--FAQ_LIST--> placeholders
+content/faq/      per-page FAQ question sets (JSON)
 assets/css/       site.css — the whole design system
 assets/js/        engine.js (pricing + geometry), faq.js (content), calc-*.js (one per calculator)
 public/           robots.txt
 build.mjs         the build: injects partials, FAQ, JSON-LD, canonical/OG tags, sitemap
+merge-faq.mjs     merges content/faq/*.json into assets/js/faq.js
 verify*.mjs       Playwright test suites
 docs/             build output — what GitHub Pages serves
 ```
@@ -138,8 +175,8 @@ The built site lives in **`docs/`**, which is the folder GitHub Pages serves.
 
 | Source | Folder | Notes |
 |---|---|---|
-| **Deploy from a branch** | **`/docs`** | Branch `main`, folder `/docs`. Publishes the committed build straight away — no Actions needed. |
 | **GitHub Actions** | n/a | `.github/workflows/pages.yml` builds `docs/` and publishes it on every push to `main`. |
+| **Deploy from a branch** | **`/docs`** | Branch `main`, folder `/docs`. Publishes the committed build straight away — no Actions needed. |
 
 **Do not choose "/ (root)"** — there is no `index.html` at the repository root,
 because the root holds the source (`src/`, `assets/`, `build.mjs`) and the
@@ -155,8 +192,13 @@ containing the domain to `docs/`.
 
 ## Notes
 
-- No tracking, no cookies, no third-party scripts except Google Fonts.
+- All maths runs locally in the browser. Nothing a visitor types is sent to a
+  server.
+- A cookie-consent banner stores its choice in `localStorage`; it does not set
+  a tracking cookie. `.ad-slot` elements are reserved space for AdSense units
+  — the site ships without an ad script so the publisher can add one and get
+  consent right first.
 - The domain is hardcoded to `pourcost.com` in `build.mjs`; change `SITE_URL`
   there if the real domain differs.
-- `README.md`, the source and `docs/` are committed; `.deploy-keys/` and
-  `node_modules/` are not.
+- `README.md`, the source and `docs/` are committed; `.deploy-keys/`,
+  `node_modules/`, the research notes and `AGENT_SPEC.md` are not.

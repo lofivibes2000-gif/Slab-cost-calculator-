@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rebar Calculator — Linear Feet, Pieces &amp; Cost for a Slab | PourCost</title>
-<meta name="description" content="Free rebar calculator. Get linear feet, bar count, and material cost for a concrete slab by bar size and spacing, plus the mesh vs rebar comparison.">
+<title>Rebar Calculator — Linear Feet, Sticks, Lap Splice &amp; Cost | PourCost</title>
+<meta name="description" content="Free rebar calculator with a lap-splice take-off. Get bars in each direction, total linear feet, 20 ft sticks, lap splice length, rebar weight, chairs and cost for a concrete slab.">
 <link rel="canonical" href="{{CANONICAL}}">
 <meta name="theme-color" content="#14181d">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -31,7 +31,7 @@
       <div>
         <span class="eyebrow">Rebar Calculator</span>
         <h1>How much <em>rebar</em> do I need?</h1>
-        <p class="hero-lede">Get the linear feet, bar count, chairs, and tie wire for a concrete slab by bar size and spacing — and see what it costs. Reinforcement is not required by the IRC for a residential slab, but it is what separates a slab that lasts 30 years from one that cracks in three.</p>
+        <p class="hero-lede">Get the linear feet, bar count, 20 foot sticks, lap splices, total weight, chairs and tie wire for a concrete slab by bar size and spacing. The calculator works out the bars in each direction, adds the embedment at the forms, and works out how many 20 foot lengths you will actually buy once the lap splices are taken into account — the number most take-off sheets leave out.</p>
         <div class="cluster mt-4">
           <a class="btn btn--primary" href="#calculator">Calculate rebar</a>
           <a class="btn btn--ghost" href="#faq">Rebar FAQ</a>
@@ -51,30 +51,51 @@
       <div class="sec-head">
         <span class="eyebrow">Rebar Calculator</span>
         <h2>Calculate rebar for a slab</h2>
-        <p>Enter the slab size, bar size, and spacing. The calculator works out the bars in each direction, adds embedment at the forms, and applies a waste allowance.</p>
+        <p>Enter the slab size, the bar size and the spacing. The calculator works out the bars in each direction, adds embedment at the forms, and applies a waste allowance.</p>
       </div>
 
       <div class="calc-layout">
         <div class="calc-panel">
           <div class="calc-panel__head"><span class="calc-panel__title">Slab &amp; Steel</span></div>
           <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
             <form id="rebar-form" autocomplete="off">
               <fieldset class="fieldset">
-                <legend>Slab</legend>
+                <legend>1 · The slab</legend>
                 <div class="field-grid">
                   <div class="field">
                     <label for="r-length">Length</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-length" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-length" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
                   </div>
                   <div class="field">
                     <label for="r-width">Width</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-width" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-width" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="r-thickness">Thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="r-thickness" value="4" min="1" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="r-app">Application</label>
+                    <div class="input-wrap">
+                      <select id="r-app">
+                        <option value="patio">Patio / walkway</option>
+                        <option value="shed">Shed / AC pad</option>
+                        <option value="driveway" selected>Driveway (cars)</option>
+                        <option value="garage">Garage floor</option>
+                        <option value="heavy">Heavy vehicle / RV pad</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="r-app-note">—</span>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="fieldset">
-                <legend>Reinforcement</legend>
+                <legend>2 · Reinforcement</legend>
                 <div class="field-grid">
                   <div class="field">
                     <label for="r-barsize">Bar size</label>
@@ -90,12 +111,12 @@
                   </div>
                   <div class="field">
                     <label for="r-spacing">Spacing</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-spacing" value="18" min="4" step="2" inputmode="decimal"><span class="unit">in o.c.</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-spacing" value="18" min="4" step="2" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in o.c.</span></div>
                     <span class="field__hint" id="r-spacing-note">every 18 in on center</span>
                   </div>
                   <div class="field">
                     <label for="r-embed">Embedment each end</label>
-                    <div class="input-wrap has-unit"><input type="number" id="r-embed" value="6" min="0" step="1" inputmode="decimal"><span class="unit">in</span></div>
+                    <div class="input-wrap has-unit"><input type="number" id="r-embed" value="6" min="0" step="1" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
                     <span class="field__hint">Bar length past the form</span>
                   </div>
                   <div class="field">
@@ -114,6 +135,10 @@
                   <span class="switch"><input type="checkbox" id="r-bothways" checked><span></span></span>
                 </div>
               </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="r-reset">Reset</button>
+              </div>
             </form>
           </div>
         </div>
@@ -129,29 +154,70 @@
             <div class="stat-grid">
               <div class="stat"><div class="stat__label">Slab area</div><div class="stat__value" id="r-area">—</div></div>
               <div class="stat"><div class="stat__label">One way only</div><div class="stat__value" id="r-ft-oneway">—</div></div>
+              <div class="stat"><div class="stat__label">Bars each way</div><div class="stat__value" id="r-bars-each">—</div></div>
+              <div class="stat"><div class="stat__label">20 ft sticks</div><div class="stat__value" id="r-sticks">—</div></div>
+              <div class="stat"><div class="stat__label">Lap splice</div><div class="stat__value" id="r-lap">—</div></div>
+              <div class="stat"><div class="stat__label">Number of splices</div><div class="stat__value" id="r-splices">—</div></div>
               <div class="stat"><div class="stat__label">Rebar material</div><div class="stat__value" id="r-material">—</div></div>
               <div class="stat"><div class="stat__label">Chairs (dobies)</div><div class="stat__value" id="r-chairs">—</div></div>
               <div class="stat"><div class="stat__label">Tie wire</div><div class="stat__value" id="r-ties">—</div></div>
               <div class="stat"><div class="stat__label">Total material</div><div class="stat__value" id="r-total">—</div></div>
               <div class="stat"><div class="stat__label">Material per sq ft</div><div class="stat__value" id="r-per-sqft">—</div></div>
               <div class="stat"><div class="stat__label">Installed per sq ft</div><div class="stat__value" id="r-installed">—</div></div>
+              <div class="stat"><div class="stat__label">Recommended detail</div><div class="stat__value" id="r-recommend">—</div></div>
             </div>
             <div class="verdict verdict--info" id="r-verdict">Enter your slab dimensions to see the rebar take-off.</div>
           </div>
         </aside>
       </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>Bars are counted in each direction separately. In each direction the count is the dimension divided by the spacing, rounded up, plus one — the extra bar is the one that sits on the form.</p>
+          <span class="formula">bars in one direction = ceil( dimension / spacing ) + 1
+length of each bar     = other dimension + 2 x embedment
+linear feet            = bars x bar length
+
+lap splice             = 40 x bar diameter
+#3 -> 15 in    #4 -> 20 in    #5 -> 25 in    #6 -> 30 in    #8 -> 40 in
+
+sticks (20 ft)         = ceil( total run / usable stick length )
+usable stick length   = 20 ft - lap splice
+splices                = sticks required - 1, per run
+
+chairs                 = slab area / 4 sq ft
+tie wire               = (bars x bars) ties, about 5 lb per 100 ties</span>
+          <p>The lap splice is the overlap between two lengths of bar, and it is the standard figure because a bar has to develop its full strength across that length. Forty bar diameters is the classical lap for a Grade 60 bar in normal-weight concrete with a 3/4 inch aggregate; epoxy-coated bar often needs 50 bar diameters, and the lap must be increased again in the case of a lap in a heavily loaded region.</p>
+          <p class="formula-note">Source: the 40 bar diameter lap splice is the standard detail for Grade 60 deformed bar; the International Residential Code (IRC R506.1) does not require structural reinforcement in a residential slab on grade, and the detail recommendations follow common residential slab detailing practice. Chairs are spaced at roughly one per 4 square feet, which is the common rule of thumb for keeping the mat at the correct height.</p>
+        </div>
+      </details>
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Reference</span>
-        <h2>Which reinforcement do you need?</h2>
+        <span class="eyebrow">Guide</span>
+        <h2>Using rebar correctly</h2>
       </div>
       <div class="grid grid-2" style="align-items:start;gap:48px">
         <div>
-          <h3>Rebar vs wire mesh vs fiber</h3>
+          <h3>What rebar actually does</h3>
+          <p>Concrete is strong in compression and almost useless in tension. It cracks at roughly <strong>500 to 700 psi</strong> of tension, while a properly designed reinforced concrete structure is expected to carry tens of thousands of pounds per square inch once the steel is involved. Rebar's job is to pick up the tension that the concrete cannot.</p>
+          <p>It does that by bridging the crack. Once the concrete cracks, the bar takes the load and, if it is properly anchored, holds the two halves together so the crack does not open further. That is why the <strong>lap splice</strong> matters: a bar that stops short of full strength leaves a weak point exactly where the concrete is most likely to crack.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Is rebar required by code?</h3>
+          <p>Not for a residential slab on grade. IRC R506.1 sets out the requirements for a residential slab on grade — 3 inch minimum thickness, a compacted base, and a vapor retarder where the ground is moist — and it does not call for structural steel. The code assumes a slab on grade does not span; it sits on the ground.</p>
+          <p>That does not mean rebar is pointless. It means the purpose of residential rebar is <strong>crack control</strong>, not structural capacity. It holds the shrinkage cracks that form in the first weeks tight and straight, which is the difference between a hairline crack and a gap you can put your fingers in.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Mesh, rebar or fibre?</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Option</th><th class="num">Cost / sq ft</th><th>Best for</th></tr></thead>
@@ -186,18 +252,37 @@
           <h3 class="mt-5" style="margin-bottom:12px">Bar sizes and weight</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Bar</th><th class="num">Diameter</th><th class="num">Weight / ft</th><th class="num">Bends</th></tr></thead>
+              <thead><tr><th>Bar</th><th class="num">Diameter</th><th class="num">Weight / ft</th><th class="num">Lap splice</th><th class="num">Price</th></tr></thead>
               <tbody>
-                <tr><td><strong>#3</strong></td><td class="num">3/8 in</td><td class="num">0.667 lb</td><td class="num">$0.85 / ft</td></tr>
-                <tr><td><strong>#4</strong></td><td class="num">1/2 in</td><td class="num">0.850 lb</td><td class="num">$1.05 / ft</td></tr>
-                <tr><td><strong>#5</strong></td><td class="num">5/8 in</td><td class="num">1.043 lb</td><td class="num">$1.28 / ft</td></tr>
-                <tr><td><strong>#6</strong></td><td class="num">3/4 in</td><td class="num">1.248 lb</td><td class="num">$1.55 / ft</td></tr>
-                <tr><td><strong>#8</strong></td><td class="num">1 in</td><td class="num">1.670 lb</td><td class="num">$2.35 / ft</td></tr>
+                <tr><td><strong>#3</strong></td><td class="num">3/8 in</td><td class="num">0.667 lb</td><td class="num">15 in</td><td class="num">$0.85 / ft</td></tr>
+                <tr><td><strong>#4</strong></td><td class="num">1/2 in</td><td class="num">0.850 lb</td><td class="num">20 in</td><td class="num">$1.05 / ft</td></tr>
+                <tr><td><strong>#5</strong></td><td class="num">5/8 in</td><td class="num">1.043 lb</td><td class="num">25 in</td><td class="num">$1.28 / ft</td></tr>
+                <tr><td><strong>#6</strong></td><td class="num">3/4 in</td><td class="num">1.248 lb</td><td class="num">30 in</td><td class="num">$1.55 / ft</td></tr>
+                <tr><td><strong>#8</strong></td><td class="num">1 in</td><td class="num">1.670 lb</td><td class="num">40 in</td><td class="num">$2.35 / ft</td></tr>
               </tbody>
             </table>
           </div>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Five things that go wrong</h3>
+          <ol class="steps">
+            <li><strong>The mat is on the ground.</strong> Set it on chairs so the bar sits in the lower third of the slab.</li>
+            <li><strong>The bars are not tied.</strong> Tie every crossing with annealed wire. An untied grid moves under the concrete and ends up wherever the concrete pushes it.</li>
+            <li><strong>Concrete is dumped on the grid.</strong> It pushes the mat down and the cover disappears. Keep the concrete ahead of the bars and never step on the grid.</li>
+            <li><strong>Not enough cover.</strong> At least 3/4 inch of concrete between the bar and the bottom, and 2 inches between the bar and the top in a 4 inch slab.</li>
+            <li><strong>The wrong lap.</strong> A butt-welded joint is not a lap splice, and a short lap is worse than no lap at all because it concentrates the stress.</li>
+          </ol>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Get an engineer involved for any slab that is structural — one that carries a building, a retaining wall, a vehicle that is not a car, or equipment. Also consult before using this take-off if the slab is suspended rather than on grade, if you are matching an existing drawing, or if the site has fill that has not been tested. And check locally: many jurisdictions require a permit and an inspection for a slab that will carry a vehicle or that is part of a permitted structure.</p>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
     </div>
   </section>
 

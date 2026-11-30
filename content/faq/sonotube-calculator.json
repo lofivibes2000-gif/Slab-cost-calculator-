@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sonotube-diameter-choice",
+    "q": "What size sonotube do I need for a deck post?",
+    "a": "For a residential deck post carrying a normal beam, an <strong>8 or 10 inch</strong> sonotube is the usual choice. A 12 inch tube is the common size for a porch column that carries a roof, and a 16 inch tube appears where a post carries a heavier beam or a pergola.\n\nTwo things push the size up. The first is load: a bigger load needs a bigger column and a bigger footing. The second is the <strong>footing spread</strong> — the usual rule is a footing diameter of the tube diameter plus 6 inches, and a wider footing needs more excavation.\n\nIf the column is structural, has to carry a roof or a beam end, get the diameter and reinforcement designed rather than picked."
+  },
+  {
+    "id": "sonotube-footing-size",
+    "q": "How big should the footing under a sonotube be?",
+    "a": "The standard rule is a footing diameter of <strong>the column diameter plus 6 inches</strong>, with a thickness of about <strong>8 inches</strong>. So a 12 inch tube sits on an 18 inch round footing 8 inches deep, and the footing is cast first with the tube set into it.\n\nThe point of the spread is that a round column concentrates its load onto a small area — a 12 inch column bears on about <strong>113 square inches</strong> — and the footing spreads that over three times the area before it reaches the soil.\n\nDigging a hole and setting the tube straight into it is a cheaper detail for a non-structural post, but it is not a footing and it will settle."
+  },
+  {
+    "id": "sonotube-bracing",
+    "q": "How do you brace a sonotube so it does not blow out?",
+    "a": "Wet concrete pushes outward at about <strong>13 psi per foot of height</strong>. A 12 inch tube 4 feet tall develops roughly <strong>1,700 lb</strong> of sideways pressure at its base — enough to bow a thin cardboard tube completely.\n\nThe rule that works: <strong>brace any tube over 4 feet tall</strong>, on at least two opposite sides, with timber cleats screwed through the tube into stakes or framing. Above 8 feet, brace in three or four directions.\n\nBrace before you pour, not during. The tube starts to move the moment concrete lands in it, and by then it is too late to fix. A bowed tube means a column that is out of plumb and has lost section."
+  },
+  {
+    "id": "sonotube-pour-rate",
+    "q": "How fast should I fill a sonotube?",
+    "a": "Fast enough to finish in one continuous pour, slow enough that the pressure does not build past what the form can take. A 12 inch tube 4 feet tall holds about <strong>3.1 cubic feet</strong> of concrete — roughly two wheelbarrows.\n\nThe practical sequence is to have the next batch mixed and standing by before you need it, fill the bottom of the tube first, and work upward. Do not stop halfway and come back to it: a cold joint in the middle of a column is a crack line straight through the load path.\n\nConsolidate with a rod or a vibrator as you go. Air trapped against the tube wall leaves a void that lets water in years later."
+  },
+  {
+    "id": "sonotube-pvc-vs-cardboard",
+    "q": "Should I use a cardboard sonotube or a PVC column form?",
+    "a": "For a one-off column, <strong>cardboard</strong> is the sensible answer. It is cheaper, much lighter, and easy to cut to height with a handsaw. It disintegrates once the concrete cures, so there is nothing to strip.\n\nPVC forms cost more, are heavier, and are reusable — and stripping one leaves a smooth surface you can leave exposed with an aggregate finish, which cardboard cannot give you.\n\nThe practical difference is handling. A 16 inch PVC form is awkward to move and brace, while the same diameter in cardboard is light enough for one person. Choose PVC if you expect several columns and want a finished look; choose cardboard if there is one or two to pour."
+  }
+]

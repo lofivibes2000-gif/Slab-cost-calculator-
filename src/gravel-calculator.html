@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Calculator — How Much Gravel, Sand &amp; Mulch Do I Need?</title>
+<meta name="description" content="Free gravel calculator. Get the volume, weight in tons, coverage and 2026 cost for crushed stone, pea gravel, sand, road base, mulch and topsoil.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="gravel-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Gravel &amp; Mulch Calculator</span>
+        <h1>How much <em>gravel</em> do I need?</h1>
+        <p class="hero-lede">Get the volume, the weight in tons, the coverage per ton and the delivered price for crushed stone, pea gravel, sand, road base, bark mulch or topsoil — for a rectangle, an L-shape or a round pad.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate material</a>
+          <a class="btn btn--ghost" href="#faq">Gravel FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">Order in the right unit</div>
+        <div class="card__title">Stone is sold by the ton</div>
+        <p class="small">Crushed stone, pea gravel and sand are priced per ton; bark mulch and topsoil are sold by the cubic yard. A ton of crushed stone is roughly <strong>1.35 cubic yards</strong> loose — which is why a "1 cubic yard" order and a "1 ton" order are not the same thing.</p>
+        <p class="small mb-0">This calculator converts between them for you, so the number you order matches the number the supplier quotes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Gravel Calculator</span>
+        <h2>Calculate gravel, stone or mulch</h2>
+        <p>Enter the area and the depth. The calculator works out the volume, converts it to tons, and prices the material with a low / typical / high band you can check against a local quote.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Area, Depth &amp; Material</span></div>
+          <div class="calc-panel__body">
+            <form id="gravel-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · Shape of the area</legend>
+                <div class="chips">
+                  <button type="button" class="chip" data-gshape="rect" aria-pressed="true">Rectangle</button>
+                  <button type="button" class="chip" data-gshape="lshape" aria-pressed="false">L-shape</button>
+                  <button type="button" class="chip" data-gshape="circle" aria-pressed="false">Round pad</button>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · Dimensions</legend>
+                <div class="field-grid">
+                  <div id="gg-rect">
+                    <div class="field">
+                      <label for="g-length">Length</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-length" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="g-width">Width</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-width" value="20" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                  </div>
+                  <div id="gg-lshape" style="display:none">
+                    <div class="field">
+                      <label for="g-l-length">Length</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-l-length" value="24" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="g-l-width">Width</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-l-width" value="18" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="g-l-notch-l">Notch length</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-l-notch-l" value="10" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="g-l-notch-w">Notch width</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-l-notch-w" value="8" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                  </div>
+                  <div id="gg-circle" style="display:none">
+                    <div class="field">
+                      <label for="g-diameter">Diameter</label>
+                      <div class="input-wrap has-unit"><input type="number" id="g-diameter" value="12" min="0" step="0.5" inputmode="decimal"><span class="unit">ft</span></div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="g-depth">Depth</label>
+                    <div class="input-wrap has-unit"><input type="number" id="g-depth" value="4" min="0" step="0.5" inputmode="decimal"><span class="unit">in</span></div>
+                    <span class="field__hint" id="g-depth-note">loose, before compaction</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · Material</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="g-material">Material</label>
+                    <div class="input-wrap">
+                      <select id="g-material">
+                        <option value="crushed-stone" selected>Crushed stone (3/4 in)</option>
+                        <option value="pea-gravel">Pea gravel (3/8 in)</option>
+                        <option value="road-base">Road base / crushed rock</option>
+                        <option value="sand">Sand (masonry or fill)</option>
+                        <option value="mulch">Bark mulch</option>
+                        <option value="topsoil">Topsoil</option>
+                        <option value="slate">Flagstone / slate</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="g-material-note">Sold by the ton</span>
+                  </div>
+                  <div class="field">
+                    <label for="g-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="g-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="g-price">Price per ton or yd³</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="g-price" value="48" min="0" step="0.5" inputmode="decimal"><span class="unit">$</span></div>
+                    <span class="field__hint">Override with your own quote</span>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Material Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Estimated material cost</div>
+              <div class="headline-cost__value" id="g-cost">—</div>
+              <div class="headline-cost__sub"><span id="g-range">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Plan area</div><div class="stat__value" id="g-area">—</div></div>
+              <div class="stat"><div class="stat__label">Volume</div><div class="stat__value" id="g-volume">—</div></div>
+              <div class="stat"><div class="stat__label">In cubic yards</div><div class="stat__value" id="g-yd">—</div></div>
+              <div class="stat"><div class="stat__label">Weight</div><div class="stat__value" id="g-tons">—</div></div>
+              <div class="stat"><div class="stat__label">Order quantity</div><div class="stat__value" id="g-order">—</div></div>
+              <div class="stat"><div class="stat__label">Coverage per ton</div><div class="stat__value" id="g-coverage">—</div></div>
+              <div class="stat"><div class="stat__label">Cost per sq ft</div><div class="stat__value" id="g-per-sqft">—</div></div>
+              <div class="stat"><div class="stat__label">Truck loads</div><div class="stat__value" id="g-trucks">—</div></div>
+            </div>
+            <div class="verdict verdict--info" id="g-verdict">Enter the area and depth to see the material take-off.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Reference</span>
+        <h2>Coverage, depth and price tables</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>Coverage per ton</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Depth</th><th class="num">Crushed stone</th><th class="num">Sand</th><th class="num">Mulch</th></tr></thead>
+              <tbody>
+                <tr><td>2 in</td><td class="num">120 sq ft</td><td class="num">120 sq ft</td><td class="num">316 sq ft</td></tr>
+                <tr><td>3 in</td><td class="num">80 sq ft</td><td class="num">80 sq ft</td><td class="num">211 sq ft</td></tr>
+                <tr><td>4 in</td><td class="num">60 sq ft</td><td class="num">60 sq ft</td><td class="num">158 sq ft</td></tr>
+                <tr><td>6 in</td><td class="num">40 sq ft</td><td class="num">40 sq ft</td><td class="num">105 sq ft</td></tr>
+                <tr><td>8 in</td><td class="num">30 sq ft</td><td class="num">30 sq ft</td><td class="num">79 sq ft</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Coverage falls as depth rises. Figures assume a bulk density of 100 lb/ft³ for stone and sand, 38 lb/ft³ for bark mulch.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Base depth under a slab</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Slab</th><th>Base depth</th><th>Base material</th></tr></thead>
+              <tbody>
+                <tr><td>4 in walkway</td><td>4 in</td><td>3/4 in minus crushed stone</td></tr>
+                <tr><td>4 in patio</td><td>4 in</td><td>3/4 in minus crushed stone</td></tr>
+                <tr><td>5 in driveway</td><td>6 in</td><td>3/4 in minus, compacted in two lifts</td></tr>
+                <tr><td>6 in slab</td><td>8 in</td><td>3/4 in minus, compacted in two lifts</td></tr>
+                <tr><td>Fill under existing grade</td><td>12 in+</td><td>Road base or engineered fill</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Material densities and 2026 prices</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Material</th><th class="num">Density</th><th class="num">Price</th><th class="num">Sold by</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Crushed stone</strong></td><td class="num">100 lb/ft³</td><td class="num">$34 – $68</td><td class="num">ton</td></tr>
+                <tr><td><strong>Pea gravel</strong></td><td class="num">105 lb/ft³</td><td class="num">$52 – $98</td><td class="num">ton</td></tr>
+                <tr><td><strong>Road base</strong></td><td class="num">100 lb/ft³</td><td class="num">$28 – $58</td><td class="num">ton</td></tr>
+                <tr><td><strong>Sand</strong></td><td class="num">100 lb/ft³</td><td class="num">$24 – $50</td><td class="num">ton</td></tr>
+                <tr><td><strong>Bark mulch</strong></td><td class="num">38 lb/ft³</td><td class="num">$28 – $55</td><td class="num">yd³</td></tr>
+                <tr><td><strong>Topsoil</strong></td><td class="num">90 lb/ft³</td><td class="num">$30 – $62</td><td class="num">yd³</td></tr>
+                <tr><td><strong>Flagstone</strong></td><td class="num">120 lb/ft³</td><td class="num">$180 – $520</td><td class="num">ton</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">2026 U.S. national averages, delivered to the job site. Delivery fees of $50–$150 are common on small loads and are included in the low band.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>The single biggest mistake:</strong> ordering the depth you want to <em>finish</em> with rather than the depth you need to <em>buy</em>. Gravel settles — typically 10–15% — as it is spread and compacted. That is why the calculator adds a waste allowance on top, and why a 4 in compacted base needs roughly 4.5 in of loose material in the truck.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Gravel and aggregate questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Now price the slab on top</h2>
+          <p>The slab cost calculator prices the base material, concrete, forms, rebar, labor and finishing as one installed number.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/concrete-calculator.html">Volume &amp; bags</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-gravel.js"></script>
+</body>
+</html>

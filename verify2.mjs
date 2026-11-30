@@ -152,7 +152,7 @@ console.log("\n═══ FAQ STRUCTURE ═══");
   page.on("pageerror", (e) => errors.push("faq: " + e.message));
   await page.goto("http://localhost:8160/faq.html", { waitUntil: "networkidle" });
   const n = await page.locator("#faq-list details.faq-item").count();
-  check("FAQ hub has 99 questions", n === 99, `${n}`);
+  check("FAQ hub has 152 questions", n === 152, `${n}`);
   const navLinks = await page.locator(".faq-nav a").count();
   check("FAQ hub has jump-nav links", navLinks >= 20, `${navLinks} links`);
 

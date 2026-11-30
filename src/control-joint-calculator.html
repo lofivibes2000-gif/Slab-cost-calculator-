@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Joint Spacing Calculator — How Far Apart for a Slab? | PourCost</title>
+<meta name="description" content="Free control joint spacing calculator. Get the recommended joint spacing, how many joints each direction, a joint layout diagram and the difference between control and expansion joints.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="control-joint-calculator">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Control Joint Calculator</span>
+        <h1>How far apart should the <em>joints</em> be?</h1>
+        <p class="hero-lede">Concrete cracks. The only real choice is whether it cracks where you planned it or where the shrinkage took it. A control joint is a deliberate weak line — a saw cut or a tool groove — that gives the slab somewhere to crack on purpose, so the crack is a straight line you can seal instead of a random diagonal split across a driveway. The spacing is a function of the slab thickness: thicker concrete shrinks more, so it needs joints closer together. This calculator gives you the recommended spacing, how many joints each direction, the total saw-cut length you will have to cut — and a drawing of the layout, scaled to your slab.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Lay out the joints</a>
+          <a class="btn btn--ghost" href="#faq">Joint FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The rule of thumb</div>
+        <div class="card__title">Two to three times the thickness</div>
+        <p class="small">Joint spacing in feet is <strong>two to three times the slab thickness in inches</strong>. A 4 inch slab wants joints every <strong>8 to 12 feet</strong>, and most people settle on 10. A 6 inch slab wants them every 12 to 18 feet.</p>
+        <p class="small mb-0">Below 5 feet the rule stops applying — a joint that close weakens the slab more than the shrinkage it is meant to control.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Joint Calculator</span>
+        <h2>Calculate control joint spacing</h2>
+        <p>Enter the slab dimensions and thickness. The drawing below is scaled to your slab.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Slab Dimensions</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="joint-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The slab</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="j-length">Length</label>
+                    <div class="input-wrap has-unit"><input type="number" id="j-length" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="j-width">Width</label>
+                    <div class="input-wrap has-unit"><input type="number" id="j-width" value="20" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="j-thickness">Thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="j-thickness" value="4" min="1" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="j-type">Joint type</label>
+                    <div class="input-wrap">
+                      <select id="j-type">
+                        <option value="control" selected>Control joint — saw cut or tool groove</option>
+                        <option value="expansion">Expansion joint — compressible filler</option>
+                      </select>
+                    </div>
+                    <span class="field__hint" id="j-type-note">—</span>
+                  </div>
+                  <div class="field">
+                    <label for="j-rate">Saw-cut rate</label>
+                    <div class="input-wrap input-wrap--dollar"><input type="number" id="j-rate" value="2.40" min="0" step="0.10" inputmode="decimal"><span class="unit">$ / ft</span></div>
+                    <span class="field__hint">Typical 2026 charge per linear foot</span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="j-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Joint Layout</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Recommended spacing</div>
+              <div class="headline-cost__value" id="j-spacing">—</div>
+              <div class="headline-cost__sub"><span id="j-spacing-range">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Joints along length</div><div class="stat__value" id="j-nol">—</div></div>
+              <div class="stat"><div class="stat__label">Joints along width</div><div class="stat__value" id="j-now">—</div></div>
+              <div class="stat"><div class="stat__label">Total joints</div><div class="stat__value" id="j-total">—</div></div>
+              <div class="stat"><div class="stat__label">Total cut length</div><div class="stat__value" id="j-cut">—</div></div>
+              <div class="stat"><div class="stat__label">Cutting cost</div><div class="stat__value" id="j-cost">—</div></div>
+              <div class="stat"><div class="stat__label">Slab area</div><div class="stat__value" id="j-area">—</div></div>
+              <div class="stat"><div class="stat__label">Panels created</div><div class="stat__value" id="j-panels">—</div></div>
+              <div class="stat"><div class="stat__label">Joint type</div><div class="stat__value" id="j-kind">—</div></div>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Joint layout</h4>
+            <div class="diagram">
+              <div class="joint-grid" id="j-grid" role="img" aria-label="Joint layout diagram"></div>
+              <p class="diagram__caption" id="j-caption">—</p>
+            </div>
+
+            <div class="verdict verdict--info" id="j-verdict">Enter the slab size to see the layout.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>The spacing rule comes from shrinkage: thicker sections lose more water as they cure, so they shrink more and need a closer joint spacing. Two to three times the thickness in inches gives the working range, and the midpoint is what the drawing uses.</p>
+          <span class="formula">spacing range (ft) = 2 x thickness (in)  to  3 x thickness (in)
+spacing used (ft)  = midpoint, clamped to 5 ft minimum and 15 ft maximum
+
+joints along length = ceil( length  / spacing ) - 1
+joints along width  = ceil( width   / spacing ) - 1
+total cut length   = (joints along length x width)
+                    + (joints along width  x length)
+panels created     = (joints along length + 1) x (joints along width + 1)</span>
+          <p>Expansion joints are treated differently: they are a compressible filler that allows movement in all directions, so they are placed on a longer spacing — normally at the perimeter of a slab and at intervals of about 20 to 30 feet, rather than every 8 to 12 feet.</p>
+          <p class="formula-note">Source: the 2-to-3-times-thickness rule is standard residential slab-detailing practice and is consistent with ACI 224.1 guidance on controlling shrinkage cracking. The 5 ft minimum and 15 ft maximum clamps reflect common field practice — joints closer than 5 ft create a weakened zone rather than a controlled crack, and the 15 ft ceiling applies mainly to thin slabs in wide-open exposures.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Control joints, expansion joints and saw cutting</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>Control joint vs expansion joint</h3>
+          <p>They look similar and they are not interchangeable.</p>
+          <p>A <strong>control joint</strong> is a groove or saw cut that creates a plane of weakness. It does not stop the slab from moving — the slab still shrinks and the joint still opens, often by a quarter inch or more over its first year. What it does is make sure the crack happens on your line rather than across the middle of a panel.</p>
+          <p>An <strong>expansion joint</strong> is a filled gap with a compressible material in it. It is designed to allow movement in all directions without cracking the concrete around it. It is used at the perimeter of a slab, where the slab meets a wall or an existing structure, and in long continuous runs where a slab is more than about 25 to 30 feet long.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Spacing by thickness</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Thickness</th><th class="num">2× (min)</th><th class="num">3× (max)</th><th class="num">Typical</th></tr></thead>
+              <tbody id="j-table"></tbody>
+            </table>
+          </div>
+          <p class="table-note">Generated from the same rule the calculator uses. Below 5 ft the rule is not applied — a joint that close weakens the slab.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">When to saw cut</h3>
+          <p>Timing is as important as spacing. Saw within <strong>4 to 8 hours</strong> of finishing, while the concrete is still soft enough to cut but has stiffened enough not to ravel. In warm weather that window can close by early afternoon. Cut too early and you may ravel the edges; cut too late and random shrinkage cracking has already started, which defeats the point.</p>
+          <p>A hand-held groover can be used instead when the pour is small. A groove has to be at least <strong>1/4 inch wide and 1/4 inch deep</strong> to work.</p>
+        </div>
+        <div>
+          <h3>Getting the layout right</h3>
+          <ul>
+            <li><strong>Joint from edge to edge.</strong> A joint that stops in the middle of a slab is a crack that has not happened yet. Always take a joint all the way across.</li>
+            <li><strong>Centre the panel.</strong> Aim for roughly square panels. A 20 x 40 slab with joints every 10 feet gives 10 x 10 panels — that is the shape you want.</li>
+            <li><strong>Do not run a joint on top of the reinforcement.</strong> Cutting through a rebar mat is a slow, expensive way to damage it.</li>
+            <li><strong>Order the cuts.</strong> Saw the long direction first. It is quicker, and the slab has more time to move in the short direction before you cut that.</li>
+            <li><strong>Seal every joint.</strong> A joint that is left open collects dirt and lets water into the base. Fill it with a flexible concrete sealant.</li>
+          </ul>
+
+          <h3 class="mt-5" style="margin-bottom:12px">What else cracks a slab</h3>
+          <p>A few problems masquerade as bad joint spacing. Plastic forms left in place too long can restrain the edges and cause cracking at the form line. A slab placed over soft fill settles and cracks along the settled edge. And placing concrete in hot weather without curing protection causes the surface to crust and crack independently of any joint pattern.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Joint layout is a detailing decision, not a structural one, and for a residential slab on grade you can lay it out yourself. But get an engineer involved if the slab is part of a structure, if it carries a retaining wall, if the slab is longer than about 30 feet without an expansion joint, if it will be post-tensioned, or if your local code specifies a joint layout for the project. Expansion joint filler must also match the joint width — that is a detail worth getting right the first time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Control joint questions, answered</h2>
+        <p class="small muted"><span id="faq-count"><!--FAQ_COUNT--></span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+<!--FAQ_NAV-->
+      </div>
+      <div class="faq" id="faq-list">
+<!--FAQ_LIST-->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Add the joint cost to the slab</h2>
+          <p>The slab cost calculator prices saw cutting, joints and curing as separate lines.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/slab-thickness-calculator.html">Slab thickness</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-joints.js"></script>
+</body>
+</html>

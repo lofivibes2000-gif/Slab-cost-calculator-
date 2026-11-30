@@ -1,0 +1,27 @@
+[
+  {
+    "id": "thickness-4inch-driveway",
+    "q": "How thick should a driveway be for a car?",
+    "a": "A driveway carrying passenger cars wants <strong>5 inches</strong> of concrete, with a <strong>6 inch compacted gravel base</strong> underneath. Five inches is the standard residential detail because a car puts roughly <strong>3,500 lb</strong> through four tyres, and a 4 inch slab deflects too much under that load before the rebar takes over.\n\nWith #3 rebar at 18 inches on center in both directions, a 5 inch slab on a compacted base is the usual residential specification. For a heavier load — a pickup, a boat trailer, an RV — go to <strong>6 inches</strong> with #4 rebar at 12 inches on center."
+  },
+  {
+    "id": "thickness-code-minimum",
+    "q": "What is the minimum thickness for a residential concrete slab?",
+    "a": "The International Residential Code permits a residential slab on grade to be as thin as <strong>3 inches</strong>. That is a code floor, not a good idea.\n\nIn practice the minimum is <strong>4 inches</strong> for a patio, walkway or shed pad. Below 4 inches there is not enough room for the rebar to sit in the lower third of the slab with adequate cover above and below it — the bar has to be within about <strong>1 inch of the bottom</strong> in a 4 inch slab, and in a 3 inch slab there is very little concrete left to protect it.\n\nThe thickness that carries a building or retains soil is set by an engineer, not by a table."
+  },
+  {
+    "id": "thickness-soil-effect",
+    "q": "Does the soil under my slab change how thick it should be?",
+    "a": "Yes, and it is often the factor people forget. A slab on grade does not span — it sits on the ground, and the ground holds it up. Weak ground means the slab can settle, and a settling slab cracks along the edge of the settled area.\n\nThe rule of thumb for bearing capacity: <strong>soft clay or silt holds about 1,500 psf</strong>, <strong>firm loam about 2,000 psf</strong>, <strong>compacted sand about 2,500 psf</strong>, <strong>compacted gravel about 3,000 psf</strong>, and <strong>competent rock about 4,000 psf</strong>.\n\nOn anything weaker than firm loam, add <strong>1 inch</strong> to the minimum and build a compacted gravel base. The base spreads the load and is usually the cheapest fix available."
+  },
+  {
+    "id": "thickness-rv-pad",
+    "q": "How thick does an RV or boat pad need to be?",
+    "a": "An RV or trailer pad wants <strong>6 to 8 inches</strong> of concrete. A Class A motorhome weighs around <strong>30,000 lb</strong> and a travel trailer with a tongue weight in the 2,000 to 3,000 lb range is not far off it.\n\nThe usual specification is <strong>6 inches</strong> of 3000 to 4000 psi concrete over a <strong>8 inch compacted base</strong>, with #4 rebar at 12 inches on center. If the pad is going to carry a boat trailer with an axle, or if the soil is fill, go to 8 inches.\n\nA pad this size is genuinely structural in effect, even though the code treats it as a slab on grade. Have the reinforcement and the base designed if the load is anything unusual."
+  },
+  {
+    "id": "thickness-when-engineer",
+    "q": "When should I get an engineer to size a concrete slab?",
+    "a": "Get an engineer involved when the slab is doing more than sitting on the ground and holding foot traffic. That means it carries a building, supports a wall or a post that carries a roof, retains soil on one side, or takes a load heavier than about <strong>150 psf</strong> of design load.\n\nOther reasons to ask: the slab is part of a permitted structure, the site is on fill or next to a foundation, the slab is suspended rather than on grade, frost depth in your area exceeds the base depth, or you are matching an existing drawing.\n\nThe calculator will tell you when a load has pushed the answer past what a rules-of-thumb can cover. At that point the number it gives you is a floor for a conversation, not a specification."
+  }
+]

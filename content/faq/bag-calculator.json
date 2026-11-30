@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bag-80lb-per-yard",
+    "q": "How many 80 lb bags of concrete make one cubic yard?",
+    "a": "<strong>45 bags</strong> of 80 lb mix make one cubic yard. A bag yields <strong>0.60 cubic feet</strong> and a cubic yard is 27 cubic feet, so 27 ÷ 0.60 = 45 exactly.\n\nWith a 10% waste allowance you would order <strong>50 bags</strong>. The same yard in the other bag sizes: <strong>90 bags of 40 lb</strong> (0.30 ft³ each), <strong>72 bags of 50 lb</strong> (0.375 ft³) and <strong>60 bags of 60 lb</strong> (0.45 ft³).\n\nThat is also the practical limit of hand-mixing: 45 bags of 80 lb mix is about 3,600 lb of concrete that you would be mixing and carrying one batch at a time."
+  },
+  {
+    "id": "bag-size-cheapest",
+    "q": "Which bag size is the cheapest to buy?",
+    "a": "The <strong>largest bag you can carry</strong>. At typical 2026 prices a 40 lb bag at about $7.00 works out to roughly <strong>$233 per cubic yard</strong>, while an 80 lb bag at $12.50 comes to about <strong>$208 per cubic yard</strong>. A 50 lb bag lands near $198 and a 60 lb bag near $211, because the price differences between sizes do not scale linearly with the weight.\n\nThe reason is simple: you pay for the packaging and the shelf space once for a big bag and four times for small bags. The trade-off is handling — an 80 lb bag is a two-person lift, and that is exactly why 40 and 50 lb bags outsell them in home improvement stores."
+  },
+  {
+    "id": "bag-waste-factor",
+    "q": "How much waste should I add to a concrete order?",
+    "a": "<strong>10 percent</strong> is the standard allowance. It covers spillage at the wheelbarrow, the material left in the bag, and the thin film that dries on the mixing tub.\n\nUse <strong>5 percent</strong> for a small, precise pour where you are measuring carefully and the bags go straight into the mixer. Use <strong>15 percent</strong> for anything with awkward access, a lot of forming, or a long carry from the truck to the slab.\n\nOne important distinction: waste is material you lose, not water you add. Adding water to make a batch more workable does not reduce waste — it reduces strength, and it is the single most common mistake in hand-mixed concrete."
+  },
+  {
+    "id": "bag-partial-bag",
+    "q": "Can I mix half a bag of concrete and use it later?",
+    "a": "You can, but it is a poor idea. A half bag does not mix properly in a wheelbarrow — the ratio of dry mix to water is hard to hold and the particles do not disperse evenly.\n\nIf you only need a little, buy a <strong>smaller bag</strong> rather than splitting a large one. If you have already opened a bag, the best compromise is to mix the whole bag, use what you need, and keep the remainder: put it in a sealed tub or a bucket with a tight lid, and it will stay usable for <strong>several days</strong> in cool weather.\n\nDo not store a partly used bag where it can get damp. Dry mix that has absorbed moisture in the bag will not mix properly and will not reach its rated strength."
+  },
+  {
+    "id": "bag-concrete-weight",
+    "q": "How much does a bag of concrete weigh when it is wet?",
+    "a": "The dry bag weighs what it says — 40, 50, 60 or 80 lb. Once mixed, the weight goes up by the water and the aggregate that goes in with it.\n\nA cubic yard of finished normal-weight concrete weighs about <strong>3,800 lb</strong> (150 lb per cubic foot). A cubic yard is 45 bags of 80 lb mix plus the sand and gravel already inside them — so the finished weight of a yard is around <strong>1,800 lb more</strong> than the dry bags alone.\n\nThat is worth knowing before you carry it. A 45 bag pour is roughly <strong>3,600 lb of concrete</strong> moving from the store to the slab, and it is the reason a wheelbarrow, not your back, should be doing that work."
+  }
+]

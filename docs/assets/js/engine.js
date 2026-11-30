@@ -38,17 +38,21 @@
                 desc: "Combine several rectangles, circles and triangles" }
   };
 
-  /* ---------- Unit conversion ---------- */
-  var M_TO_FT = 3.280839895;
-  var CM_TO_IN = 0.393700787;
+  /* ---------- Unit conversion ----------
+     Full-precision constants: a truncated one makes 10.16 cm come back as
+     3.99999999 in, which then misses an "at least 4 inches" bucket. */
+  var M_TO_FT = 3.280839895013123;
+  var CM_TO_IN = 0.3937007874015748;
 
   /** Convert a length/dimension value into feet for the given unit system. */
   function toFeet(value, system) {
-    return system === "metric" ? value * M_TO_FT : value;
+    // Rounded to kill the float noise: 6.096 m comes back as 20.000000000000004
+    // without it, and a ceil() downstream then adds a phantom joint.
+    return system === "metric" ? round(value * M_TO_FT, 6) : value;
   }
   /** Convert a thickness/depth value into inches for the given unit system. */
   function toInches(value, system) {
-    return system === "metric" ? value * CM_TO_IN : value;
+    return system === "metric" ? round(value * CM_TO_IN, 6) : value;
   }
   /** Format a dimension for display in the active unit system. */
   function formatDim(valueFt, system) {
@@ -270,6 +274,353 @@
   function gravelVolume(areaSqFt, depthIn) {
     var cuFt = areaSqFt * (num(depthIn) / 12);
     return { volumeCuFt: cuFt, volumeCuYd: cuFt / CU_FT_PER_YD };
+  }
+
+  /* ---------- Aggregates: bulk density, 2026 pricing, coverage ----------
+     Density is pounds per cubic foot of loose, placed material. Price is
+     either per ton (stone, sand) or per cubic yard (mulch, topsoil), which
+     is how each material is actually sold. */
+  var AGGREGATES = {
+    "crushed-stone": { label: "Crushed stone (3/4 in)", density: 100, priceUnit: "ton", price: [34, 48, 68] },
+    "pea-gravel": { label: "Pea gravel (3/8 in)", density: 105, priceUnit: "ton", price: [52, 72, 98] },
+    "sand": { label: "Sand (masonry or fill)", density: 100, priceUnit: "ton", price: [24, 34, 50] },
+    "road-base": { label: "Road base / crushed rock", density: 100, priceUnit: "ton", price: [28, 40, 58] },
+    "slate": { label: "Flagstone / slate", density: 120, priceUnit: "ton", price: [180, 320, 520] },
+    "mulch": { label: "Bark mulch", density: 38, priceUnit: "yd3", price: [28, 38, 55] },
+    "topsoil": { label: "Topsoil", density: 90, priceUnit: "yd3", price: [30, 42, 62] }
+  };
+
+  /** Loose aggregate weight in tons from a volume in cubic feet. */
+  function aggregateTons(cuFt, density) {
+    return (num(cuFt) * num(density)) / 2000;
+  }
+  /** Square feet one ton of aggregate covers at a given depth. */
+  function aggregateCoverageSqFt(tons, density, depthIn) {
+    var t = num(depthIn);
+    if (t <= 0) return 0;
+    return (num(tons) * 2000) / num(density) / (t / 12);
+  }
+  /** Material cost band for a volume of aggregate. */
+  function aggregateCost(cuFt, key, wastePct) {
+    var mat = AGGREGATES[key] || AGGREGATES["crushed-stone"];
+    var w = 1 + num(wastePct) / 100;
+    var tons = aggregateTons(cuFt, mat.density);
+    var yd3 = num(cuFt) / CU_FT_PER_YD;
+    var qty = mat.priceUnit === "ton" ? tons : yd3 * w;
+    return {
+      material: mat,
+      tons: tons,
+      yd3: yd3,
+      qty: qty,
+      unit: mat.priceUnit,
+      low: mat.price[0] * qty,
+      typ: mat.price[1] * qty,
+      high: mat.price[2] * qty
+    };
+  }
+
+  /* ---------- Masonry: mortar mix, units, bag yields ---------- */
+  var MORTAR_UNITS = {
+    cmu8: { label: "Standard CMU 8x8x16", ft3: 0.5, perSqFt: 1.125 },
+    cmu6: { label: "6x6x16 CMU", ft3: 0.42, perSqFt: 1.5 },
+    cmu4: { label: "4x8x16 CMU", ft3: 0.29, perSqFt: 2.25 },
+    brick: { label: "Modular brick 3-5/8 x 2-1/4 x 8", ft3: 0.0227, perSqFt: 6.75 }
+  };
+  // Wet mortar volume yielded by one bag of dry mix.
+  var MORTAR_BAGS = { 40: 0.4, 50: 0.5, 60: 0.6, 80: 0.8 };
+  var MORTAR_BAG_PRICE = {
+    40: [5.5, 7.0, 9.5],
+    50: [6.5, 8.25, 11.0],
+    60: [7.5, 9.5, 13.0],
+    80: [9.5, 12.5, 16.0]
+  };
+  // Ratio of cement to sand. A richer mix yields slightly less per bag.
+  var MORTAR_RATIOS = {
+    "1-3": { label: "1:3 — rich, Type S / N", yield: 0.95 },
+    "1-4": { label: "1:4 — standard Type N", yield: 1.0 },
+    "1-5": { label: "1:5 — leaner, more sand", yield: 1.04 },
+    "1-6": { label: "1:6 — very lean, bedding only", yield: 1.07 },
+    premixed: { label: "Premixed bagged mortar", yield: 1.0 }
+  };
+  /** Mortar needed for a wall area, and the units it will bed. */
+  function mortarForArea(areaSqFt, unitKey, ratioKey, bagSize, wastePct) {
+    var unit = MORTAR_UNITS[unitKey] || MORTAR_UNITS.cmu8;
+    var ratio = MORTAR_RATIOS[ratioKey] || MORTAR_RATIOS["1-4"];
+    var w = 1 + num(wastePct) / 100;
+    var units = Math.ceil(areaSqFt * unit.perSqFt * w);
+    var cuFt = units * unit.ft3;
+    var yieldFt3 = MORTAR_BAGS[bagSize] * ratio.yield;
+    var bags = Math.ceil(cuFt / yieldFt3);
+    var price = MORTAR_BAG_PRICE[bagSize];
+    return {
+      unit: unit,
+      ratio: ratio,
+      units: units,
+      cuFt: cuFt,
+      cuYd: cuFt / CU_FT_PER_YD,
+      bags: bags,
+      yieldFt3: yieldFt3,
+      costLow: price[0] * bags,
+      costTyp: price[1] * bags,
+      costHigh: price[2] * bags
+    };
+  }
+
+  /* ---------- Mix design: material per cubic yard of concrete ----------
+     Standard proportions by design strength, from published mix-design
+     tables (ACI 211.1 / PCA). Cement is in 94 lb bags; sand and coarse
+     aggregate are LOOSE measured cubic yards — what you actually buy and
+     what a shovel measures; water in gallons; w/c by weight. */
+  var MIX_DESIGN = {
+    2000: { bags: 4.1, sand: 0.56, coarse: 0.60, wc: 0.58, ratio: "1:3:3", name: "4-bag mix", use: "Footings, steps, light residential work" },
+    2500: { bags: 4.6, sand: 0.54, coarse: 0.58, wc: 0.53, ratio: "1:2:4", name: "5-bag mix", use: "Blast walls, block walls, general slabs" },
+    3000: { bags: 6.0, sand: 0.52, coarse: 0.57, wc: 0.48, ratio: "1:2:3", name: "6-bag mix", use: "Slabs, footings, driveways — the default" },
+    3500: { bags: 6.6, sand: 0.50, coarse: 0.55, wc: 0.46, ratio: "1:1.8:2.5", name: "6.5-bag mix", use: "Structural slabs, columns, walls" },
+    4000: { bags: 7.4, sand: 0.49, coarse: 0.53, wc: 0.44, ratio: "1:1:2", name: "7.5-bag mix", use: "Heavy structural, high load" },
+    5000: { bags: 8.7, sand: 0.46, coarse: 0.50, wc: 0.42, ratio: "1:1:1.5", name: "8.5-bag mix", use: "Precast, special structural work" },
+    6000: { bags: 10.2, sand: 0.42, coarse: 0.47, wc: 0.39, ratio: "1:1:1", name: "10-bag mix", use: "High-performance structural concrete" }
+  };
+  var CEMENT_BAG_PRICE = [9.5, 12.5, 16.0];
+  var CEMENT_BAG_CUFT = 0.60;      // 94 lb bag of Portland cement
+  var SAND_LB_PER_YD3 = 2700;      // loose
+  var GRAVEL_LB_PER_YD3 = 2800;    // loose
+  var LB_PER_GAL = 8.34;
+  /** Materials for a volume of concrete at a design strength. */
+  function mixDesign(cuYd, psi, wastePct) {
+    var d = MIX_DESIGN[psi] || MIX_DESIGN[3000];
+    var w = 1 + num(wastePct) / 100;
+    var yd = num(cuYd) * w;
+    var bags = Math.ceil(yd * d.bags);
+    var sandYd = yd * d.sand;
+    var coarseYd = yd * d.coarse;
+    var cementLb = bags * 94;
+    // Water is derived from the ACTUAL cement weight so the mix always lands
+    // on the target water-cement ratio, even once the bag count is rounded
+    // up to a whole bag.
+    var water = (d.wc * cementLb) / LB_PER_GAL;
+    var sandLb = sandYd * SAND_LB_PER_YD3;
+    var gravelLb = coarseYd * GRAVEL_LB_PER_YD3;
+    // Volume ratio, normalised so the cement term is 1.
+    var cementCuFt = bags * CEMENT_BAG_CUFT;
+    var sandCuFt = sandYd * 27;
+    var gravelCuFt = coarseYd * 27;
+    var costLow = bags * CEMENT_BAG_PRICE[0] + (sandLb / 2000) * AGGREGATES.sand.price[0] + (gravelLb / 2000) * AGGREGATES["road-base"].price[0];
+    var costTyp = bags * CEMENT_BAG_PRICE[1] + (sandLb / 2000) * AGGREGATES.sand.price[1] + (gravelLb / 2000) * AGGREGATES["road-base"].price[1];
+    var costHigh = bags * CEMENT_BAG_PRICE[2] + (sandLb / 2000) * AGGREGATES.sand.price[2] + (gravelLb / 2000) * AGGREGATES["road-base"].price[2];
+    return {
+      design: d,
+      psi: psi,
+      yd: yd,
+      bags: bags,
+      sandYd: sandYd,
+      coarseYd: coarseYd,
+      water: water,
+      cementLb: cementLb,
+      sandLb: sandLb,
+      gravelLb: gravelLb,
+      cementCuFt: cementCuFt,
+      sandCuFt: sandCuFt,
+      gravelCuFt: gravelCuFt,
+      volRatio: [1, sandCuFt / cementCuFt, gravelCuFt / cementCuFt],
+      weightRatio: [cementLb, sandLb, gravelLb],
+      wc: (water * LB_PER_GAL) / cementLb,
+      costLow: costLow,
+      costTyp: costTyp,
+      costHigh: costHigh
+    };
+  }
+
+  /* ---------- Slab thickness rules of thumb ----------
+     Minimum and maximum recommended thickness in inches by application,
+     before load and soil adjustments. */
+  var THICKNESS_RULES = {
+    sidewalk: { label: "Sidewalk / walkway", min: 4, max: 4, rebar: "#3 @ 18 in o.c. or 6x6 mesh", psi: 3000 },
+    patio: { label: "Patio / terrace", min: 4, max: 5, rebar: "#3 @ 18 in o.c. or 6x6 mesh", psi: 3000 },
+    shed: { label: "Shed / AC pad", min: 4, max: 5, rebar: "6x6 welded wire mesh", psi: 3000 },
+    steps: { label: "Steps / stoop", min: 4, max: 4, rebar: "#3 @ 18 in o.c.", psi: 3000 },
+    garage: { label: "Garage floor slab", min: 5, max: 6, rebar: "#3 @ 18 in o.c.", psi: 4000 },
+    driveway: { label: "Driveway (cars)", min: 5, max: 6, rebar: "#3 @ 18 in o.c.", psi: 4000 },
+    drivewayHeavy: { label: "Driveway (trucks, RV, boat)", min: 6, max: 8, rebar: "#4 @ 12 in o.c.", psi: 4000 },
+    rv: { label: "RV / trailer pad", min: 6, max: 8, rebar: "#4 @ 12 in o.c.", psi: 4000 },
+    commercial: { label: "Commercial / warehouse floor", min: 6, max: 8, rebar: "#5 @ 12 in o.c.", psi: 4000 },
+    post: { label: "Post / pole footing", min: 8, max: 12, rebar: "#4 @ 12 in o.c.", psi: 3000 }
+  };
+  // Soil bearing capacity in psf, used to flag thin slabs on weak ground.
+  var THICKNESS_SOILS = {
+    poor: { label: "Poor — fill, clay, or recently disturbed", psf: 1500 },
+    fair: { label: "Fair — firm loam, some compaction", psf: 2000 },
+    good: { label: "Good — compacted sand or gravel", psf: 3000 },
+    rock: { label: "Excellent — competent rock", psf: 4000 }
+  };
+  /**
+   * Recommend a slab thickness.
+   * @param appKey  one of THICKNESS_RULES
+   * @param loadPsf extra design load in psf (vehicles, equipment)
+   * @param soilKey one of THICKNESS_SOILS
+   */
+  function recommendThickness(appKey, loadPsf, soilKey) {
+    var rule = THICKNESS_RULES[appKey] || THICKNESS_RULES.patio;
+    var soil = THICKNESS_SOILS[soilKey] || THICKNESS_SOILS.fair;
+    var min = rule.min, max = rule.max;
+    var warnings = [];
+    var consult = false;
+
+    if (loadPsf > 0) {
+      if (loadPsf > 150) {
+        min = Math.max(min, 6);
+        max = Math.max(max, 8);
+        warnings.push("A design load of " + Math.round(loadPsf) + " psf is above what a residential slab is normally detailed for. A thicker slab helps, but a concentrated load of this size belongs to a structural engineer.");
+        consult = true;
+      } else if (loadPsf > 100) {
+        min = Math.max(min, 6);
+        max = Math.max(max, 8);
+        warnings.push("Heavier loads (" + Math.round(loadPsf) + " psf) want the thicker end of the range and closer reinforcement spacing.");
+      } else if (loadPsf > 50) {
+        min = Math.max(min, 5);
+        max = Math.max(max, 6);
+      }
+    }
+    if (soil.psf < 2000) {
+      min = Math.max(min, 5);
+      max = Math.max(max, 7);
+      warnings.push("On " + soil.label.toLowerCase() + " the subgrade only carries about " + soil.psf + " psf. Add a compacted gravel base, or thicken the slab to spread the load.");
+    }
+    if (min > max) max = min;
+    return {
+      rule: rule, soil: soil, min: min, max: max,
+      warnings: warnings, consult: consult,
+      rebar: rule.rebar, psi: rule.psi
+    };
+  }
+
+  /* ---------- Rebar: lap splice and stick count ---------- */
+  var BAR_DIAMETER = { 3: 0.375, 4: 0.5, 5: 0.625, 6: 0.75, 8: 1.0 };
+  /** Development length = 40 x bar diameter, in inches (ACI bar lap splice). */
+  function lapSplice(barSize, multiple) {
+    var d = BAR_DIAMETER[barSize] || BAR_DIAMETER[4];
+    var m = num(multiple, 40) || 40;
+    return { inches: d * m, feet: (d * m) / 12, diameter: d, multiple: m };
+  }
+  /** How many splices a run of a given length needs at a given lap length. */
+  function spliceCount(runFt, lapFt, stickFt) {
+    var stick = num(stickFt, 20);
+    if (stick <= 0) return 0;
+    var perStick = Math.max(0, Math.floor((stick - lapFt) / stick) + 1);
+    return Math.max(0, Math.ceil(num(runFt) / stick) - 1) + (num(runFt) > stick ? perStick - 1 : 0);
+  }
+
+  /* ---------- Sonotube (cardboard concrete form) ---------- */
+  var SONOTUBE_SIZES = [8, 10, 12, 14, 16, 18, 20, 24, 30, 36];
+  /** Volume of one cylinder in cubic feet and cubic yards. */
+  function sonotubeVolume(diameterIn, heightFt) {
+    var r = num(diameterIn) / 2 / 12; // feet
+    var cuFt = Math.PI * r * r * num(heightFt);
+    return { cuFt: cuFt, cuYd: cuFt / CU_FT_PER_YD };
+  }
+
+  /* ---------- Curing time ----------
+     Base times at 70 F. Temperature scales the rate: below 60 F concrete
+     gains strength slowly, above 80 F it sets faster but cures slower in
+     the shade. */
+  var CURING = {
+    walkOn: { 3: 24, 4: 36, 5: 48, 6: 60, 8: 84, 10: 108 },   // hours at 70 F
+    driveOn: { 3: 7, 4: 7, 5: 10, 6: 10, 8: 14, 10: 14 },        // days at 70 F
+    full: 28,                                                    // days to full strength
+    highEarly: { walkOn: 18, driveOn: 5 }
+  };
+  /** Temperature multiplier on curing times. */
+  function curingTempFactor(tempF) {
+    // Round to the nearest degree F before banding. The bands are coarse, and
+    // a temperature that has been round-tripped through Celsius (70 F ->
+    // 21 C -> 69.8 F) has to land in the same band as the original.
+    var t = Math.round(num(tempF, 70));
+    if (t >= 95) return 1.35;   // hot weather: set fast, cure slow
+    if (t >= 85) return 1.12;
+    if (t >= 70) return 1.0;
+    if (t >= 60) return 1.12;
+    if (t >= 50) return 1.28;
+    if (t >= 40) return 1.6;
+    return 2.2;                 // below 40 F: not curing properly at all
+  }
+  /** Walk-on, drive-on and full-cure times adjusted for thickness and heat. */
+  function curingTimes(thicknessIn, tempF, highEarly) {
+    var t = num(thicknessIn, 4);
+    var keys = Object.keys(CURING.walkOn).map(Number).sort(function (a, b) { return a - b; });
+    var base = 4;
+    for (var i = 0; i < keys.length; i++) {
+      // A hair of tolerance so a value that round-tripped through centimetres
+      // (4 in -> 10.16 cm -> 4.000000000000001 in) still lands in its bucket.
+      if (t >= keys[i] - 1e-6) base = keys[i];
+    }
+    var factor = curingTempFactor(tempF);
+    var walkH = CURING.walkOn[base] * factor;
+    var driveD = CURING.driveOn[base] * (factor >= 1 ? factor : 1 + (factor - 1) * 0.4);
+    var fullD = CURING.full * (factor >= 1 ? 1 + (factor - 1) * 0.25 : 1 + (factor - 1) * 0.5);
+    if (highEarly) {
+      walkH = CURING.highEarly.walkOn * factor;
+      driveD = CURING.highEarly.driveOn * (factor >= 1 ? factor : 1 + (factor - 1) * 0.4);
+    }
+    var temp = Math.round(num(tempF, 70));
+    var band = temp >= 95 ? "hot" : temp >= 85 ? "warm" : temp >= 50 ? "normal" : temp >= 40 ? "cool" : "cold";
+    return {
+      walkHours: Math.round(walkH),
+      walkDays: Math.max(1, Math.ceil(walkH / 24)),
+      driveDays: Math.ceil(driveD),
+      fullDays: Math.ceil(fullD),
+      factor: factor,
+      band: band,
+      base: base,
+      highEarly: !!highEarly,
+      temp: temp
+    };
+  }
+
+  /* ---------- Steps ---------- */
+  /**
+   * Volume of a flight of steps. Each step i is i x rise deep, so the
+   * profile is a stack of wedges: run x width x rise x (1 + 2 + ... + n).
+   */
+  function stepsVolume(steps, riseIn, runIn, widthFt, landingLenFt, landingWidFt, landingThickIn) {
+    var n = Math.max(0, Math.round(num(steps)));
+    var r = num(riseIn) / 12;   // feet
+    var t = num(runIn) / 12;
+    var w = num(widthFt);
+    var perStep = r * t * w;
+    var flight = perStep * (n * (n + 1)) / 2;
+    var landing = num(landingLenFt) * num(landingWidFt) * (num(landingThickIn) / 12);
+    return {
+      perStep: perStep,
+      flight: flight,
+      landing: landing,
+      total: flight + landing,
+      cuYd: (flight + landing) / CU_FT_PER_YD
+    };
+  }
+
+  /* ---------- Weight and load ---------- */
+  var CONCRETE_DENSITY = 150;   // lb per cubic foot, normal weight
+  var CONCRETE_WEIGHTS = {
+    lightweight: { label: "Lightweight (110 pcf)", density: 110 },
+    normal: { label: "Normal weight (150 pcf)", density: 150 },
+    heavy: { label: "Heavy weight (240 pcf)", density: 240 }
+  };
+  // Allowable bearing capacity of the subgrade, pounds per square foot.
+  var SOILS = {
+    clay: { label: "Soft clay or silt", psf: 1500 },
+    loam: { label: "Firm loam / fill", psf: 2000 },
+    sand: { label: "Well-compacted sand", psf: 2500 },
+    gravel: { label: "Compacted gravel", psf: 3000 },
+    rock: { label: "Competent rock", psf: 4000 }
+  };
+  /** Weight of a concrete volume, and the load it puts on the subgrade. */
+  function concreteLoad(cuFt, areaSqFt, density) {
+    var d = num(density) || CONCRETE_DENSITY;
+    var lbs = num(cuFt) * d;
+    return {
+      lbs: lbs,
+      tons: lbs / 2000,
+      psf: areaSqFt > 0 ? lbs / areaSqFt : 0
+    };
   }
 
   /* ---------- Metric output helpers ---------- */
@@ -619,9 +970,37 @@
     BAG_YIELD: BAG_YIELD,
     M_TO_FT: M_TO_FT,
     CM_TO_IN: CM_TO_IN,
+    AGGREGATES: AGGREGATES,
+    MORTAR_UNITS: MORTAR_UNITS,
+    MORTAR_BAGS: MORTAR_BAGS,
+    MORTAR_BAG_PRICE: MORTAR_BAG_PRICE,
+    MORTAR_RATIOS: MORTAR_RATIOS,
+    MIX_DESIGN: MIX_DESIGN,
+    CEMENT_BAG_CUFT: CEMENT_BAG_CUFT,
+    THICKNESS_RULES: THICKNESS_RULES,
+    THICKNESS_SOILS: THICKNESS_SOILS,
+    BAR_DIAMETER: BAR_DIAMETER,
+    SONOTUBE_SIZES: SONOTUBE_SIZES,
+    CURING: CURING,
+    CONCRETE_DENSITY: CONCRETE_DENSITY,
+    CONCRETE_WEIGHTS: CONCRETE_WEIGHTS,
+    SOILS: SOILS,
     volume: volume,
     volumeCustom: volumeCustom,
     gravelVolume: gravelVolume,
+    aggregateTons: aggregateTons,
+    aggregateCoverageSqFt: aggregateCoverageSqFt,
+    aggregateCost: aggregateCost,
+    mortarForArea: mortarForArea,
+    mixDesign: mixDesign,
+    recommendThickness: recommendThickness,
+    lapSplice: lapSplice,
+    spliceCount: spliceCount,
+    sonotubeVolume: sonotubeVolume,
+    curingTempFactor: curingTempFactor,
+    curingTimes: curingTimes,
+    stepsVolume: stepsVolume,
+    concreteLoad: concreteLoad,
     sqFtToSqM: sqFtToSqM,
     cuFtToCuM: cuFtToCuM,
     cuYdToCuM: cuYdToCuM,

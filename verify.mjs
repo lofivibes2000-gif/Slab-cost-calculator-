@@ -218,9 +218,9 @@ console.log("\n═══ FAQ HUB ═══");
   page.on("pageerror", (e) => errors.push("faq: " + e.message));
   await page.goto("http://localhost:8125/faq.html", { waitUntil: "networkidle" });
   const n = await page.locator("#faq-list details.faq-item").count();
-  check("hub shows all 99 questions", n === 99, `${n}`);
+  check("hub shows all 152 questions", n === 152, `${n}`);
   const cnt = await page.textContent("#faq-count");
-  check("count label matches", cnt.trim() === "99", cnt);
+  check("count label matches", cnt.trim() === "152", cnt);
   await page.close();
 }
 

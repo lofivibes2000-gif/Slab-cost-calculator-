@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Steps Calculator — Volume, Bags &amp; Rebar for a Flight | PourCost</title>
+<meta name="description" content="Free concrete steps calculator. Get the concrete volume per step and total, bag counts, rebar requirement, formwork notes and cost for a flight of steps with a landing.">
+<link rel="canonical" href="https://pourcost.com/steps-calculator.html">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="Concrete Steps Calculator — Volume, Bags & Rebar for a Flight">
+<meta property="og:description" content="Free concrete steps calculator. Get the concrete volume per step and total, bag counts, rebar requirement, formwork notes and cost for a flight of steps with a landing.">
+<meta property="og:url" content="https://pourcost.com/steps-calculator.html">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Concrete Steps Calculator — Volume, Bags & Rebar for a Flight",
+  "url": "https://pourcost.com/steps-calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Free concrete steps calculator. Get the concrete volume per step and total, bag counts, rebar requirement, formwork notes and cost for a flight of steps with a landing.",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PourCost",
+    "url": "https://pourcost.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pourcost.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Steps Calculator",
+      "item": "https://pourcost.com/steps-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a concrete slab cost per square foot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A standard residential concrete slab runs $6 to $12 per square foot installed in 2026, with most projects landing near $8 per square foot. That figure includes ready-mix concrete, delivery, a compacted gravel base, forms, reinforcement, placing and finishing labor, control joints, and curing compound — but not major excavation, permits, or decorative finishes.\n\nThe cost per square foot breaks down roughly like this:\n\nConcrete material: $2–$3.30 per sq ft\nLabor (pour and finish): $3–$8 per sq ft — usually the single biggest line\nSite prep and forms: $1–$2.50 per sq ft\nReinforcement: $0.20–$2.00 per sq ft\nCuring and sealer: $0.25–$1.00 per sq ft\n\nSmall slabs cost more per square foot than large ones because the truck delivery, crew minimum, and forms are fixed costs spread over less area. A 10 x 10 pad typically runs $8.50–$15.00 per sq ft, while a 40 x 60 driveway lands closer to $6.50–$12.50 per sq ft. Decorative work — stamped, colored, or exposed aggregate — adds $3 to $10 per sq ft on top.\n\nOne important caveat about scope. Published per-square-foot figures disagree by nearly 40%, and the reason is that they measure different things. A quote at $6 per sq ft is often scoped to exclude delivery fees, control joints, curing compound, and site prep — real costs that a complete project pays. Price the same scope before comparing two bids; a lower number is not a better deal if it is missing items."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to pour a concrete slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pouring a concrete slab costs $4 to $14 per square foot installed, depending on thickness, reinforcement, finish, and how much site work the ground needs. A plain broom-finished 4-inch slab on a flat, accessible site sits at the low end; a thick, reinforced slab on ground that needs grading and fill sits at the high end.\n\nRealistic totals for common sizes at $6–$12 per sq ft:\n\n10 x 10 pad (100 sq ft): $600–$1,200\n12 x 12 pad (144 sq ft): $864–$1,730\n20 x 20 slab (400 sq ft): $2,400–$4,800\n24 x 24 garage pad (576 sq ft): $3,500–$9,000\n30 x 30 slab (900 sq ft): $3,600–$7,200\n\nA useful shortcut: the concrete itself is only about 25% of an installed slab. Labor is usually 45–55%. That is why a slab quoted at $4 per square foot for materials alone is not out of line — it simply excludes the crew."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bags of concrete do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the pour's volume in cubic feet by the finished yield of one bag, then round up. Standard yields are 0.30 ft³ for a 40 lb bag, 0.45 ft³ for a 60 lb bag, and 0.60 ft³ for an 80 lb bag.\n\nBags = ceil( volume in ft³ x (1 + waste%) / yield per bag )\n\nOne cubic yard of concrete equals about 90 bags of 40 lb, 60 bags of 60 lb, or 45 bags of 80 lb mix.\n\nWorked example — a 10 x 10 ft slab at 4 inches thick:\nVolume = 10 x 10 x (4 ÷ 12) = 33.3 ft³ = 1.23 yd³\nWith 10% waste: 36.7 ft³\n80 lb bags: ceil(36.7 ÷ 0.60) = 62 bags\n60 lb bags: ceil(36.7 ÷ 0.45) = 82 bags\n\nBagged mix stops making sense above roughly 1 cubic yard. Past about 45 bags of 80 lb mix, hauling, mixing, and pouring by hand costs more in time and labor than a ready-mix truck — and cold joints between batches are far more likely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many yards of concrete do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply length by width by thickness in feet, then divide by 27. There are 27 cubic feet in a cubic yard.\n\nCubic yards = (Length ft x Width ft x Thickness in ÷ 12) ÷ 27\nShortcut: Cubic yards = (sq ft x thickness in) ÷ 324\n\nFor a 20 x 20 ft slab at 4 inches: (400 x 4) ÷ 324 = 4.94 cubic yards. Add 5–10% for waste and order about 5.5 yards.\n\nAs a rule of thumb, one cubic yard covers about 81 sq ft at 4 inches, 65 sq ft at 5 inches, 54 sq ft at 6 inches, and 41 sq ft at 8 inches. A standard ready-mix truck carries about 10 cubic yards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How thick should a concrete slab be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spec it by load, not by rule of thumb:\n\n3.5–4 in — walkways, garden paths, patios, shed and AC pads (foot traffic only)\n4 in — the standard residential minimum; patios and light floors\n5 in — residential driveways and garage floors carrying passenger cars or half-ton pickups\n6 in — driveways taking trucks and RVs, heavy equipment pads, and commercial slabs\n8 in — post-tensioned, heavily loaded, or industrial slabs\n\nFor code: the International Residential Code (R506.1) sets a 3.5-inch minimum for slab-on-grade floors in habitable space, and most jurisdictions amend that to 4 inches. The IRC does not regulate exterior patios and walkways, though local codes often do govern driveways — published driveway standards run from 4 to 7 inches depending on the municipality.\n\nACI 330R-08 puts it plainly: \"As a practical matter, there is no benefit in building slabs less than 4 in. (100 mm) thick.\" Thickness is the cheapest structural upgrade available — bending capacity scales with the square of thickness, so 4 in to 6 in is 50% more concrete but roughly 2.25x the bending resistance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What PSI concrete do I need for a slab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Match the strength to the exposure and the load:\n\n3,000 PSI — interior slabs, basement floors, and shop floors that never see salt or freezing\n3,500 PSI — standard patios, sidewalks, and exterior residential work\n4,000 PSI — driveways, garage floors, and any exterior slab in a freeze-thaw climate, specified with 5–7% air entrainment\n4,500–5,000 PSI — heavy vehicle pads, warehouse slabs, and structural work per ACI 318\n\nACI 332 requires 4,000 PSI with air entrainment for exterior residential slabs in freeze-thaw zones. Each 500 PSI step up adds roughly $4–$10 per cubic yard, which is cheap insurance against scaling and spalling. In freeze-thaw climates, air entrainment matters more than an extra inch of thickness — 3,000 PSI slabs without air can scale badly within 5 to 10 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much concrete does one step need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One step is rise × run × width — but that is only the top step. The second step is two rises deep, the third is three, and so on, because the flight is a stack of wedges.\n\nThe total for a flight of n steps is rise × run × width × n(n + 1) ÷ 2. That triangular series is the whole reason a flight of steps needs noticeably more concrete than a simple multiplication suggests.\n\nA worked example: four steps at a 7 inch rise, a 10 inch run and 4 feet wide need 19.4 cubic feet for the flight — not 9.7."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many steps do I need for a given floor height?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the total rise by the rise of one step. A 42 inch drop at a 7 inch rise needs 6 risers.\n\nThe detail people get wrong: a flight with 6 risers has 5 treads, because the upper floor is itself the last landing. If you build 6 treads you have made every step one rise too low.\n\nResidential codes usually cap the rise at about 7¾ inches and require at least a 10 inch tread, and they also require a consistent rise across the flight — a step that is slightly different is a trip hazard and, in a commercial setting, a code violation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the 7-7 rule for steps mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the old residential convention that the rise in inches plus the run in inches should equal about 17 — so a 7 inch rise goes with a 10 inch run, giving 17.\n\nIt is a comfortable proportion rather than a code rule. Building codes specify the limits directly instead: for residential stairs the maximum rise is typically about 7¾ inches and the minimum tread 10 inches, with consistent spacing across the flight.\n\nFor commercial or public stairs the rules are tighter, and handrail geometry, tread contrast and landing dimensions all get checked. Check the local code before cutting the stringers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How strong does the formwork for concrete steps need to be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strong enough to hold several tons of wet concrete at once without flexing, because a form that bows changes the tread depths and you will feel it underfoot for years.\n\nStep forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. Brace them against the direction the wet concrete pushes — outward and forward — and screw the two halves together so the form can be stripped and reused.\n\nLeave the forms on for at least 24 hours in warm weather and 48 hours in cool weather, then cure the whole flight as one slab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much rebar do concrete steps need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not much — a flight of steps is not a suspended structure, and it does not need a mat. What it needs is continuity: a length of rebar running the length of the flight, set about 2 inches from the bottom of each step, tying the whole flight together so it does not crack along the construction joints between steps.\n\nOne continuous bar per step is the usual detail, and where two lengths meet they lap by 40 bar diameters — 20 inches for #4 bar.\n\nCover matters more than quantity. Set the bar on chairs or blocks so it sits in the lower third of the step rather than lying on the bottom, where it would rust and spall the concrete."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="steps-calculator">
+  <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>
+            <li><a href="/">Home</a></li>
+            <li><span aria-current="page">Steps Calculator</span></li>
+          </ol></div></nav>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h18v11H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M8 12h8"/>
+        </svg>
+      </span>
+      <span class="brand-name">Pour<span>Cost</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li class="nav-group">
+          <button type="button" class="nav-group__btn" aria-haspopup="true" aria-expanded="false">Calculators</button>
+          <div class="nav-group__menu" role="menu">
+        <div class="nav-group__section">
+          <a href="/bag-calculator.html"><strong>Bag Calculator</strong><span>Bag counts, weight and cost at every bag size</span></a>
+          <a href="/curing-time-calculator.html"><strong>Curing Time Calculator</strong><span>Walk-on, drive-on and full cure by temperature</span></a>
+          <a href="/gravel-calculator.html"><strong>Gravel & Mulch</strong><span>Volume, tons, coverage and price for aggregates</span></a>
+          <a href="/mix-ratio-calculator.html"><strong>Mix Ratio Calculator</strong><span>Proportions, w/c ratio, bags, sand and gravel</span></a>
+          <a href="/concrete-calculator.html"><strong>Volume & Bags</strong><span>Cubic yards, cubic feet and bag counts</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/control-joint-calculator.html"><strong>Control Joint Spacing</strong><span>Joint spacing, count and a layout diagram</span></a>
+          <a href="/slab-thickness-calculator.html"><strong>Slab Thickness Calculator</strong><span>Recommended thickness by use, load and soil</span></a>
+          <a href="/steps-calculator.html"><strong>Steps Calculator</strong><span>Per-step volume, landing, rebar and formwork</span></a>
+          <a href="/concrete-weight-calculator.html"><strong>Weight & Ground Load</strong><span>Slab weight, load per sq ft, soil bearing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/rebar-calculator.html"><strong>Rebar Calculator</strong><span>Bars, linear feet, lap splice, sticks and cost</span></a>
+          <a href="/sonotube-calculator.html"><strong>Sonotube Calculator</strong><span>Round column volume, footing, bags and bracing</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/mortar-calculator.html"><strong>Mortar Calculator</strong><span>Blocks, bricks, mortar volume and bags</span></a>
+        </div>
+        <div class="nav-group__section">
+          <a href="/cost-per-square-foot.html"><strong>Cost Per Square Foot</strong><span>Installed price broken into every line item</span></a>
+          <a href="/driveway-cost.html"><strong>Driveway Cost</strong><span>Per sq ft and total by driveway size</span></a>
+          <a href="/patio-cost.html"><strong>Patio Cost</strong><span>Per sq ft and total by patio size</span></a>
+          <a href="/ready-mix-vs-bags.html"><strong>Ready-Mix vs Bags</strong><span>The breakeven point, side by side</span></a>
+        </div>          </div>
+        </li>
+        <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Steps Calculator</span>
+        <h1>How much concrete for <em>the steps</em>?</h1>
+        <p class="hero-lede">Steps are the classic place to underestimate concrete, because the bottom of a flight is a wedge, not a box. The top step is one rise deep; the bottom step is six or seven rises deep. Add the landing and the formwork has to hold several tons of wet concrete at once while it is still plastic. This calculator gives you the volume of each individual step, the total for the flight, the bag counts, the rebar the flight needs and the length of formwork you will build — with a drawing of the profile scaled to your rise and run.</p>
+        <div class="cluster mt-4">
+          <a class="btn btn--primary" href="#calculator">Calculate the steps</a>
+          <a class="btn btn--ghost" href="#faq">Steps FAQ</a>
+        </div>
+      </div>
+      <div class="card card--accent">
+        <div class="card__eyebrow">The trap</div>
+        <div class="card__title">A flight is a stack of wedges</div>
+        <p class="small">Three steps at a 7 inch rise and a 10 inch run, 4 feet wide, need <strong>0.43 cubic yards</strong> — not 0.29. The volume under the steps is the sum of every step's depth, and the bottom step carries all of them at once.</p>
+        <p class="small mb-0">The same flight in 80 lb bags is about <strong>25 bags</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Steps Calculator</span>
+        <h2>Calculate concrete for a flight of steps</h2>
+        <p>Enter the number of steps, the rise and run, and the width. Add a landing if you have one.</p>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-panel__head"><span class="calc-panel__title">Flight &amp; Landing</span></div>
+          <div class="calc-panel__body">
+            <div class="seg" style="padding:3px;margin-bottom:var(--s4)">
+              <input type="radio" name="usys" id="usys-i" value="imperial" data-unit-system checked><label for="usys-i">Imperial</label>
+              <input type="radio" name="usys" id="usys-m" value="metric" data-unit-system><label for="usys-m">Metric</label>
+            </div>
+            <form id="steps-form" autocomplete="off">
+              <fieldset class="fieldset">
+                <legend>1 · The flight</legend>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="s-steps">Number of steps</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-steps" value="3" min="1" max="20" step="1" inputmode="decimal"><span class="unit">steps</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-rise">Rise</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-rise" value="7" min="1" max="20" step="0.25" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint">Height of one step</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-run">Run</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-run" value="10" min="4" max="24" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                    <span class="field__hint">Depth of one tread</span>
+                  </div>
+                  <div class="field">
+                    <label for="s-width">Width</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-width" value="4" min="1" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>2 · The landing</legend>
+                <div class="switch-row">
+                  <label for="s-haslanding">Include a landing</label>
+                  <span class="switch"><input type="checkbox" id="s-haslanding"><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="s-landlen">Landing length</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landlen" value="4" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-landwid">Landing width</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landwid" value="4" min="0" step="0.5" inputmode="decimal" data-dim="len"><span class="unit" data-unit="len">ft</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="s-landthick">Landing thickness</label>
+                    <div class="input-wrap has-unit"><input type="number" id="s-landthick" value="4" min="0" step="0.5" inputmode="decimal" data-dim="thick"><span class="unit" data-unit="thick">in</span></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="fieldset">
+                <legend>3 · Reinforcement &amp; waste</legend>
+                <div class="switch-row">
+                  <label for="s-rebar">Include rebar</label>
+                  <span class="switch"><input type="checkbox" id="s-rebar" checked><span></span></span>
+                </div>
+                <div class="field-grid" style="margin-top:var(--s3)">
+                  <div class="field">
+                    <label for="s-barsize">Bar size</label>
+                    <div class="input-wrap">
+                      <select id="s-barsize">
+                        <option value="3">#3 (3/8 in)</option>
+                        <option value="4" selected>#4 (1/2 in)</option>
+                        <option value="5">#5 (5/8 in)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="s-waste">Waste allowance</label>
+                    <div class="input-wrap">
+                      <select id="s-waste">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="10" selected>10% — standard</option>
+                        <option value="15">15%</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="between" style="margin-top:var(--s4)">
+                <button type="button" class="btn btn--ghost btn--sm" id="s-reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="results" aria-live="polite">
+          <div class="results__head"><span class="results__title">Steps Estimate</span><span class="badge badge--green">Live</span></div>
+          <div class="results__body">
+            <div class="headline-cost">
+              <div class="headline-cost__label">Total concrete volume</div>
+              <div class="headline-cost__value" id="s-volume">—</div>
+              <div class="headline-cost__sub"><span id="s-sub">—</span></div>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><div class="stat__label">Volume per step</div><div class="stat__value" id="s-perstep">—</div></div>
+              <div class="stat"><div class="stat__label">Flight volume</div><div class="stat__value" id="s-flight">—</div></div>
+              <div class="stat"><div class="stat__label">Landing volume</div><div class="stat__value" id="s-landing">—</div></div>
+              <div class="stat"><div class="stat__label">80 lb bags</div><div class="stat__value" id="s-bags80">—</div></div>
+              <div class="stat"><div class="stat__label">60 lb bags</div><div class="stat__value" id="s-bags60">—</div></div>
+              <div class="stat"><div class="stat__label">Total weight</div><div class="stat__value" id="s-weight">—</div></div>
+              <div class="stat"><div class="stat__label">Rebar</div><div class="stat__value" id="s-rebar-out">—</div></div>
+              <div class="stat"><div class="stat__label">Formwork</div><div class="stat__value" id="s-form">—</div></div>
+              <div class="stat"><div class="stat__label">Material cost</div><div class="stat__value" id="s-cost">—</div></div>
+              <div class="stat"><div class="stat__label">Total height</div><div class="stat__value" id="s-height">—</div></div>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Step profile</h4>
+            <div class="diagram">
+              <div id="s-diagram"></div>
+              <p class="diagram__caption" id="s-caption">—</p>
+            </div>
+
+            <h4 style="margin:var(--s5) 0 var(--s3);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)">Volume by step</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Step</th><th class="num">Depth</th><th class="num">Volume</th></tr></thead>
+                <tbody id="s-table"></tbody>
+              </table>
+            </div>
+
+            <div class="verdict verdict--info" id="s-verdict">Enter the flight dimensions to see the take-off.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>A flight of steps is a stack of wedges. Step one is one rise deep, step two is two rises deep, and so on, so the volume under the flight is the sum of that series — not the top step multiplied by the number of steps.</p>
+          <span class="formula">depth of step i   = i x rise
+volume of step i  = rise x run x width x i
+
+flight volume     = rise x run x width x (1 + 2 + ... + n)
+                  = rise x run x width x n(n + 1) / 2
+
+landing volume    = length x width x thickness
+
+total volume      = flight volume + landing volume
+bags              = total volume (ft³) x (1 + waste%) / yield per bag
+lap splice        = 40 x bar diameter</span>
+          <p>All lengths in the model are feet and the rise, run and thickness are inches. Formwork length is the perimeter of the stepped profile: two risers and treads for each side, plus the risers across the front of the flight and the edge of the landing.</p>
+          <p class="formula-note">Source: standard stair geometry and the standard bar lap splice of 40 bar diameters. The formula assumes the bottom of the flight sits on firm ground and that the steps are cast as one monolithic pour against a form set to the stepped profile. It does not include the concrete in a thickened base slab under the flight, which many designs use — add that as a landing or a separate slab.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Guide</span>
+        <h2>Setting out and building steps</h2>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <h3>How many steps do you need?</h3>
+          <p>Divide the total rise — the floor-to-floor height, or the height from the landing to the upper floor — by the rise of one step. The result is the number of risers. Remember that a flight has one fewer tread than it has risers, because the upper floor is itself the last landing.</p>
+          <p>A <strong>7 inch rise with a 10 inch run</strong> is the familiar residential proportion and satisfies the classic 7/7 rule — rise and run in inches summing to about 17. Building codes set their own limits, typically a maximum rise of about 7¾ inches and a minimum tread of about 10 inches for residential stairs, and they vary. Check the local code before you cut the stringers.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">The formwork is the hard part</h3>
+          <p>Step forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. The form has to hold the full weight of the wet concrete in the bottom of the flight — several tons for a typical set of steps — without flexing, because a form that bows changes the tread depths.</p>
+          <p>Brace the forms well, and brace them against the direction the wet concrete pushes, which is outward and forward. Many people build the form in two halves and screw them together so it can be stripped and reused.</p>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Rebar in a flight</h3>
+          <p>Steps do not need much steel — they are not a suspended structure. What they need is continuity. A length of rebar running the length of the flight, set about 2 inches from the bottom of each step, ties the whole flight together and stops it cracking along the construction joints between steps. One continuous bar per step is the usual detail, and it needs to lap with the next length by 40 bar diameters.</p>
+          <p>Cover matters more than quantity. Concrete that is not covered rusts, and rust expands and spalls the concrete. Use chairs or blocks so the bar sits in the lower third of the step, not on the bottom.</p>
+        </div>
+        <div>
+          <h3>Pouring the flight</h3>
+          <ul>
+            <li><strong>Pour from the bottom up.</strong> Fill the deepest part of the flight first and work upward. Pours that start at the top push the concrete down into forms that cannot take it.</li>
+            <li><strong>Keep it moving.</strong> Have the next batch mixed before you need it, or you will get a cold joint in the middle of a step.</li>
+            <li><strong>Consolidate as you go.</strong> Rod or vibrate the bottom of the flight. Air trapped at the base of a step is the classic void that shows up years later.</li>
+            <li><strong>Strike the nosings.</strong> The front edge of each tread should be rounded slightly, and the riser face should be tooled to shed water.</li>
+            <li><strong>Keep the forms on for at least 24 hours</strong> in warm weather and 48 hours in cool weather, and cure the whole flight as one slab.</li>
+          </ul>
+
+          <h3 class="mt-5" style="margin-bottom:12px">Worked example</h3>
+          <p>Four steps, a 7 inch rise, a 10 inch run, 4 feet wide, with a 4 × 4 ft landing at 4 inches thick:</p>
+          <ul>
+            <li>Flight: 7 × 10 × 48 × (4 × 5 ÷ 2) = 33,600 in³ = <strong>19.4 ft³</strong></li>
+            <li>Landing: 4 × 4 × (4 ÷ 12) = <strong>5.3 ft³</strong></li>
+            <li>Total: 24.8 ft³, or <strong>0.92 cubic yards</strong></li>
+            <li>With 10% waste: 27.2 ft³ = <strong>46 bags of 80 lb mix</strong></li>
+          </ul>
+          <p>That is a big pour for bags. The equivalent ready-mix is a single short load, and at 0.9 cubic yards you would be paying a short-load fee for the privilege.</p>
+
+          <div class="callout callout--orange mt-5">
+            <p><strong>When to consult a professional.</strong> Steps at the entrance to a commercial building, any flight that is part of an accessible route, and any set of steps carrying a guardrail or a handrail are regulated work. The rise, the run, the tread contrast and the handrail geometry all get checked, and a mistake there is a code problem rather than a concrete problem. Free public stairways and commercial exteriors are exactly where the rules bite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: mid-article --></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Concrete steps questions, answered</h2>
+        <p class="small muted"><span id="faq-count">11</span> questions, each with a real number.</p>
+      </div>
+      <div class="faq-nav">
+        <a href="#faq-cost-per-sq-ft">How much does a concrete slab cost per squ…</a>
+        <a href="#faq-pour-cost">How much does it cost to pour a concrete s…</a>
+        <a href="#faq-bags-needed">How many bags of concrete do I need?</a>
+        <a href="#faq-yards-needed">How many yards of concrete do I need?</a>
+        <a href="#faq-thickness">How thick should a concrete slab be?</a>
+        <a href="#faq-psi">What PSI concrete do I need for a slab?</a>
+        <a href="#faq-steps-volume-per-step">How much concrete does one step need?</a>
+        <a href="#faq-steps-number-of-risers">How many steps do I need for a given floor…</a>
+        <a href="#faq-steps-7-7-rule">What does the 7-7 rule for steps mean?</a>
+        <a href="#faq-steps-formwork">How strong does the formwork for concrete…</a>
+        <a href="#faq-steps-rebar-continuous">How much rebar do concrete steps need?</a>
+      </div>
+      <div class="faq" id="faq-list">
+        <details class="faq-item" id="faq-cost-per-sq-ft">
+          <summary class="faq-q">How much does a concrete slab cost per square foot?</summary>
+          <div class="faq-a"><p>A standard residential concrete slab runs <strong>$6 to $12 per square foot</strong> installed in 2026, with most projects landing near <strong>$8 per square foot</strong>. That figure includes ready-mix concrete, delivery, a compacted gravel base, forms, reinforcement, placing and finishing labor, control joints, and curing compound — but not major excavation, permits, or decorative finishes.</p>
+            <p>The cost per square foot breaks down roughly like this:</p>
+            <p><ul><li><strong>Concrete material:</strong> $2–$3.30 per sq ft</li><li><strong>Labor (pour and finish):</strong> $3–$8 per sq ft — usually the single biggest line</li><li><strong>Site prep and forms:</strong> $1–$2.50 per sq ft</li><li><strong>Reinforcement:</strong> $0.20–$2.00 per sq ft</li><li><strong>Curing and sealer:</strong> $0.25–$1.00 per sq ft</li></ul></p>
+            <p>Small slabs cost more per square foot than large ones because the truck delivery, crew minimum, and forms are fixed costs spread over less area. A 10 x 10 pad typically runs $8.50–$15.00 per sq ft, while a 40 x 60 driveway lands closer to $6.50–$12.50 per sq ft. Decorative work — stamped, colored, or exposed aggregate — adds $3 to $10 per sq ft on top.</p>
+            <p><strong>One important caveat about scope.</strong> Published per-square-foot figures disagree by nearly 40%, and the reason is that they measure different things. A quote at $6 per sq ft is often scoped to exclude delivery fees, control joints, curing compound, and site prep — real costs that a complete project pays. Price the same scope before comparing two bids; a lower number is not a better deal if it is missing items.</p></div>
+        </details>
+        <details class="faq-item" id="faq-pour-cost">
+          <summary class="faq-q">How much does it cost to pour a concrete slab?</summary>
+          <div class="faq-a"><p>Pouring a concrete slab costs <strong>$4 to $14 per square foot</strong> installed, depending on thickness, reinforcement, finish, and how much site work the ground needs. A plain broom-finished 4-inch slab on a flat, accessible site sits at the low end; a thick, reinforced slab on ground that needs grading and fill sits at the high end.</p>
+            <p>Realistic totals for common sizes at $6–$12 per sq ft:</p>
+            <p><ul><li>10 x 10 pad (100 sq ft): $600–$1,200</li><li>12 x 12 pad (144 sq ft): $864–$1,730</li><li>20 x 20 slab (400 sq ft): $2,400–$4,800</li><li>24 x 24 garage pad (576 sq ft): $3,500–$9,000</li><li>30 x 30 slab (900 sq ft): $3,600–$7,200</li></ul></p>
+            <p>A useful shortcut: the concrete itself is only about 25% of an installed slab. Labor is usually 45–55%. That is why a slab quoted at $4 per square foot for materials alone is not out of line — it simply excludes the crew.</p></div>
+        </details>
+        <details class="faq-item" id="faq-bags-needed">
+          <summary class="faq-q">How many bags of concrete do I need?</summary>
+          <div class="faq-a"><p>Divide the pour's volume in cubic feet by the finished yield of one bag, then round up. Standard yields are <strong>0.30 ft³ for a 40 lb bag, 0.45 ft³ for a 60 lb bag, and 0.60 ft³ for an 80 lb bag</strong>.</p>
+            <p><span class="formula">Bags = ceil( volume in ft³ x (1 + waste%) / yield per bag )</span></p>
+            <p>One cubic yard of concrete equals about <strong>90 bags of 40 lb, 60 bags of 60 lb, or 45 bags of 80 lb</strong> mix.</p>
+            <p>Worked example — a 10 x 10 ft slab at 4 inches thick:
+<ul><li>Volume = 10 x 10 x (4 ÷ 12) = 33.3 ft³ = 1.23 yd³</li><li>With 10% waste: 36.7 ft³</li><li>80 lb bags: ceil(36.7 ÷ 0.60) = <strong>62 bags</strong></li><li>60 lb bags: ceil(36.7 ÷ 0.45) = <strong>82 bags</strong></li></ul></p>
+            <p>Bagged mix stops making sense above roughly 1 cubic yard. Past about 45 bags of 80 lb mix, hauling, mixing, and pouring by hand costs more in time and labor than a ready-mix truck — and cold joints between batches are far more likely.</p></div>
+        </details>
+        <details class="faq-item" id="faq-yards-needed">
+          <summary class="faq-q">How many yards of concrete do I need?</summary>
+          <div class="faq-a"><p>Multiply length by width by thickness in feet, then divide by 27. There are 27 cubic feet in a cubic yard.</p>
+            <p><span class="formula">Cubic yards = (Length ft x Width ft x Thickness in ÷ 12) ÷ 27<br>Shortcut: Cubic yards = (sq ft x thickness in) ÷ 324</span></p>
+            <p>For a 20 x 20 ft slab at 4 inches: (400 x 4) ÷ 324 = 4.94 cubic yards. Add 5–10% for waste and order about 5.5 yards.</p>
+            <p>As a rule of thumb, one cubic yard covers about <strong>81 sq ft at 4 inches</strong>, 65 sq ft at 5 inches, 54 sq ft at 6 inches, and 41 sq ft at 8 inches. A standard ready-mix truck carries about 10 cubic yards.</p></div>
+        </details>
+        <details class="faq-item" id="faq-thickness">
+          <summary class="faq-q">How thick should a concrete slab be?</summary>
+          <div class="faq-a"><p>Spec it by load, not by rule of thumb:</p>
+            <p><ul><li><strong>3.5–4 in</strong> — walkways, garden paths, patios, shed and AC pads (foot traffic only)</li><li><strong>4 in</strong> — the standard residential minimum; patios and light floors</li><li><strong>5 in</strong> — residential driveways and garage floors carrying passenger cars or half-ton pickups</li><li><strong>6 in</strong> — driveways taking trucks and RVs, heavy equipment pads, and commercial slabs</li><li><strong>8 in</strong> — post-tensioned, heavily loaded, or industrial slabs</li></ul></p>
+            <p>For code: the International Residential Code (R506.1) sets a <strong>3.5-inch minimum</strong> for slab-on-grade floors in habitable space, and most jurisdictions amend that to 4 inches. The IRC does not regulate exterior patios and walkways, though local codes often do govern driveways — published driveway standards run from 4 to 7 inches depending on the municipality.</p>
+            <p>ACI 330R-08 puts it plainly: <em>"As a practical matter, there is no benefit in building slabs less than 4 in. (100 mm) thick."</em> Thickness is the cheapest structural upgrade available — bending capacity scales with the square of thickness, so 4 in to 6 in is 50% more concrete but roughly 2.25x the bending resistance.</p></div>
+        </details>
+        <details class="faq-item" id="faq-psi">
+          <summary class="faq-q">What PSI concrete do I need for a slab?</summary>
+          <div class="faq-a"><p>Match the strength to the exposure and the load:</p>
+            <p><ul><li><strong>3,000 PSI</strong> — interior slabs, basement floors, and shop floors that never see salt or freezing</li><li><strong>3,500 PSI</strong> — standard patios, sidewalks, and exterior residential work</li><li><strong>4,000 PSI</strong> — driveways, garage floors, and any exterior slab in a freeze-thaw climate, specified with 5–7% air entrainment</li><li><strong>4,500–5,000 PSI</strong> — heavy vehicle pads, warehouse slabs, and structural work per ACI 318</li></ul></p>
+            <p>ACI 332 requires 4,000 PSI with air entrainment for exterior residential slabs in freeze-thaw zones. Each 500 PSI step up adds roughly $4–$10 per cubic yard, which is cheap insurance against scaling and spalling. In freeze-thaw climates, air entrainment matters more than an extra inch of thickness — 3,000 PSI slabs without air can scale badly within 5 to 10 years.</p></div>
+        </details>
+        <details class="faq-item" id="faq-steps-volume-per-step">
+          <summary class="faq-q">How much concrete does one step need?</summary>
+          <div class="faq-a"><p>One step is <strong>rise × run × width</strong> — but that is only the top step. The second step is two rises deep, the third is three, and so on, because the flight is a stack of wedges.</p>
+            <p>The total for a flight of <em>n</em> steps is <strong>rise × run × width × n(n + 1) ÷ 2</strong>. That triangular series is the whole reason a flight of steps needs noticeably more concrete than a simple multiplication suggests.</p>
+            <p>A worked example: four steps at a 7 inch rise, a 10 inch run and 4 feet wide need <strong>19.4 cubic feet</strong> for the flight — not 9.7.</p></div>
+        </details>
+        <details class="faq-item" id="faq-steps-number-of-risers">
+          <summary class="faq-q">How many steps do I need for a given floor height?</summary>
+          <div class="faq-a"><p>Divide the total rise by the rise of one step. A 42 inch drop at a 7 inch rise needs <strong>6 risers</strong>.</p>
+            <p>The detail people get wrong: a flight with 6 risers has <strong>5 treads</strong>, because the upper floor is itself the last landing. If you build 6 treads you have made every step one rise too low.</p>
+            <p>Residential codes usually cap the rise at about <strong>7¾ inches</strong> and require at least a <strong>10 inch</strong> tread, and they also require a consistent rise across the flight — a step that is slightly different is a trip hazard and, in a commercial setting, a code violation.</p></div>
+        </details>
+        <details class="faq-item" id="faq-steps-7-7-rule">
+          <summary class="faq-q">What does the 7-7 rule for steps mean?</summary>
+          <div class="faq-a"><p>It is the old residential convention that the rise in inches plus the run in inches should equal about <strong>17</strong> — so a 7 inch rise goes with a 10 inch run, giving 17.</p>
+            <p>It is a comfortable proportion rather than a code rule. Building codes specify the limits directly instead: for residential stairs the maximum rise is typically about <strong>7¾ inches</strong> and the minimum tread <strong>10 inches</strong>, with consistent spacing across the flight.</p>
+            <p>For commercial or public stairs the rules are tighter, and handrail geometry, tread contrast and landing dimensions all get checked. Check the local code before cutting the stringers.</p></div>
+        </details>
+        <details class="faq-item" id="faq-steps-formwork">
+          <summary class="faq-q">How strong does the formwork for concrete steps need to be?</summary>
+          <div class="faq-a"><p>Strong enough to hold several tons of wet concrete at once without flexing, because a form that bows changes the tread depths and you will feel it underfoot for years.</p>
+            <p>Step forms are usually cut from plywood or OSB as a stepped profile, in two pieces that clamp the sides. Brace them against the direction the wet concrete pushes — outward and forward — and screw the two halves together so the form can be stripped and reused.</p>
+            <p>Leave the forms on for at least <strong>24 hours</strong> in warm weather and <strong>48 hours</strong> in cool weather, then cure the whole flight as one slab.</p></div>
+        </details>
+        <details class="faq-item" id="faq-steps-rebar-continuous">
+          <summary class="faq-q">How much rebar do concrete steps need?</summary>
+          <div class="faq-a"><p>Not much — a flight of steps is not a suspended structure, and it does not need a mat. What it needs is <strong>continuity</strong>: a length of rebar running the length of the flight, set about <strong>2 inches from the bottom</strong> of each step, tying the whole flight together so it does not crack along the construction joints between steps.</p>
+            <p>One continuous bar per step is the usual detail, and where two lengths meet they lap by <strong>40 bar diameters</strong> — 20 inches for #4 bar.</p>
+            <p>Cover matters more than quantity. Set the bar on chairs or blocks so it sits in the lower third of the step rather than lying on the bottom, where it would rust and spall the concrete.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Price the flight and the landing</h2>
+          <p>The slab cost calculator prices the forms, the rebar, the labor and the finishing.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--primary" href="/">Slab cost calculator</a>
+          <a class="btn btn--light" href="/bag-calculator.html">Bag calculator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h18v11H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M8 12h8"/>
+            </svg>
+          </span>
+          <span class="brand-name">Pour<span>Cost</span></span>
+        </a>
+        <p>Free concrete calculators with the formula shown. 2026 U.S. pricing benchmarks you can override with your own local quotes.</p>
+        <p class="small" style="color:#6b7280">Planning estimates only. Not a quote, contract, structural design, or code determination.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <ul>
+          <li><a href="/">Concrete Slab Cost</a></li>
+          <li><a href="/rebar-calculator.html">Rebar Calculator</a></li>
+          <li><a href="/mix-ratio-calculator.html">Mix Ratio Calculator</a></li>
+          <li><a href="/slab-thickness-calculator.html">Slab Thickness</a></li>
+          <li><a href="/bag-calculator.html">Bag Calculator</a></li>
+          <li><a href="/sonotube-calculator.html">Sonotube Calculator</a></li>
+          <li><a href="/control-joint-calculator.html">Control Joint Spacing</a></li>
+          <li><a href="/steps-calculator.html">Steps Calculator</a></li>
+          <li><a href="/curing-time-calculator.html">Curing Time</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More tools</h4>
+        <ul>
+          <li><a href="/concrete-calculator.html">Volume &amp; Bags</a></li>
+          <li><a href="/concrete-weight-calculator.html">Weight &amp; Load</a></li>
+          <li><a href="/gravel-calculator.html">Gravel &amp; Mulch</a></li>
+          <li><a href="/mortar-calculator.html">Mortar Calculator</a></li>
+          <li><a href="/ready-mix-vs-bags.html">Ready-Mix vs Bags</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cost guides</h4>
+        <ul>
+          <li><a href="/cost-per-square-foot.html">Cost Per Square Foot</a></li>
+          <li><a href="/driveway-cost.html">Driveway Cost</a></li>
+          <li><a href="/patio-cost.html">Patio Cost</a></li>
+          <li><a href="/faq.html">Concrete Slab FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li><a href="/about.html">Pricing &amp; Methodology</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ad-slot ad-slot--min"><!-- AdSense slot: footer --></div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> PourCost. Prices last reviewed November 2026.</span>
+      <span>Estimates only — always get 3 local quotes.</span>
+    </div>
+    <p class="footer-disclaimer">This calculator provides estimates. Always consult a professional for structural requirements.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+<script src="/assets/js/calc-steps.js"></script>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie notice" hidden>
+  <div class="cookie-banner__inner">
+    <p class="cookie-banner__text">We use cookies to measure traffic and to show advertising. You can accept all cookies, keep only the ones needed to run the site, or read the <a href="/privacy.html">privacy policy</a> before deciding.</p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-consent="accept">Accept all</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="essential">Essential only</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="settings">Details</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

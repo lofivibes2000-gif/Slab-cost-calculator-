@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mix-ratio-3000psi-mix",
+    "q": "What concrete mix ratio do I need for a slab?",
+    "a": "For a typical residential slab, footings, driveway or patio, the standard is <strong>3000 psi concrete</strong>, which corresponds to roughly <strong>6 bags of 94 lb cement per cubic yard</strong> — the mix most suppliers and hardware stores label a \"6-bag mix\".\n\nIn volume terms that is about <strong>0.52 cubic yards of sand</strong> and <strong>0.57 cubic yards of coarse aggregate</strong> per cubic yard of finished concrete, with roughly <strong>32 gallons of water</strong>.\n\nThe shorthand people use in the field is <strong>1:2:3</strong> — one part cement to two parts sand to three parts gravel, all measured by volume in the same bucket. It lands close to 3000 psi. If you are mixing by hand, the practical rule is to buy the bagged mix already rated at 3000 psi rather than blending your own."
+  },
+  {
+    "id": "mix-ratio-wc-ratio",
+    "q": "What is a good water-cement ratio for concrete?",
+    "a": "The water-cement ratio is the single number that governs strength, and it is measured by weight: <strong>the pounds of water divided by the pounds of cement</strong>.\n\nThe usual targets are <strong>0.48 for 3000 psi</strong>, <strong>0.44 for 4000 psi</strong>, <strong>0.42 for 5000 psi</strong> and <strong>0.39 for 6000 psi</strong>. These are the ratios used in the published mix design tables.\n\nThe practical warning is about what happens when you go above the target. Every extra gallon of water beyond the target drops the compressive strength by roughly <strong>200 psi</strong>, and it leaves the surface weaker and more prone to dusting. A mix that is too stiff to work is better fixed with a <strong>plasticiser</strong> than with more water."
+  },
+  {
+    "id": "mix-ratio-bag-naming",
+    "q": "What does a 5-bag concrete mix mean?",
+    "a": "Ready-mix suppliers label mixes by the number of 94 lb cement bags used per cubic yard, and hardware stores use the same convention on bagged mix.\n\nA <strong>3-bag mix</strong> is about 282 lb of cement per yard and lands near 2000 psi. A <strong>5-bag mix</strong> is about 470 lb and lands near 2500 to 3000 psi. A <strong>6-bag mix</strong> is 564 lb and is 3000 psi. A <strong>7.5-bag mix</strong> is about 705 lb and lands near 4000 psi, and an <strong>8.5-bag mix</strong> is around 5000 psi.\n\nSo the bag count and the PSI on the bag are two ways of describing the same thing. When you are buying bagged mix, the PSI printed on the bag is the more useful number, because it tells you what you are actually paying for."
+  },
+  {
+    "id": "mix-ratio-water-per-batch",
+    "q": "How much water should I add to a batch of concrete?",
+    "a": "For a standard 3000 psi mix, use about <strong>5 gallons of water per 94 lb bag of cement</strong>. That is roughly a 5 gallon bucket per bag, and it produces the 0.48 water-cement ratio the mix is designed for.\n\nAdd the water in <strong>two goes</strong>, mixing fully in between. Dry mix the cement into the sand first until the colour is even — that is what prevents lumps — then add half the water, mix, then add the rest.\n\nMix for <strong>three full minutes</strong> after the last water goes in. Under-mixing is the most common reason hand-mixed concrete cracks in its first winter, and it is entirely avoidable."
+  },
+  {
+    "id": "mix-ratio-hand-mixing-limit",
+    "q": "How much concrete can I realistically mix by hand?",
+    "a": "Hand-mixing is sensible up to about <strong>one cubic yard</strong> — roughly 45 bags of 80 lb mix or 6 bags of cement with the sand and gravel to match.\n\nPast that, three things go wrong at once. You are buying and carrying dozens of individual bags, you are mixing in a wheelbarrow or tub and hauling wet concrete to the pour, and you will get <strong>cold joints</strong> between batches if you run out of daylight — and a cold joint is a crack line straight through the slab.\n\nA ready-mix truck carries about <strong>10 cubic yards</strong> and arrives already mixed. At more than a cubic yard, the truck is usually cheaper on material alone, and it removes the labour entirely."
+  }
+]

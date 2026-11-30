@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact PourCost — Ask a Question or Report an Error</title>
+<meta name="description" content="Contact the PourCost team. Ask a question about a calculation, report an error or an out-of-date price, or suggest a calculator we should build.">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#14181d">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PourCost">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="https://pourcost.com/assets/img/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<!--SCHEMA-->
+</head>
+<body data-page="contact">
+{{HEADER}}
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Talk to a human</h1>
+      <p class="hero-lede">Found a calculation that looks wrong, a price that has moved, or something we should be calculating that we are not? Tell us. We read everything and we fix the model when it is wrong — the site is better for it.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div>
+          <div class="sec-head" style="margin-bottom:var(--s5)">
+            <h2>Send a message</h2>
+            <p class="small muted">Fill this in and your email app will open with everything filled in. Nothing is sent to a server — the form runs entirely in your browser.</p>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="c-name">Your name</label>
+              <input type="text" id="c-name" name="name" autocomplete="name">
+              <span class="form-field__error">Please tell us your name.</span>
+            </div>
+            <div class="form-field">
+              <label for="c-email">Your email address</label>
+              <input type="email" id="c-email" name="email" autocomplete="email">
+              <span class="form-field__error">Please enter a valid email address.</span>
+            </div>
+            <div class="form-field">
+              <label for="c-topic">What is this about?</label>
+              <select id="c-topic" name="topic">
+                <option>A calculation that looks wrong</option>
+                <option>A price that is out of date</option>
+                <option>A question about how something works</option>
+                <option>A calculator you would like us to build</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="c-message">Your message</label>
+              <textarea id="c-message" name="message" placeholder="If you are reporting a wrong calculation, please include the inputs you entered and what you expected to see."></textarea>
+              <span class="form-field__error">Please give us at least a sentence or two.</span>
+            </div>
+            <button type="submit" class="btn btn--primary">Open in my email app</button>
+            <p class="form-note" id="contact-status" role="status" style="margin-top:var(--s3)"></p>
+          </form>
+        </div>
+
+        <div>
+          <div class="card card--accent">
+            <div class="card__eyebrow">Direct</div>
+            <div class="card__title">hello@pourcost.com</div>
+            <p class="small">That address reaches the person who maintains the calculators. If you prefer email over a form, use it — it is the same inbox.</p>
+            <p class="small mb-0"><strong>Response time: within 2 business days.</strong> Most questions are answered the same day. If your message is about a pricing figure, include your city and it helps us give you a local answer rather than a national average.</p>
+          </div>
+
+          <div class="card card--flat mt-5">
+            <div class="card__eyebrow">What helps us most</div>
+            <div class="card__title">Report a wrong number properly</div>
+            <ul class="small" style="margin-bottom:0">
+              <li>The <strong>inputs</strong> you entered — dimensions, thickness, selections.</li>
+              <li>What the calculator <strong>returned</strong>.</li>
+              <li>What you <strong>expected</strong>, and where your number came from — a supplier quote, a published table, a measurement on site.</li>
+            </ul>
+          </div>
+
+          <div class="card card--flat mt-5">
+            <div class="card__eyebrow">What we cannot do</div>
+            <div class="card__title">We do not quote work</div>
+            <p class="small">We do not sell concrete, do not hire contractors, and do not provide estimates, plans or engineering for individual projects. If you need a quote for work, use a local ready-mix supplier or contractor. If you need a structure designed, talk to a licensed engineer.</p>
+            <p class="small mb-0">We will happily point you at the right kind of professional for your question.</p>
+          </div>
+
+          <div class="card card--flat mt-5">
+            <div class="card__eyebrow">Privacy</div>
+            <div class="card__title">What happens to your email</div>
+            <p class="small mb-0">We use it to reply, and we do not add you to a mailing list or share it with anyone. Read the <a href="/privacy.html">privacy policy</a> for the full detail.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="ad-slot"><!-- AdSense slot: below contact form --></div>
+    </div>
+  </section>
+</main>
+
+{{FOOTER}}
+
+<script src="/assets/js/engine.js"></script>
+<script src="/assets/js/faq.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

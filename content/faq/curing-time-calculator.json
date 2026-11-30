@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cure-walk-on-time",
+    "q": "How long after pouring concrete can you walk on it?",
+    "a": "About <strong>24 hours</strong> for a 3 inch slab, <strong>36 hours</strong> for a 4 inch slab, and <strong>48 hours</strong> for a 5 inch slab — at 70 °F. Thicker concrete holds more heat and gains strength faster at the surface, so the window moves with the thickness.\n\nIn cold weather, extend it: at 40 °F the same 4 inch slab needs about <strong>58 hours</strong>, and below 40 °F the hydration reaction effectively stops.\n\nWalking on concrete too early does not damage it structurally, but it scuffs the surface, and it can leave permanent marks on a broom finish. If you cannot wait, use a board to walk on."
+  },
+  {
+    "id": "cure-drive-on-time",
+    "q": "How long before you can drive a vehicle on a new concrete slab?",
+    "a": "At least <strong>7 days</strong> for a 3 or 4 inch slab, <strong>10 days</strong> for a 5 or 6 inch slab, and <strong>14 days</strong> for an 8 inch slab — at 70 °F.\n\nThe reason is that concrete reaches about <strong>40% of its 28-day strength at 7 days</strong>. That is enough to walk on and enough to resist a light footpath, but not enough to take the concentrated, repeated load of a vehicle tyre.\n\nA heavy vehicle — a box truck, a dump trailer, an RV — should wait the full 28 days, and the concrete should have been properly cured rather than merely covered."
+  },
+  {
+    "id": "cure-28-days",
+    "q": "How long does concrete take to fully cure?",
+    "a": "Concrete reaches its full design strength at <strong>28 days</strong>. The curve is steep at the start and flattens out: roughly <strong>20% at 3 days</strong>, <strong>40% at 7 days</strong>, <strong>65% at 14 days</strong> and 100% at 28 days.\n\nCuring does not speed that up. Keeping the slab moist and a comfortable temperature lets the hydration run at its full rate; it does not compress the calendar.\n\nAnd curing is not the same as drying. The concrete is fully cured at 28 days but still holds moisture for months, which is why you should wait around <strong>28 to 45 days</strong> before sealing the surface or gluing a floor finish to it."
+  },
+  {
+    "id": "cure-cold-weather",
+    "q": "Can I pour concrete in cold weather?",
+    "a": "You can, but the temperature changes everything. Below <strong>50 °F</strong> the hydration reaction slows sharply, and below <strong>40 °F</strong> it effectively stops — which means the water in the slab can freeze and expand and crack it.\n\nIn cold weather: use a <strong>high-early-strength mix</strong>, which reaches usable strength far faster; cover the slab with <strong>insulating blankets</strong>; keep it above 40 °F for the first three days; and never add hot water to the mix to hurry it along, because that only affects the first hour or two.\n\nNever walk on a slab that has frozen. The surface will scuff permanently, and the damage shows up weeks later as a dusty, crumbling skin."
+  },
+  {
+    "id": "cure-hot-weather",
+    "q": "How do I cure concrete in hot weather?",
+    "a": "Hot weather is a problem for a different reason than cold. Above <strong>85 °F</strong>, sun and wind drive off the surface water faster than the hydration can use it — the top dries while the bottom is still setting. The result is a weak, dusty crust that peels off.\n\nThe fix is to keep the surface wet and shaded: start early in the morning, work in the shade where you can, keep the forms damp, and spray on a <strong>curing compound</strong> as soon as the surface water has gone. Cover the slab if the wind picks up.\n\nDo not add water to the surface to cool it. That washes cement out of the top of the slab and leaves it weaker still."
+  }
+]

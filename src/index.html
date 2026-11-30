@@ -314,6 +314,27 @@
       <div class="notice-bar" style="margin-top:24px">
         <div><b>This is a planning estimate, not a quote.</b> Rates are 2026 U.S. national averages. Local ready-mix, labor, access, and site conditions move the final number — always get three local quotes and compare the scope line by line.</div>
       </div>
+
+      <details class="formula-box">
+        <summary>How this is calculated</summary>
+        <div class="formula-box__body">
+          <p>The estimate is built as a line-item model. Every line carries a <strong>low, typical and high</strong> rate, the regional multiplier is applied to ready-mix and labour, and the total is the sum — so you can see exactly what each part of the price is made of.</p>
+          <span class="formula">volume (yd³)   = length x width x (thickness in ÷ 12) ÷ 27
+concrete cost   = volume x ready-mix rate x regional multiplier
+bag cost       = bags x bag price  (bags = volume x 27 x (1 + waste%) ÷ bag yield)
+delivery       = per load, plus a short-load fee under the plant minimum
+sub-base       = area x base rate x (base depth ÷ 4 in)
+forms          = perimeter x form rate
+reinforcement  = area x reinforcement rate
+labour         = area x labour rate x regional multiplier
+joints         = joint length x saw-cut rate (+ the minimum call-out)
+curing/sealer  = area x cure-and-seal rate</span>
+          <p>Regional multipliers adjust ready-mix concrete and labour for seven regions — Northeast, West Coast, Gulf Coast, Mountain, Midwest, Southeast and South Central. <strong>Every rate can be overwritten</strong> with the price from your own supplier, which is the number that matters.</p>
+          <p class="formula-note">Source: published 2026 U.S. national averages from ready-mix supplier price lists and industry cost guides, reviewed November 2026. This is a planning estimate, not a quotation, an engineered design, or a building code determination. See the <a href="/about.html">methodology</a> and the <a href="/disclaimer.html">disclaimer</a>.</p>
+        </div>
+      </details>
+
+      <div class="ad-slot ad-slot--wide"><!-- AdSense slot: below calculator results --></div>
     </div>
   </section>
 
@@ -583,45 +604,221 @@
     </div>
   </section>
 
-  <!-- ============ RELATED TOOLS ============ -->
+  <!-- ============ THE EIGHT CALCULATORS ============ -->
+  <section class="section" id="calculators">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The calculators</span>
+        <h2>Eight tools for the whole pour</h2>
+        <p>Each one answers a single question completely, and each one shows the formula it used. Start with the cost calculator if you want a price; start with whichever tool matches the decision you are actually making.</p>
+      </div>
+
+      <div class="tool-grid">
+        <a class="tool-card" href="/">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v11H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M8 12h8"/></svg></div>
+          <h3 class="tool-card__title">Concrete Slab Cost Calculator</h3>
+          <p class="tool-card__desc">The full installed price — concrete, delivery, base, forms, rebar, labour and finishing, as a low / typical / high range.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/rebar-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/></svg></div>
+          <h3 class="tool-card__title">Rebar Calculator</h3>
+          <p class="tool-card__desc">Bars each way, linear feet, 20 ft sticks, lap splices, rebar weight, chairs, tie wire and cost.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/mix-ratio-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5h14v6a7 7 0 0 1-14 0z"/><path d="M12 18v3"/></svg></div>
+          <h3 class="tool-card__title">Mix Ratio Calculator</h3>
+          <p class="tool-card__desc">Cement, sand and gravel by volume and weight, the water-cement ratio and the gallons of water.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/slab-thickness-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18M6 18V8h12v10"/></svg></div>
+          <h3 class="tool-card__title">Slab Thickness Calculator</h3>
+          <p class="tool-card__desc">Recommended thickness in inches and millimetres, with load, soil and engineer warnings.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/bag-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7h10v10H7z"/><path d="M10 4h4v3h-4z"/></svg></div>
+          <h3 class="tool-card__title">Bag Calculator</h3>
+          <p class="tool-card__desc">40, 50, 60 and 80 lb bags compared side by side, and the point where a truck is cheaper.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/sonotube-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg></div>
+          <h3 class="tool-card__title">Sonotube Calculator</h3>
+          <p class="tool-card__desc">Round column volume, footing size, bag counts, cost and the bracing rule.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/control-joint-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18"/></svg></div>
+          <h3 class="tool-card__title">Control Joint Spacing</h3>
+          <p class="tool-card__desc">Recommended spacing, joint counts each way, cut length, cost and a scaled layout diagram.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/steps-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h6v-5h6v-5h6"/></svg></div>
+          <h3 class="tool-card__title">Steps Calculator</h3>
+          <p class="tool-card__desc">Volume per step and total, bag counts, rebar, formwork and a profile drawing.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/curing-time-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3 class="tool-card__title">Curing Time Calculator</h3>
+          <p class="tool-card__desc">Walk-on, drive-on and full cure times, adjusted for thickness and ambient temperature.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+      </div>
+
+      <div class="ad-slot"><!-- AdSense slot: below calculator grid --></div>
+    </div>
+  </section>
+
+  <!-- ============ WHY USE THESE ============ -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why use these</span>
+        <h2>Built to be checked, not trusted</h2>
+        <p>Most calculators hand you a number and ask for faith. These show the working.</p>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item">
+          <h3 class="trust-item__title">Formula transparency</h3>
+          <p>Every calculator has a "How this is calculated" panel with the real expression and the standard it comes from — ACI 211.1, ACI 318, ACI 224.1, IRC R506.1, and the masonry joint standards. Check the reasoning, not the answer.</p>
+        </div>
+        <div class="trust-item">
+          <h3 class="trust-item__title">Imperial and metric, live</h3>
+          <p>Flip the toggle and the values convert in place — the number under your cursor changes meaning, not just its unit label. Outputs show both systems side by side.</p>
+        </div>
+        <div class="trust-item">
+          <h3 class="trust-item__title">No signup, nothing stored</h3>
+          <p>There is no account, no database and no server-side processing. Every calculation runs in your browser and nothing you type is sent anywhere. We have no idea what you are building.</p>
+        </div>
+        <div class="trust-item">
+          <h3 class="trust-item__title">Ranges, not false precision</h3>
+          <p>Costs come as a low, typical and high band from 2026 national averages. Every rate is editable, so you can overwrite it with the quote from the supplier in front of you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MORE TOOLS ============ -->
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">More calculators</span>
-        <h2>Related concrete tools</h2>
-        <p>Each one uses the same pricing model, so the numbers stay consistent across the site.</p>
+        <h2>And the supporting tools</h2>
+        <p>Same pricing model, same bands, same published formulas.</p>
       </div>
-      <div class="grid grid-3">
-        <a class="card" href="/concrete-calculator.html" style="text-decoration:none">
-          <div class="card__eyebrow">Volume &amp; materials</div>
-          <div class="card__title">Concrete Calculator</div>
-          <p class="small">Cubic yards, cubic feet, and 40/60/80 lb bag counts for rectangles, L-shapes, and round pads.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="/concrete-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v13H4z"/><path d="M8 7V4h8v3"/></svg></div>
+          <h3 class="tool-card__title">Concrete Volume &amp; Bags</h3>
+          <p class="tool-card__desc">Cubic yards and bag counts for nine pour shapes, with a waste allowance and metric output.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
-        <a class="card" href="/cost-per-square-foot.html" style="text-decoration:none">
-          <div class="card__eyebrow">Pricing</div>
-          <div class="card__title">Cost Per Square Foot</div>
-          <p class="small">The full 2026 breakdown of what makes up a concrete slab price, by thickness and by component.</p>
+        <a class="tool-card" href="/concrete-weight-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M7 8h10l-2 5H9z"/></svg></div>
+          <h3 class="tool-card__title">Weight &amp; Ground Load</h3>
+          <p class="tool-card__desc">Slab weight in pounds and tons, load per square foot, and whether your subgrade can carry it.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
-        <a class="card" href="/ready-mix-vs-bags.html" style="text-decoration:none">
-          <div class="card__eyebrow">Decision tool</div>
-          <div class="card__title">Ready-Mix vs Bags</div>
-          <p class="small">Find the breakeven point between a ready-mix truck and buying bags, with total cost side by side.</p>
+        <a class="tool-card" href="/gravel-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="8" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="16" cy="18" r="2"/><circle cx="7" cy="19" r="2"/></svg></div>
+          <h3 class="tool-card__title">Gravel &amp; Mulch</h3>
+          <p class="tool-card__desc">Volume, tons, coverage per ton and 2026 price for stone, sand, road base, mulch and topsoil.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
-        <a class="card" href="/driveway-cost.html" style="text-decoration:none">
-          <div class="card__eyebrow">Project guide</div>
-          <div class="card__title">Driveway Cost</div>
-          <p class="small">2026 driveway pricing per square foot, total by size, and what pushes a quote to the high end.</p>
+        <a class="tool-card" href="/mortar-calculator.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18v8H3z"/><path d="M3 12h18"/></svg></div>
+          <h3 class="tool-card__title">Mortar Calculator</h3>
+          <p class="tool-card__desc">Blocks, bricks, mortar volume, bags of mix and cost for a CMU or brick wall.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
-        <a class="card" href="/patio-cost.html" style="text-decoration:none">
-          <div class="card__eyebrow">Project guide</div>
-          <div class="card__title">Patio Cost</div>
-          <p class="small">Patio pricing per square foot, total cost by size, and a line-item breakdown for a 20 × 20.</p>
+        <a class="tool-card" href="/cost-per-square-foot.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></div>
+          <h3 class="tool-card__title">Cost Per Square Foot</h3>
+          <p class="tool-card__desc">The 2026 breakdown of what makes up a concrete slab price, by thickness and by component.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
-        <a class="card" href="/rebar-calculator.html" style="text-decoration:none">
-          <div class="card__eyebrow">Structural</div>
-          <div class="card__title">Rebar Calculator</div>
-          <p class="small">Linear feet, bar count, and material cost by bar size and spacing, plus mesh vs rebar.</p>
+        <a class="tool-card" href="/ready-mix-vs-bags.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h18M6 17V9h8v8M14 12h4l3 3v2h-7z"/></svg></div>
+          <h3 class="tool-card__title">Ready-Mix vs Bags</h3>
+          <p class="tool-card__desc">Find the breakeven point between a ready-mix truck and buying bags, with totals side by side.</p>
+          <span class="tool-card__link">Open calculator →</span>
         </a>
+        <a class="tool-card" href="/driveway-cost.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18M7 18l2-9h6l2 9"/></svg></div>
+          <h3 class="tool-card__title">Driveway Cost</h3>
+          <p class="tool-card__desc">2026 driveway pricing per square foot, total by size, and what pushes a quote to the high end.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="/patio-cost.html">
+          <div class="tool-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M12 5v14"/></svg></div>
+          <h3 class="tool-card__title">Patio Cost</h3>
+          <p class="tool-card__desc">Patio pricing per square foot, total cost by size, and a line-item breakdown for a 20 × 20.</p>
+          <span class="tool-card__link">Open calculator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ PREVIEW ============ -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>The five questions we get most</h2>
+        <p>Every answer has a real number in it. <a href="/faq.html">See all 18 on the FAQ page</a>.</p>
+      </div>
+      <div class="grid grid-2" style="align-items:start;gap:48px">
+        <div class="faq">
+          <details class="faq-item" id="faq-preview-bags">
+            <summary class="faq-q">How many bags of concrete do I need?</summary>
+            <div class="faq-a"><p>Divide the pour's volume in cubic feet by the finished yield of one bag, then round up. Standard yields are <strong>0.30 ft³ for a 40 lb bag, 0.375 ft³ for a 50 lb bag, 0.45 ft³ for a 60 lb bag, and 0.60 ft³ for an 80 lb bag</strong>.</p><p>One cubic yard equals about <strong>45 bags of 80 lb mix</strong>, 60 bags of 60 lb, 72 bags of 50 lb or 90 bags of 40 lb. A 10 × 10 ft slab at 4 inches is 33.3 ft³, which is <strong>62 bags of 80 lb</strong> with a 10% waste allowance.</p><p>Bagged mix stops making sense above about 1 cubic yard. Past roughly 45 bags you are hauling, mixing and pouring 3,600 lb by hand — and cold joints between batches become likely.</p></div>
+          </details>
+          <details class="faq-item" id="faq-preview-thickness">
+            <summary class="faq-q">How thick should a concrete slab be?</summary>
+            <div class="faq-a"><p>It depends on what the slab carries. A <strong>4 inch</strong> slab is the practical minimum for a patio, walkway or shed pad. A <strong>5 inch</strong> slab carries passenger cars, and <strong>6 inches</strong> is the right answer for a driveway that takes trucks, an RV pad or a boat.</p><p>Soil matters as much as load. Firm loam holds about <strong>2,000 psf</strong>, compacted gravel about <strong>3,000 psf</strong>, and soft clay only about <strong>1,500 psf</strong> — on weak ground, add a compacted base or a couple of inches.</p><p>The IRC permits a residential slab on grade at 3 inches, but that is a code floor rather than a good idea.</p></div>
+          </details>
+          <details class="faq-item" id="faq-preview-rebar">
+            <summary class="faq-q">What size rebar and spacing for a 4-inch slab?</summary>
+            <div class="faq-a"><p><strong>#3 rebar at 18 inches on center in both directions</strong> is the standard residential detail, and <strong>#4 at 12 inches</strong> is the right answer for anything that takes heavy vehicles. Where the slab only carries foot traffic, 6x6 welded wire mesh or fibre mesh is usually enough.</p><p>The IRC does not require structural reinforcement in a residential slab on grade — rebar there is for crack control rather than capacity. But it has to sit about <strong>1 inch above the base</strong> on chairs, or it does nothing at all.</p><p>Where two lengths meet, the lap splice is <strong>40 bar diameters</strong>: 15 inches for #3, 20 inches for #4.</p></div>
+          </details>
+        </div>
+        <div class="faq">
+          <details class="faq-item" id="faq-preview-cost">
+            <summary class="faq-q">What is the cost per square foot for a concrete slab?</summary>
+            <div class="faq-a"><p>A standard residential concrete slab runs <strong>$6 to $12 per square foot</strong> installed in 2026, with most projects landing near <strong>$8 per square foot</strong>. That includes ready-mix, delivery, a compacted base, forms, reinforcement, placing and finishing, control joints and curing compound.</p><p>The breakdown is roughly: concrete $2–$3.30 per sq ft, labour $3–$8, site prep and forms $1–$2.50, reinforcement $0.20–$2.00, curing and sealer $0.25–$1.00.</p><p>Small slabs cost more per square foot because the truck, the crew minimum and the forms are fixed costs spread over less area.</p></div>
+          </details>
+          <details class="faq-item" id="faq-preview-curing">
+            <summary class="faq-q">How long before walking or driving on new concrete?</summary>
+            <div class="faq-a"><p>About <strong>24 to 36 hours</strong> for foot traffic on a 3 to 4 inch slab, and <strong>7 days</strong> before a passenger car. A 5 or 6 inch slab wants 48 hours to walk on and 10 days to drive on; an 8 inch slab needs 14 days.</p><p>Those are 70 °F figures. At 40 °F the same 4 inch slab needs about <strong>58 hours</strong>, and below 40 °F the hydration reaction effectively stops.</p><p>Full strength is at <strong>28 days</strong>, and roughly 40% of it at 7 days. Curing is not drying — the slab is still losing moisture for months.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT TEASER ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items:center;gap:48px">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2 style="margin-top:8px">Why we publish the formula</h2>
+          <p>A calculator that gives you a number and no explanation is not much better than a guess — you cannot tell whether the base was included, whether the delivery fee was counted, or whether the labour rate is realistic for your area. You just have to trust it.</p>
+          <p>So every tool here has a <strong>"How this is calculated"</strong> panel underneath it, showing the expression, the standard behind it and the assumptions the model makes. When we use a published standard — the ACI bar lap splice of 40 diameters, the IRC's slab-on-grade provisions, the 2-to-3-times-thickness joint spacing rule — we say so.</p>
+          <p>That is the whole difference. Not that we are always right, but that you can check.</p>
+          <p><a class="btn btn--ghost mt-4" href="/about.html">Pricing &amp; methodology →</a></p>
+        </div>
+        <div class="card card--accent">
+          <div class="card__eyebrow">What we will not do</div>
+          <div class="card__title">Publish a number we cannot explain</div>
+          <p class="small">No black box, no third-party calculation library, no made-up review stars, no invented precision. Every rate traces to a published source, every formula is shown, and every price can be overwritten with your own quote.</p>
+          <p class="small mb-0"><strong>Pricing last reviewed November 2026</strong> from published ready-mix supplier price lists and industry cost guides, with a low / typical / high band on every line.</p>
+        </div>
       </div>
     </div>
   </section>

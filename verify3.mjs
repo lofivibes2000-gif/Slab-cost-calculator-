@@ -204,7 +204,7 @@ check("FAQ covers rebar overlap rule (40x diameter)", faqText.includes("40 times
 check("FAQ covers concrete mix ratio", faqText.includes("1 part cement") || faqText.includes("mix ratio"), "");
 check("FAQ covers weight per cubic foot", faqText.includes("150 pounds per cubic foot") || faqText.includes("150 lb per cubic foot"), "");
 const hubN = await p3.locator("#faq-list details.faq-item").count();
-check("hub has 99 questions", hubN === 99, `${hubN}`);
+check("hub has 152 questions", hubN === 152, `${hubN}`);
 await p3.close();
 
 const p4 = await ctx.newPage();

@@ -394,6 +394,10 @@ details.more > div { margin-top: var(--s4); padding-top: var(--s4); border-top: 
 .verdict b { color: #ffb489; }
 .verdict--info { background: rgba(29,79,107,.18); border-color: rgba(96,160,200,.3); }
 .verdict--info b { color: #9ecbf0; }
+.verdict--good { background: rgba(31,122,74,.12); border-color: rgba(31,122,74,.3); }
+.verdict--good b { color: #5ec48d; }
+.verdict--warn { background: rgba(217,79,22,.1); border-color: rgba(217,79,22,.32); }
+.verdict--warn b { color: #ffb489; }
 
 .results__foot { padding: var(--s4) var(--s5); border-top: 1px solid rgba(255,255,255,.1); display: flex; gap: var(--s2); flex-wrap: wrap; }
 
@@ -659,4 +663,365 @@ td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowra
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   20. Ad slots — reserved for Google AdSense
+   Placeholders only. Replace the <!-- AdSense slot --> comments in the
+   page source with the real <ins class="adsbygoogle"> markup and swap
+   ca-pub-XXXXXXXXXXXXXXXX for your publisher ID before launch.
+   ========================================================================== */
+.ad-slot {
+  margin: var(--s6) 0;
+  padding: var(--s4);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-m);
+  background: repeating-linear-gradient(45deg, #faf9f6, #faf9f6 10px, #f4f2ee 10px, #f4f2ee 20px);
+  color: var(--ink-4);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-slot::before { content: "Advertisement"; }
+.ad-slot--min { min-height: 60px; margin: var(--s4) 0; }
+.ad-slot--wide { min-height: 120px; }
+
+/* ==========================================================================
+   21. Breadcrumbs
+   ========================================================================== */
+.crumbs {
+  font-size: .78rem;
+  color: var(--ink-4);
+  padding: var(--s3) 0 0;
+}
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; }.crumbs li::after { content: "/"; margin-left: var(--s2); color: var(--line-2); }
+.crumbs li:last-child::after { content: ""; }
+.crumbs a { color: var(--ink-3); text-decoration: none; }
+.crumbs a:hover { color: var(--orange); text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink); font-weight: 500; }
+
+/* ==========================================================================
+   22. Formula disclosure — "How this is calculated"
+   The transparency block. Every calculator shows it.
+   ========================================================================== */
+.formula-box {
+  margin: var(--s5) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--card);
+  overflow: hidden;
+}
+.formula-box > summary {
+  cursor: pointer;
+  padding: var(--s3) var(--s4);
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--ink);
+  background: var(--paper-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.formula-box > summary::-webkit-details-marker { display: none; }
+.formula-box > summary::before {
+  content: "?";
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: .7rem; font-weight: 700;
+  flex: none;
+}
+.formula-box[open] > summary { border-bottom: 1px solid var(--line); }
+.formula-box__body { padding: var(--s4); font-size: .88rem; line-height: 1.65; }
+.formula-box__body > *:first-child { margin-top: 0; }
+.formula-box__body > *:last-child { margin-bottom: 0; }
+.formula {
+  display: block;
+  font-family: var(--mono);
+  font-size: .84rem;
+  background: var(--ink);
+  color: #e8eef3;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-s);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  margin: var(--s3) 0;
+  line-height: 1.6;
+}
+.formula-note { font-size: .8rem; color: var(--ink-3); }
+
+/* ==========================================================================
+   23. Cookie consent banner
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 200;
+  background: var(--ink);
+  color: #dfe5ea;
+  border-top: 3px solid var(--orange);
+  box-shadow: 0 -8px 30px -12px rgba(0,0,0,.4);
+}
+.cookie-banner[hidden] { display: none; }
+.cookie-banner__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--s4) var(--s5);
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cookie-banner__text { flex: 1 1 340px; font-size: .82rem; line-height: 1.55; }
+.cookie-banner__text a { color: #ffb489; }
+.cookie-banner__actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.cookie-banner .btn { white-space: nowrap; }
+.cookie-banner .btn--ghost { border-color: rgba(255,255,255,.28); color: #e8eef3; }
+.cookie-banner .btn--ghost:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+
+/* ==========================================================================
+   24. Calculator card grid (homepage) + nav dropdown
+   ========================================================================== */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s4);
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-l);
+  padding: var(--s5);
+  box-shadow: var(--shadow-s);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  position: relative;
+  overflow: hidden;
+  /* The whole card is one link, so the global underline has to be cleared —
+     otherwise it runs through the description text as well. */
+  text-decoration: none;
+  color: inherit;
+}
+.tool-card::after {
+  content: "";
+  position: absolute; inset: 0 auto 0 0;
+  width: 3px; background: var(--orange);
+  transform: scaleY(0); transform-origin: top;
+  transition: transform .18s ease;
+}
+.tool-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); border-color: var(--line-2); }
+.tool-card:hover::after { transform: scaleY(1); }
+.tool-card__icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r-m);
+  background: var(--orange-soft);
+  color: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--s3);
+  flex: none;
+}
+.tool-card__icon svg { width: 22px; height: 22px; }
+.tool-card__title { font-size: 1.02rem; margin: 0 0 var(--s2); color: var(--ink); line-height: 1.35; text-decoration: none; }
+.tool-card__desc { font-size: .84rem; color: var(--ink-3); margin: 0 0 var(--s4); flex: 1; line-height: 1.55; text-decoration: none; }
+.tool-card__link {
+  font-size: .82rem; font-weight: 600; color: var(--orange);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.tool-card__link:hover { text-decoration: underline; }
+
+.nav-group { position: relative; }
+.nav-group__btn {
+  background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; padding: 0;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.nav-group__btn::after { content: "\25BE"; font-size: .65em; opacity: .7; }
+.nav-group__menu {
+  position: absolute; top: 100%; left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow-l);
+  padding: var(--s2);
+  min-width: 280px;
+  display: none;
+  z-index: 60;
+}
+.nav-group:hover .nav-group__menu,
+.nav-group:focus-within .nav-group__menu { display: block; }
+.nav-group__menu a {
+  display: block; padding: var(--s2) var(--s3);
+  font-size: .84rem; color: var(--ink-2); text-decoration: none;
+  border-radius: var(--r-s);
+}
+.nav-group__menu a:hover { background: var(--orange-soft); color: var(--orange); }
+.nav-group__menu a strong { display: block; color: var(--ink); font-weight: 600; }
+.nav-group__menu a span { font-size: .76rem; color: var(--ink-4); }
+
+/* ==========================================================================
+   25. Legal / prose pages
+   ========================================================================== */
+.prose { max-width: var(--maxw-read); }
+.prose h2 { margin: var(--s7) 0 var(--s3); font-size: 1.32rem; color: var(--ink); letter-spacing: -.01em; }
+.prose h3 { margin: var(--s5) 0 var(--s2); font-size: 1.05rem; color: var(--ink); }
+.prose p { margin: 0 0 var(--s4); }
+.prose ul, .prose ol { margin: 0 0 var(--s4); padding-left: 1.35rem; }
+.prose li { margin-bottom: var(--s2); }
+.prose strong { color: var(--ink); }
+.legal-updated {
+  display: inline-block; font-size: .78rem; color: var(--ink-3);
+  background: var(--paper-2); border: 1px solid var(--line);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: var(--s5);
+}
+
+/* ==========================================================================
+   26. Contact form
+   ========================================================================== */
+.form-field { margin-bottom: var(--s4); }
+.form-field label { display: block; font-size: .84rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.form-field input, .form-field textarea, .form-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-s);
+  font: inherit; font-size: .92rem;
+  background: #fff; color: var(--ink);
+}
+.form-field textarea { min-height: 140px; resize: vertical; }
+.form-field input:focus-visible, .form-field textarea:focus-visible, .form-field select:focus-visible {
+  outline: 2.5px solid var(--orange); outline-offset: 1px; border-color: var(--orange);
+}
+.form-field__error { display: none; color: #a3350c; font-size: .78rem; margin-top: 4px; font-weight: 500; }
+.form-field.has-error input, .form-field.has-error textarea { border-color: #a3350c; background: #fdf5f2; }
+.form-field.has-error .form-field__error { display: block; }
+.form-note { font-size: .8rem; color: var(--ink-4); }
+
+/* ==========================================================================
+   27. CSS-drawn diagrams (joint grid, step profile)
+   ========================================================================== */
+.diagram {
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--card);
+  padding: var(--s4);
+}
+.diagram__caption { font-size: .8rem; color: var(--ink-3); margin-top: var(--s3); }
+.joint-grid {
+  position: relative;
+  background: repeating-linear-gradient(0deg, #e9e5de, #e9e5de 1px, transparent 1px, transparent 100%) no-repeat;
+  background-color: #f7f5f1;
+  border: 2px solid var(--ink-3);
+  border-radius: 2px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.joint-grid__line {
+  position: absolute;
+  background: var(--ink);
+}
+.joint-grid__line--v { top: 0; bottom: 0; width: 2px; }
+.joint-grid__line--h { left: 0; right: 0; height: 2px; }
+.joint-grid__label {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--ink-2);
+  background: rgba(255,255,255,.85);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.step-profile { width: 100%; height: auto; display: block; }
+.step-profile .sp-fill { fill: var(--orange-soft); stroke: var(--orange); stroke-width: 2; }
+.step-profile .sp-dim { stroke: var(--ink-4); stroke-width: 1; stroke-dasharray: 4 3; }
+.step-profile .sp-label { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+
+/* ==========================================================================
+   28. Trust / feature row
+   ========================================================================== */
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s4);
+  margin: var(--s6) 0;
+}
+.trust-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--s4);
+}
+.trust-item__title { font-size: .92rem; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+.trust-item p { font-size: .82rem; color: var(--ink-3); margin: 0; line-height: 1.55; }
+
+/* ==========================================================================
+   29. Focus visibility + reduced motion (WCAG)
+   ========================================================================== */
+a:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2.5px solid var(--orange);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   30. Responsive — 320px floor
+   ========================================================================== */
+@media (max-width: 780px) {
+  .calc-layout { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .cookie-banner__inner { padding: var(--s4); }
+  .cookie-banner__actions { width: 100%; }
+  .cookie-banner__actions .btn { flex: 1 1 auto; justify-content: center; }
+  .nav-group__menu { position: static; transform: none; box-shadow: none; min-width: 0; display: block; padding: 0; }
+  .nav-group__menu a { padding: 6px 0; }
+}
+@media (max-width: 420px) {
+  .field-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .crumbs { font-size: .72rem; }
+}
+
+/* ==========================================================================
+   31. FAQ hub groups + nav menu sections
+   ========================================================================== */
+.faq-group__title {
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: var(--s6) 0 var(--s3);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+  scroll-margin-top: 90px;
+}
+.faq-group__title:first-child { margin-top: 0; }
+.nav-group__section {
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--ink-4);
+  font-weight: 600;
+  padding: var(--s3) var(--s3) 4px;
+}
+.nav-group__menu {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+@media (max-width: 780px) {
+  .nav-group__section { padding-left: 0; }
 }
