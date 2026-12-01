@@ -436,16 +436,20 @@ console.log("\n=== 8. Site-wide integrity ===");
     ok(!/\{\{[A-Z_]+\}\}/.test(html), `${f}: no unreplaced {{PLACEHOLDER}} tokens`);
     ok(!/<!--\s*FAQ_LIST\s*-->/.test(html), `${f}: FAQ list placeholder replaced`);
     ok(!/<!--\s*SCHEMA\s*-->/.test(html), `${f}: schema placeholder replaced`);
-    // Every local script referenced must exist
+    // Every local script referenced must exist. Internal references are
+    // page-relative, so they resolve against docs/ rather than the root.
     const scripts = Array.from(html.matchAll(/<script src="([^"]+)"/g)).map((m) => m[1]);
     for (const s of scripts) {
-      if (!s.startsWith("/")) continue;
-      ok(existsSync(path.join(DIST, s.replace(/^\//, ""))), `${f}: script ${s} exists`);
+      if (/^(https?:)?\/\//.test(s)) continue;          // external
+      const rel = s.replace(/^\.?\//, "");
+      ok(existsSync(path.join(DIST, rel)), `${f}: script ${s} exists`);
     }
     // Local links must resolve
-    const links = Array.from(html.matchAll(/href="(\/[^"#]*\.(?:html|xml|txt))"/g)).map((m) => m[1]);
+    const links = Array.from(html.matchAll(/href="([^"#]*\.(?:html|xml|txt))"/g)).map((m) => m[1]);
     for (const l of new Set(links)) {
-      ok(existsSync(path.join(DIST, l.replace(/^\//, ""))), `${f}: link ${l} resolves`);
+      if (/^(https?:)?\/\//.test(l) || l === "") continue; // external
+      const rel = l.replace(/^\.?\//, "");
+      ok(existsSync(path.join(DIST, rel)), `${f}: link ${l} resolves`);
     }
   }
 
