@@ -472,9 +472,10 @@ console.log("\n=== 9. Breadcrumbs and navigation ===");
   await p.waitForTimeout(300);
   const navLinks = await p.$$eval(".main-nav a", (els) => els.map((e) => e.getAttribute("href")));
   ok(navLinks.length >= 5, `nav: ${navLinks.length} top-level links`);
-  ok(navLinks.some((h) => h === "/faq.html"), "nav: links to the FAQ");
-  ok(navLinks.some((h) => h === "/about.html"), "nav: links to About");
-  ok(navLinks.some((h) => h === "/contact.html"), "nav: links to Contact");
+  // Internal links are page-relative so the site works under a sub-path.
+  ok(navLinks.some((h) => h.endsWith("faq.html")), "nav: links to the FAQ");
+  ok(navLinks.some((h) => h.endsWith("about.html")), "nav: links to About");
+  ok(navLinks.some((h) => h.endsWith("contact.html")), "nav: links to Contact");
   const menuLinks = await p.$$eval(".nav-group__menu a", (els) => els.map((e) => e.getAttribute("href")));
   ok(menuLinks.length >= 14, `nav: calculators dropdown lists ${menuLinks.length} tools`);
   await p.close();
@@ -498,6 +499,55 @@ console.log("\n=== 10. Contact form validation ===");
   const emailErr = await p.$eval("#c-email", (el) => el.closest(".form-field").classList.contains("has-error"));
   ok(emailErr, "contact: an invalid email address is rejected");
   await p.close();
+}
+
+console.log("\n=== 11. The site works when served from a sub-path ===");
+{
+  // GitHub Pages serves a project site from /<repo>/, not the domain root.
+  // An absolute "/assets/..." would 404 there and kill every calculator, so
+  // this serves docs/ under a prefix and checks nothing leaks out of it.
+  const PREFIX = "/repo";
+  const sub = createServer(async (req, res) => {
+    try {
+      let q = decodeURIComponent(req.url.split("?")[0]);
+      if (!q.startsWith(PREFIX)) { res.writeHead(404); res.end("outside prefix"); return; }
+      q = q.slice(PREFIX.length);
+      if (q === "/") q = "/index.html";
+      const body = await readFile(path.join(DIST, q));
+      res.writeHead(200, { "Content-Type": MIME[path.extname(q)] || "text/plain" });
+      res.end(body);
+    } catch { res.writeHead(404); res.end("not found"); }
+  });
+  await new Promise((r) => sub.listen(8171, r));
+  const SUB = `http://localhost:8171${PREFIX}`;
+
+  for (const file of ["index.html", "mix-ratio-calculator.html", "slab-thickness-calculator.html",
+                      "bag-calculator.html", "sonotube-calculator.html", "control-joint-calculator.html",
+                      "steps-calculator.html", "curing-time-calculator.html", "rebar-calculator.html",
+                      "faq.html", "privacy.html", "contact.html"]) {
+    const p = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const errs = [];
+    const bad = [];
+    p.on("pageerror", (e) => errs.push(e.message));
+    p.on("requestfailed", (r) => bad.push(r.url()));
+    p.on("response", (r) => { if (r.status() >= 400) bad.push(r.status() + " " + r.url()); });
+    await p.goto(`${SUB}/${file}`, { waitUntil: "networkidle" });
+    await p.waitForTimeout(700);
+    const out = await p.evaluate(() => {
+      const el = document.querySelector(".headline-cost__value, #faq-count, h1");
+      return el ? el.textContent.trim() : "";
+    });
+    const styled = await p.evaluate(() => {
+      const sheets = Array.from(document.styleSheets).map((s) => s.href || "");
+      return sheets.some((h) => h.indexOf("site.css") !== -1);
+    });
+    ok(errs.length === 0, `subpath ${file}: no JS errors (${errs.join(" | ")})`);
+    ok(bad.length === 0, `subpath ${file}: every asset loaded (${bad.slice(0, 3).join(" | ")})`);
+    ok(out !== "", `subpath ${file}: the page rendered a value ("${out}")`);
+    ok(styled, `subpath ${file}: the stylesheet was applied`);
+    await p.close();
+  }
+  sub.close();
 }
 
 await browser.close();

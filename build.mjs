@@ -612,10 +612,27 @@ function faqPillsToItems(items) {
     .join("\n");
 }
 
+/* ---------- Relative internal links ----------
+   The built site has to work when it is served from a domain root
+   (pourcost.com) and from a sub-path (github.io/<repo>/). An absolute
+   "/assets/site.css" resolves against the domain root, so on a sub-path it
+   404s — which silently kills the stylesheet and every calculator script.
+   Every internal href/src is therefore made relative to the page.
+
+   Protocol-relative URLs ("//cdn.example.com/x") and absolute URLs
+   ("https://…") are left alone. */
+function relativize(html) {
+  return html.replace(/(href|src)="\/([^"]*)"/g, function (whole, attr, rest) {
+    if (rest.charAt(0) === "/") return whole;   // protocol-relative
+    if (rest === "") return attr + '="./"';     // site root -> this directory
+    return attr + '="' + rest + '"';
+  });
+}
+
 function breadcrumbsHtml(meta) {
   if (!meta.crumbs || !meta.crumbs.length) return "";
   const items = [
-    `<li><a href="/">Home</a></li>`,
+    `<li><a href="./">Home</a></li>`,
     ...meta.crumbs.map(
       (c, i) =>
         `<li>${
@@ -691,6 +708,13 @@ async function build() {
     html = html.replace(/\{\{OG_URL\}\}/g, url);
     html = html.replace(/\{\{OG_TITLE\}\}/g, meta.title);
     html = html.replace(/\{\{OG_DESC\}\}/g, meta.description);
+
+    // Make every internal reference relative. The built site has to work when
+    // it is served from a domain root (pourcost.com) AND from a sub-path
+    // (github.io/<repo>/). An absolute "/assets/site.css" resolves to the
+    // domain root, so on a sub-path it 404s and silently kills the
+    // stylesheet and every calculator script on the page.
+    html = relativize(html);
 
     await writeFile(path.join(OUT, file), html, "utf8");
     console.log(`  ✓ ${file}  (${(html.length / 1024).toFixed(1)} KB)`);
