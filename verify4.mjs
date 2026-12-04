@@ -554,6 +554,139 @@ console.log("\n=== 11. The site works when served from a sub-path ===");
   sub.close();
 }
 
+console.log("\n=== 12. Floating tool launcher ===");
+{
+  const p = await browser.newPage({ viewport: { width: 1440, height: 950 } });
+  const errs = [];
+  p.on("pageerror", (e) => errs.push(e.message));
+  await p.goto(`${BASE}/slab-thickness-calculator.html`, { waitUntil: "networkidle" });
+  await p.waitForTimeout(700);
+
+  // The button is on every page and starts closed.
+  ok(await p.$(".tool-launcher__btn") !== null, "launcher: the round button is present");
+  ok(await p.evaluate(() => document.querySelector(".tool-panel").hasAttribute("hidden")),
+     "launcher: the drawer starts hidden");
+  ok(await p.evaluate(() => document.querySelector(".tool-launcher__btn").getAttribute("aria-expanded") === "false"),
+     "launcher: aria-expanded starts false");
+
+  // It carries every calculator, grouped.
+  const tiles = await p.$$eval(".tool-tile", (els) => els.map((e) => e.querySelector("strong").textContent));
+  ok(tiles.length >= 15, `launcher: ${tiles.length} tools listed`);
+  for (const t of ["Slab Thickness Calculator", "Mix Ratio Calculator", "Bag Calculator",
+                   "Sonotube Calculator", "Control Joint Spacing", "Steps Calculator",
+                   "Curing Time Calculator", "Rebar Calculator"]) {
+    ok(tiles.includes(t), `launcher: lists ${t}`);
+  }
+  const groups = await p.$$eval(".tool-panel__group-title", (els) => els.map((e) => e.textContent));
+  ok(groups.length >= 5, `launcher: ${groups.length} groups`);
+
+  // Every tile links to a page that exists.
+  const hrefs = await p.$$eval(".tool-tile", (els) => els.map((e) => e.getAttribute("href")));
+  for (const h of hrefs) {
+    ok(existsSync(path.join(DIST, h)), `launcher: tile ${h} resolves`);
+  }
+
+  // Opening it works and reports its state.
+  await p.click(".tool-launcher__btn");
+  await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !document.querySelector(".tool-panel").hasAttribute("hidden")),
+     "launcher: the drawer opens on click");
+  ok(await p.evaluate(() => document.querySelector(".tool-launcher__btn").getAttribute("aria-expanded") === "true"),
+     "launcher: aria-expanded flips to true");
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.tagName === "INPUT"),
+     "launcher: focus moves to the search box");
+
+  // Searching filters the tiles and hides the groups with nothing in them.
+  await p.fill(".tool-panel__search input", "joint");
+  await p.waitForTimeout(300);
+  const hits = await p.$$eval(".tool-tile", (els) => els
+    .filter((e) => !e.hasAttribute("hidden"))
+    .map((e) => e.querySelector("strong").textContent));
+  ok(hits.length === 1 && hits[0] === "Control Joint Spacing",
+     `launcher: search narrows the list (${hits.join(", ") || "none"})`);
+  ok(await p.evaluate(() => Array.from(document.querySelectorAll(".tool-panel__group"))
+    .filter((g) => !g.hasAttribute("hidden")).length === 1),
+     "launcher: empty groups are hidden while searching");
+
+  // A search with no hits shows the empty state.
+  await p.fill(".tool-panel__search input", "zzzzqqq");
+  await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !document.querySelector(".tool-panel__empty").hasAttribute("hidden")),
+     "launcher: a search with no hits shows the empty message");
+
+  // Escape closes it and hands focus back to the button.
+  await p.fill(".tool-panel__search input", "");
+  await p.waitForTimeout(200);
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.querySelector(".tool-panel").hasAttribute("hidden")),
+     "launcher: Escape closes the drawer");
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains("tool-launcher__btn")),
+     "launcher: focus returns to the button on close");
+
+  // The drawer must not sit under the cookie banner.
+  const overlap = await p.evaluate(() => {
+    const b = document.getElementById("cookie-banner");
+    const btn = document.querySelector(".tool-launcher__btn");
+    if (!b || b.hasAttribute("hidden")) return null;
+    const a = btn.getBoundingClientRect(), c = b.getBoundingClientRect();
+    return a.bottom > c.top;
+  });
+  ok(overlap === false, "launcher: the button does not overlap the cookie banner");
+  ok(errs.length === 0, `launcher: no JS errors (${errs.join(" | ")})`);
+  await p.close();
+
+  // It is on every page, not just the calculators.
+  for (const file of ["index.html", "faq.html", "privacy.html", "contact.html", "about.html"]) {
+    const q = await browser.newPage({ viewport: { width: 1440, height: 950 } });
+    await q.goto(`${BASE}/${file}`, { waitUntil: "networkidle" });
+    await q.waitForTimeout(400);
+    ok(await q.$(".tool-launcher__btn") !== null, `launcher: present on ${file}`);
+    ok(await q.$$eval(".tool-tile", (els) => els.length) >= 15, `launcher: full tool list on ${file}`);
+    await q.close();
+  }
+}
+
+console.log("\n=== 13. No horizontal overflow on a phone ===");
+{
+  // A grid item defaults to min-width:auto, so one wide table inside a column
+  // can push the whole page sideways. Every page has to fit 375px.
+  for (const file of (await readdir(DIST)).filter((f) => f.endsWith(".html"))) {
+    const p = await browser.newPage({ viewport: { width: 375, height: 800 } });
+    await p.goto(`${BASE}/${file}`, { waitUntil: "networkidle" });
+    await p.waitForTimeout(350);
+    const m = await p.evaluate(() => ({
+      s: document.documentElement.scrollWidth,
+      c: document.documentElement.clientWidth
+    }));
+    ok(m.s <= m.c + 1, `${file}: no horizontal overflow at 375px (${m.s} vs ${m.c})`);
+    await p.close();
+  }
+}
+
+console.log("\n=== 14. The launcher works on a phone ===");
+{
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const errs = [];
+  p.on("pageerror", (e) => errs.push(e.message));
+  await p.goto(`${BASE}/rebar-calculator.html`, { waitUntil: "networkidle" });
+  await p.waitForTimeout(800);
+  await p.tap(".tool-launcher__btn");
+  await p.waitForTimeout(500);
+  ok(await p.evaluate(() => !document.querySelector(".tool-panel").hasAttribute("hidden")),
+     "launcher mobile: a tap opens the drawer");
+  const fit = await p.evaluate(() => {
+    const r = document.querySelector(".tool-panel").getBoundingClientRect();
+    const s = document.querySelector(".tool-panel__search input").getBoundingClientRect();
+    return { overflow: r.left < 0 || r.right > window.innerWidth,
+             searchOnScreen: s.top >= 0 && s.bottom <= window.innerHeight };
+  });
+  ok(!fit.overflow, "launcher mobile: the drawer fits the screen width");
+  ok(fit.searchOnScreen, "launcher mobile: the search box stays on screen");
+  ok(errs.length === 0, `launcher mobile: no JS errors (${errs.join(" | ")})`);
+  await p.close();
+}
+
 await browser.close();
 server.close();
 

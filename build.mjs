@@ -53,6 +53,8 @@ const PAGES = {
     description:
       "Free concrete slab cost calculator. Get cubic yards, bag counts, and a full installed price breakdown — concrete, base, rebar, labor, and finishing — in seconds. 2026 U.S. pricing.",
     crumbs: [],
+    nav: "Concrete Slab Cost",
+    navDesc: "The full installed price, low / typical / high",
     scripts: ["assets/js/calc-main.js"]
   },
 
@@ -288,6 +290,125 @@ const PAGES = {
     scripts: []
   }
 };
+
+/* ---------- Floating tool launcher ----------
+   Built from the same PAGES registry as the nav, so the drawer can never
+   fall out of step with the site map. */
+const TOOL_ICONS = {
+  index: "M3 8h18v11H3z|M3 8l3-4h12l3 4|M8 12h8",
+  "rebar-calculator": "M4 4v16|M20 4v16|M4 12h16",
+  "mix-ratio-calculator": "M5 5h14v6a7 7 0 0 1-14 0z|M12 18v3",
+  "slab-thickness-calculator": "M3 18h18|M6 18V8h12v10",
+  "bag-calculator": "M7 7h10v10H7z|M10 4h4v3h-4z",
+  "sonotube-calculator": "M8 4h8v16H8z|M8 4a4 2 0 0 0 8 0",
+  "control-joint-calculator": "M3 3v18|M21 3v18|M3 12h18",
+  "steps-calculator": "M3 20h6v-6h6V8h6",
+  "curing-time-calculator": "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18|M12 7v5l4 2",
+  "concrete-calculator": "M12 2 3 7v10l9 5 9-5V7z|M12 22V12|M3 7l9 5 9-5",
+  "concrete-weight-calculator": "M12 3v18|M5 7h14|M8 7l-3 7a3 3 0 0 0 6 0z|M16 7l-3 7a3 3 0 0 0 6 0z",
+  "gravel-calculator": "M4 19h16|M7 19l2-6 3 3 2-5 3 8",
+  "mortar-calculator": "M4 6h16v12H4z|M4 10h16|M10 6v12",
+  "cost-per-square-foot": "M4 5h7l9 9-7 7-9-9z|M11 8h.01",
+  "ready-mix-vs-bags": "M3 6h11v10H3z|M14 9h4l3 3v4h-7z|M6 16v2|M11 16v2",
+  "driveway-cost": "M4 21 8 3|M20 21 16 3|M12 4v3|M12 11v3|M12 18v3",
+  "patio-cost": "M3 14h18|M5 14v7|M9 14v7|M13 14v7|M17 14v7",
+  faq: "M9 9a3 3 0 1 1 4 3v2|M12 17h.01|M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18",
+  about: "M12 8h.01|M11 12h1v4h1|M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18",
+  contact: "M4 6h16v12H4z|M4 7l8 6 8-6"
+};
+
+const PANEL_EXTRA = ["faq", "about", "contact"];
+
+function toolIcon(key) {
+  var d = TOOL_ICONS[key] || "M4 6h16v12H4z";
+  var paths = d.split("|").map(function (p) { return '<path d="' + p + '"/>'; }).join("");
+  var open = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  return open + paths + "</svg>";
+}
+
+function toolTile(key, currentKey) {
+  var p = PAGES[key];
+  var cur = key === currentKey ? ' aria-current="page"' : "";
+  var desc = p.navDesc || p.title;
+  return (
+    '          <a class="tool-tile" href="' + p.file + '"' + cur + '>' +
+    '<span class="tool-tile__icon">' + toolIcon(key) + '</span>' +
+    '<span class="tool-tile__body"><strong>' + p.nav + '</strong><span>' + desc + '</span></span>' +
+    '</a>'
+  );
+}
+
+function toolLauncherHtml(currentKey) {
+  var groups = NAV_GROUPS.map(function (g) {
+    var items = navPages().filter(function (k) { return PAGES[k].group === g; });
+    if (!items.length) return "";
+    var tiles = items.map(function (k) { return toolTile(k, currentKey); }).join("\n");
+    return [
+      '        <section class="tool-panel__group">',
+      '<h3 class="tool-panel__group-title">' + g + "</h3>",
+      '<div class="tool-tiles">',
+      tiles,
+      "</div>",
+      "</section>"
+    ].join("\n");
+  }).filter(Boolean).join("\n");
+
+  var extra = PANEL_EXTRA.map(function (k) { return toolTile(k, currentKey); }).join("\n");
+
+  // The main cost estimator leads the drawer: it is the tool most people
+  // arrive for, and it has no group of its own in the nav model.
+  var featured = [
+    '        <section class="tool-panel__group">',
+    '<h3 class="tool-panel__group-title">Start here</h3>',
+    '<div class="tool-tiles">',
+    toolTile("index", currentKey),
+    "</div>",
+    "</section>"
+  ].join("\n");
+
+  return [
+    '<div class="tool-launcher" data-launcher>',
+    '  <button class="tool-panel__scrim" type="button" aria-label="Close the calculator menu" hidden></button>',
+    '  <div class="tool-panel" id="tool-panel" role="dialog" aria-label="All PourCost calculators" aria-modal="false" hidden>',
+    '    <div class="tool-panel__head">',
+    '      <div>',
+    '        <h2 class="tool-panel__title">All calculators</h2>',
+    '        <p class="tool-panel__sub">Every PourCost tool, one click away.</p>',
+    '      </div>',
+    '      <button class="tool-panel__close" type="button" aria-label="Close the calculator menu">&times;</button>',
+    '    </div>',
+    '    <div class="tool-panel__search">',
+    '      <input type="search" placeholder="Search tools - thickness, bags, joints..." aria-label="Search calculators" autocomplete="off">',
+    '    </div>',
+    '    <div class="tool-panel__body">',
+    featured,
+    groups,
+    '      <section class="tool-panel__group">',
+    '        <h3 class="tool-panel__group-title">Pricing &amp; help</h3>',
+    '        <div class="tool-tiles">',
+    extra,
+    '        </div>',
+    '      </section>',
+    '      <p class="tool-panel__empty" hidden>No tool matches that search.</p>',
+    '    </div>',
+    '    <div class="tool-panel__foot">',
+    '      <span>Estimates for planning &mdash; not engineering.</span>',
+    '      <a href="faq.html">Read the FAQ</a>',
+    '      <a href="about.html">Pricing &amp; methodology</a>',
+    '    </div>',
+    '  </div>',
+    '  <span class="tool-launcher__label">All calculators</span>',
+    '  <button class="tool-launcher__btn" type="button" aria-expanded="false" aria-controls="tool-panel" aria-label="Open the calculator menu">',
+    '    <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+    '      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    '    </svg>',
+    '    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">',
+    '      <path d="M6 6l12 12M18 6L6 18"/>',
+    '    </svg>',
+    '  </button>',
+    '</div>'
+  ].join("\n");
+}
 
 /* ---------- Navigation model ---------- */
 const NAV_GROUPS = [
@@ -694,8 +815,8 @@ async function build() {
     // Breadcrumbs, injected right after the opening <body> tag
     html = html.replace(/(<body[^>]*>)/, `$1\n${breadcrumbsHtml(meta)}`);
 
-    // Cookie banner, injected before </body>
-    html = html.replace("</body>", `${COOKIE_BANNER}\n</body>`);
+    // Cookie banner + floating tool launcher, injected before </body>
+    html = html.replace("</body>", COOKIE_BANNER + "\n" + toolLauncherHtml(key) + "\n</body>");
 
     // Year
     html = html.replace(/\{\{YEAR\}\}/g, BUILD_DATE.slice(0, 4));

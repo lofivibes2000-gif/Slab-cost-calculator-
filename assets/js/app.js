@@ -144,6 +144,100 @@
     });
   }
 
+  /* ---------- Floating tool launcher ----------
+     A persistent drawer with every calculator on the site, so the tools are
+     one click away from any page instead of buried in the nav dropdown.
+
+     Markup contract (injected by build.mjs on every page):
+       .tool-launcher            the fixed wrapper
+       .tool-launcher__btn        the round button (aria-expanded, aria-controls)
+       .tool-panel               the drawer (hidden until opened)
+       .tool-panel__scrim        click-away backdrop
+       .tool-panel__search input live filter over .tool-tile
+       .tool-tile                one per calculator; text is the search haystack */
+  function initToolLauncher() {
+    var launcher = document.querySelector(".tool-launcher");
+    if (!launcher) return;
+
+    var btn = launcher.querySelector(".tool-launcher__btn");
+    var panel = launcher.querySelector(".tool-panel");
+    var scrim = launcher.querySelector(".tool-panel__scrim");
+    var closeBtn = launcher.querySelector(".tool-panel__close");
+    var search = launcher.querySelector(".tool-panel__search input");
+    var tiles = Array.prototype.slice.call(launcher.querySelectorAll(".tool-tile"));
+    var empty = launcher.querySelector(".tool-panel__empty");
+    var groups = Array.prototype.slice.call(launcher.querySelectorAll(".tool-panel__group"));
+    if (!btn || !panel) return;
+
+    function isOpen() { return launcher.classList.contains("is-open"); }
+
+    function open() {
+      panel.removeAttribute("hidden");
+      if (scrim) scrim.removeAttribute("hidden");
+      launcher.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      if (search) { try { search.value = ""; } catch (e) { /* noop */ } filter(""); search.focus(); }
+    }
+
+    function close(refocus) {
+      panel.setAttribute("hidden", "hidden");
+      if (scrim) scrim.setAttribute("hidden", "hidden");
+      launcher.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (refocus) btn.focus();
+    }
+
+    function filter(q) {
+      var needle = String(q || "").trim().toLowerCase();
+      var shown = 0;
+      tiles.forEach(function (t) {
+        var hit = !needle || (t.textContent || "").toLowerCase().indexOf(needle) !== -1;
+        if (hit) { t.removeAttribute("hidden"); shown++; }
+        else t.setAttribute("hidden", "hidden");
+      });
+      // Hide a group heading when nothing under it survived the search.
+      groups.forEach(function (g) {
+        var any = g.querySelector(".tool-tile:not([hidden])");
+        if (any) g.removeAttribute("hidden");
+        else g.setAttribute("hidden", "hidden");
+      });
+      if (empty) {
+        if (shown === 0) empty.removeAttribute("hidden");
+        else empty.setAttribute("hidden", "hidden");
+      }
+    }
+
+    btn.addEventListener("click", function () {
+      if (isOpen()) close(true); else open();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", function () { close(true); });
+    if (scrim) scrim.addEventListener("click", function () { close(true); });
+    if (search) search.addEventListener("input", function () { filter(search.value); });
+
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { close(true); return; }
+      // Keep Tab inside the drawer while it is open.
+      if (e.key !== "Tab") return;
+      var focusables = panel.querySelectorAll("a[href], button, input");
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* Keep the floating launcher above the cookie banner when it is showing. */
+  function syncBannerHeight() {
+    var banner = document.getElementById("cookie-banner");
+    if (!banner || banner.hasAttribute("hidden")) {
+      document.documentElement.style.removeProperty("--banner-h");
+      return;
+    }
+    document.documentElement.style.setProperty("--banner-h", banner.offsetHeight + "px");
+  }
+
   /* ---------- Unit system (imperial <-> metric) ----------
      Shared by every calculator so the toggle behaves identically.
 
@@ -368,6 +462,9 @@
     initYear();
     initAnchors();
     initCookieConsent();
+    initToolLauncher();
+    syncBannerHeight();
+    window.addEventListener("resize", syncBannerHeight);
     initContactForm();
     if (window.PourCostPages) window.PourCostPages.init();
   });

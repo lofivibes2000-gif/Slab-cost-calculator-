@@ -73,6 +73,14 @@ Kept from the original build because they are tested and still useful:
 
 ---
 
+## Finding the tools
+
+Every page carries a floating launcher — the orange grid button in the
+bottom-right corner. It opens a drawer with every calculator on the site,
+grouped by what you are trying to do, with a search box that filters the
+list as you type. It is built from the same `PAGES` registry as the nav, so
+the drawer cannot fall out of step with the site map.
+
 ## Pricing model
 
 Every rate is a **2026 U.S. national average** with a low / typical / high
@@ -116,7 +124,8 @@ node verify.mjs     # core calculator, price model, FAQ parity, SEO
 node verify2.mjs    # shapes, metric toggle, bag sizes, above-the-fold position
 node verify3.mjs    # triangle + custom shapes, m³, gravel, rebar table, FAQ overlap
 node verify4.mjs    # the eight utilities: formulas, ad slots, depth, diagrams,
-                     # trust pages, cookie banner, hub, breadcrumbs, contact form
+                     # trust pages, cookie banner, hub, breadcrumbs, contact form,
+                     # floating launcher, sub-path hosting, mobile overflow
 node test.mjs       # per-page smoke test
 ```
 
