@@ -427,21 +427,21 @@ const navPages = () =>
   });
 
 function navMenuHtml() {
-  const groups = NAV_GROUPS.map((g) => {
+  // Each group is a heading followed by its links as siblings. Wrapping the
+  // links in the heading element instead would apply the heading style to
+  // every link and lose the group names.
+  return NAV_GROUPS.map((g) => {
     const items = navPages().filter((k) => PAGES[k].group === g);
     if (!items.length) return "";
-    return (
-      items
-        .map(
-          (k) =>
-            `          <a href="/${PAGES[k].file}"><strong>${PAGES[k].nav}</strong><span>${PAGES[k].navDesc}</span></a>`
-        )
-        .join("\n") + "\n"
-    );
-  });
-  return groups
+    const links = items
+      .map(
+        (k) =>
+          `          <a href="/${PAGES[k].file}"><strong>${PAGES[k].nav}</strong><span>${PAGES[k].navDesc}</span></a>`
+      )
+      .join("\n");
+    return `        <div class="nav-group__section">${g}</div>\n${links}`;
+  })
     .filter(Boolean)
-    .map((g) => `        <div class="nav-group__section">\n${g}        </div>`)
     .join("\n");
 }
 
